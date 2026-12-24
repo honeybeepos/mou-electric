@@ -1,1 +1,1303 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MOU Electric • মৌ ইলেকট্রিক</title>
 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font: Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0F2942',
+              dark: '#091A2B',
+              light: '#1A3E63',
+            },
+            amberbrand: '#F59E0B',
+            emeraldbrand: '#10B981',
+            surface: '#F4F6F9',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: #F4F6F9;
+      color: #0F2942;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Hide number input spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .app-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 10px -2px rgba(15, 41, 66, 0.06);
+      border-radius: 16px;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(145deg, #091A2B 0%, #0F2942 60%, #1A3E63 100%);
+      box-shadow: 0 10px 24px -8px rgba(15, 41, 66, 0.32);
+    }
+
+    .stepper-btn {
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+    .stepper-btn:active {
+      transform: scale(0.92);
+    }
+
+    .tab-pane {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Print Styling */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      #tab-input, #tab-calc {
+        display: none !important;
+      }
+      #tab-estimate {
+        display: block !important;
+      }
+      .app-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      .app-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+    }
+    .print-only {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center bg-[#F4F6F9]">
+
+  <!-- Main Mobile-First Wrapper -->
+  <div class="app-container w-full max-w-[480px] min-h-screen flex flex-col relative pb-32">
+
+    <!-- ==================== HEADER & TABS ==================== -->
+    <header class="sticky top-0 z-30 bg-[#F4F6F9]/95 backdrop-blur-md pt-3 pb-2 px-3 border-b border-slate-200/80 no-print">
+      <div class="flex items-center justify-between mb-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-[#0F2942] text-[#F59E0B] flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-lg font-bold text-[#0F2942] leading-tight truncate">MOU Electric</h1>
+            <p class="text-[11px] font-medium text-slate-500 truncate">মৌ ইলেকট্রিক • তার, ব্রেকার ও বিল</p>
+          </div>
+        </div>
+        <button type="button" id="btn-reset-open" title="রিসেট করুন"
+          class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-rose-600 hover:border-rose-200 flex items-center justify-center shadow-xs transition-colors shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Equal Height Single Row Tabs -->
+      <nav class="grid grid-cols-3 gap-1 p-1 bg-slate-200/80 rounded-xl">
+        <button type="button" data-tab="input" id="tab-btn-input"
+          class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap flex items-center justify-center transition-all bg-[#0F2942] text-white shadow-sm">
+          ১. রুম ও লোড
+        </button>
+        <button type="button" data-tab="calc" id="tab-btn-calc"
+          class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-semibold whitespace-nowrap flex items-center justify-center transition-all text-slate-600 hover:text-[#0F2942]">
+          ২. হিসাব ও ব্রেকার
+        </button>
+        <button type="button" data-tab="estimate" id="tab-btn-estimate"
+          class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-semibold whitespace-nowrap flex items-center justify-center transition-all text-slate-600 hover:text-[#0F2942]">
+          ৩. মালামাল ও বিল
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 px-3 pt-3 space-y-3.5">
+
+      <!-- ==================== TAB 1: রুম ও লোড ==================== -->
+      <section id="tab-input" class="tab-pane space-y-3.5">
+
+        <!-- Project Setup Card -->
+        <div class="app-card p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-[#0F2942] flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              প্রজেক্ট সেটআপ
+            </h2>
+            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">অটো-সেভ</span>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Project Name -->
+            <div>
+              <label for="project-name" class="block text-xs font-semibold text-slate-600 mb-1">প্রজেক্ট / বাড়ির নাম</label>
+              <input type="text" id="project-name" placeholder="যেমন: করিম ভিলা, ২য় তলা"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-[#0F2942] placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:bg-white focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/15 transition-all" />
+            </div>
+
+            <!-- Connection Phase -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">সংযোগের ধরন</label>
+              <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200">
+                <button type="button" id="btn-phase-single" data-phase="single"
+                  class="py-2 rounded-lg text-xs font-bold transition-all bg-white text-[#0F2942] shadow-sm border border-slate-200">
+                  সিঙ্গেল ফেজ (220V)
+                </button>
+                <button type="button" id="btn-phase-three" data-phase="three"
+                  class="py-2 rounded-lg text-xs font-semibold transition-all text-slate-500 hover:text-[#0F2942]">
+                  থ্রি ফেজ (440V)
+                </button>
+              </div>
+            </div>
+
+            <!-- Distance -->
+            <div>
+              <label for="meter-distance" class="block text-xs font-semibold text-slate-600 mb-1">মিটার থেকে DB দূরত্ব (ফুট)</label>
+              <div class="relative">
+                <input type="number" id="meter-distance" min="0" max="1000" placeholder="0"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 pr-12 text-sm font-semibold text-[#0F2942] focus:outline-none focus:bg-white focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/15 transition-all" />
+                <span class="absolute right-3.5 top-2.5 text-xs font-semibold text-slate-400">ফুট</span>
+              </div>
+              <div id="distance-note" class="hidden mt-2 flex items-center gap-1.5 bg-amber-50 border border-amber-300 text-amber-900 rounded-lg px-2.5 py-1.5 text-[11px] font-medium">
+                <svg class="w-4 h-4 text-[#F59E0B] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                </svg>
+                <span>দূরত্ব ৫০ ফুটের বেশি! ভোল্টেজ ড্রপ কমাতে মেইন তার ১ সাইজ বড় করা হয়েছে।</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rooms List -->
+        <div id="rooms-container" class="space-y-3"></div>
+
+        <!-- Add Room Button -->
+        <button type="button" id="btn-add-room"
+          class="w-full py-3.5 rounded-2xl border-2 border-dashed border-slate-300 bg-white/80 hover:bg-white hover:border-[#0F2942] text-[#0F2942] font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          + নতুন রুম যোগ করুন
+        </button>
+
+      </section>
+
+      <!-- ==================== TAB 2: হিসাব ও ব্রেকার ==================== -->
+      <section id="tab-calc" class="tab-pane hidden space-y-3.5">
+
+        <!-- 3-Phase Warning -->
+        <div id="alert-three-phase" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-3.5 flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-rose-900">থ্রি-ফেজ (440V) সংযোগ প্রয়োজন</h3>
+            <p class="text-xs text-rose-800 leading-relaxed mt-0.5">সিঙ্গেল ফেজে লোড ১০ kW বা কারেন্ট ৫০A-এর বেশি। নিরাপদ ব্যবহারের জন্য <strong>থ্রি-ফেজ (440V)</strong> সংযোগ নির্বাচন করুন।</p>
+          </div>
+        </div>
+
+        <!-- MCCB & Busbar Warning -->
+        <div id="alert-mccb" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-3.5 flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-200/70 text-[#F59E0B] flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-amber-950">MCCB ও বাসবার প্যানেল পরামর্শ</h3>
+            <p class="text-xs text-amber-900 leading-relaxed mt-0.5">মোট কারেন্ট ১০০A-এর বেশি। সাধারণ DP/MCB-এর বদলে <strong>MCCB ও বাসবার (Busbar)</strong> ডিস্ট্রিবিউশন প্যানেল ব্যবহার করুন।</p>
+          </div>
+        </div>
+
+        <!-- Hero Main Line Summary -->
+        <div class="hero-gradient rounded-2xl p-4 text-white space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <div>
+              <p class="text-[11px] text-slate-300 font-medium">মিটার থেকে DB মেইন লাইন</p>
+              <h2 class="text-base font-bold text-white" id="hero-phase-label">সিঙ্গেল ফেজ (220V)</h2>
+            </div>
+            <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[11px] font-bold px-2.5 py-1 rounded-full">PF 0.85</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+              <p class="text-[11px] text-slate-300">মোট লোড</p>
+              <p class="text-xl font-bold text-white leading-tight mt-0.5" id="hero-kw">0.00 kW</p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+              <p class="text-[11px] text-slate-300">মোট কারেন্ট</p>
+              <p class="text-xl font-bold text-[#F59E0B] leading-tight mt-0.5" id="hero-amp">0.0 A</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div class="bg-white/5 rounded-xl p-2.5 text-center border border-white/10">
+              <p class="text-[10px] text-slate-300">মেইন তার</p>
+              <p class="text-sm font-bold text-[#10B981] mt-0.5" id="hero-main-wire">4.0 rm</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-2.5 text-center border border-white/10">
+              <p class="text-[10px] text-slate-300">মেইন ব্রেকার</p>
+              <p class="text-xs font-bold text-white mt-1" id="hero-main-breaker">32A DP</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-2.5 text-center border border-white/10">
+              <p class="text-[10px] text-slate-300">সুরক্ষা (RCCB)</p>
+              <p class="text-xs font-bold text-[#10B981] mt-1" id="hero-rccb">40A RCCB</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-200 text-center bg-white/5 rounded-lg py-1.5 border border-white/10" id="hero-rccb-full">সুপারিশকৃত সুরক্ষা ব্রেকার: 40A RCCB (30mA)</p>
+        </div>
+
+        <!-- MCB Breakdown -->
+        <div class="app-card p-4 space-y-3">
+          <h3 class="text-sm font-bold text-[#0F2942] flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            সার্কিট ব্রেকার (MCB) সংখ্যা
+          </h3>
+          <div id="mcb-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Room-by-Room Circuits -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-bold text-[#0F2942] px-1">রুম অনুযায়ী সার্কিট ও তারের হিসাব</h3>
+          <div id="room-circuits-container" class="space-y-2.5"></div>
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 3: মালামাল ও বিল ==================== -->
+      <section id="tab-estimate" class="tab-pane hidden space-y-3.5">
+
+        <!-- Print Only Header -->
+        <div class="print-only border-b-2 border-[#0F2942] pb-3 mb-3">
+          <h1 class="text-2xl font-bold text-[#0F2942]">MOU Electric • মৌ ইলেকট্রিক - মালামাল ও বিলের তালিকা</h1>
+          <p class="text-sm text-slate-600 mt-0.5" id="print-subtitle"></p>
+        </div>
+
+        <!-- Points Summary -->
+        <div class="app-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-[#0F2942]">মোট পয়েন্ট হিসাব</h3>
+            <span class="bg-[#10B981] text-white text-xs font-bold px-3 py-1 rounded-full">মোট: <span id="est-grand-points">0</span> টি</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <p class="text-[11px] text-slate-500 font-medium">সাধারণ পয়েন্ট</p>
+              <p class="text-lg font-bold text-[#0F2942]" id="est-pts-normal">0</p>
+              <p class="text-[10px] text-slate-400">লাইট, ফ্যান, সাধারণ সকেট</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <p class="text-[11px] text-slate-500 font-medium">পাওয়ার পয়েন্ট</p>
+              <p class="text-lg font-bold text-[#0F2942]" id="est-pts-power">0</p>
+              <p class="text-[10px] text-slate-400">ফ্রিজ, টিভি ইত্যাদি</p>
+            </div>
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5">
+              <p class="text-[11px] text-amber-800 font-medium">হেভি পয়েন্ট</p>
+              <p class="text-lg font-bold text-amber-900" id="est-pts-heavy">0</p>
+              <p class="text-[10px] text-amber-700/80">AC, গিজার, পাম্প</p>
+            </div>
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-2.5">
+              <p class="text-[11px] text-indigo-800 font-medium">IPS পয়েন্ট</p>
+              <p class="text-lg font-bold text-indigo-900" id="est-pts-ips">0</p>
+              <p class="text-[10px] text-indigo-700/80">আলাদা IPS লাইন</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Labor Bill -->
+        <div class="app-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[#0F2942]">পয়েন্ট অনুযায়ী মজুরির হিসাব যোগ করুন</h3>
+              <p class="text-[11px] text-slate-500">রেট পরিবর্তন করে মোট কাজের বিল দেখুন</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer no-print shrink-0">
+              <input type="checkbox" id="labor-toggle" class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#10B981]"></div>
+            </label>
+          </div>
+
+          <div id="labor-section" class="hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="grid grid-cols-2 gap-2.5 no-print">
+              <div>
+                <label for="rate-normal" class="block text-[11px] font-semibold text-slate-600 mb-1">সাধারণ পয়েন্ট (৳)</label>
+                <input type="number" id="rate-normal" min="0" value="150" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#10B981]" />
+              </div>
+              <div>
+                <label for="rate-power" class="block text-[11px] font-semibold text-slate-600 mb-1">পাওয়ার পয়েন্ট (৳)</label>
+                <input type="number" id="rate-power" min="0" value="250" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#10B981]" />
+              </div>
+              <div>
+                <label for="rate-heavy" class="block text-[11px] font-semibold text-slate-600 mb-1">হেভি/AC পয়েন্ট (৳)</label>
+                <input type="number" id="rate-heavy" min="0" value="500" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#10B981]" />
+              </div>
+              <div>
+                <label for="rate-ips" class="block text-[11px] font-semibold text-slate-600 mb-1">IPS পয়েন্ট (৳)</label>
+                <input type="number" id="rate-ips" min="0" value="150" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#10B981]" />
+              </div>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1.5 text-xs">
+              <div class="flex justify-between text-slate-700"><span id="bill-normal-desc">সাধারণ পয়েন্ট</span><span class="font-bold" id="bill-normal-val">0 ৳</span></div>
+              <div class="flex justify-between text-slate-700"><span id="bill-power-desc">পাওয়ার পয়েন্ট</span><span class="font-bold" id="bill-power-val">0 ৳</span></div>
+              <div class="flex justify-between text-slate-700"><span id="bill-heavy-desc">হেভি পয়েন্ট</span><span class="font-bold" id="bill-heavy-val">0 ৳</span></div>
+              <div class="flex justify-between text-slate-700"><span id="bill-ips-desc">IPS পয়েন্ট</span><span class="font-bold" id="bill-ips-val">0 ৳</span></div>
+              <div class="flex justify-between text-sm font-bold text-emerald-900 border-t border-emerald-200 pt-2 mt-1">
+                <span>মোট কাজের মজুরি</span>
+                <span id="bill-grand-total">0 ৳</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Materials List -->
+        <div class="app-card p-4 space-y-4">
+          <h3 class="text-sm font-bold text-[#0F2942] border-b border-slate-100 pb-2">সম্পূর্ণ মালামালের তালিকা</h3>
+
+          <div>
+            <p class="text-xs font-bold text-[#0F2942] mb-1.5">হোল্ডার, সুইচ ও সকেট</p>
+            <div id="mat-accessories" class="divide-y divide-slate-100 text-xs"></div>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-[#0F2942] mb-1.5">সার্কিট ব্রেকার (DB বোর্ড)</p>
+            <div id="mat-breakers" class="divide-y divide-slate-100 text-xs"></div>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-[#0F2942] mb-1.5">প্রয়োজনীয় তারের সাইজ (ছোট থেকে বড়)</p>
+            <div id="mat-wires" class="flex flex-wrap gap-1.5 pt-1"></div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="grid grid-cols-1 gap-2 no-print pt-1">
+          <button type="button" id="btn-copy"
+            class="w-full py-3 rounded-xl bg-[#0F2942] hover:bg-[#091A2B] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            লিস্ট কপি করুন
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btn-whatsapp"
+              class="py-3 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.93 11.93 0 005.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.4zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.85 9.85 0 01-1.51-5.24c0-5.44 4.43-9.87 9.87-9.87 2.64 0 5.12 1.03 6.98 2.89a9.82 9.82 0 012.89 6.98c0 5.44-4.43 9.84-9.88 9.84zm5.42-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              WhatsApp শেয়ার
+            </button>
+            <button type="button" id="btn-print"
+              class="py-3 rounded-xl bg-white hover:bg-slate-50 text-[#0F2942] border border-slate-300 font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+              </svg>
+              প্রিন্ট / PDF
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- ==================== FLOATING BOTTOM BAR (TAB 1) ==================== -->
+    <div id="live-bottom-bar" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[456px] bg-[#0F2942] text-white rounded-2xl px-4 py-2.5 shadow-xl flex items-center justify-between z-20 border border-slate-700/80 no-print">
+      <div class="flex items-center gap-3">
+        <div>
+          <p class="text-[10px] text-slate-300 leading-none">মোট লোড</p>
+          <p class="text-sm font-bold text-[#F59E0B] mt-0.5" id="bar-kw">0.00 kW</p>
+        </div>
+        <div class="w-px h-7 bg-slate-600/80"></div>
+        <div>
+          <p class="text-[10px] text-slate-300 leading-none">মোট পয়েন্ট</p>
+          <p class="text-sm font-bold text-[#10B981] mt-0.5"><span id="bar-pts">0</span> টি</p>
+        </div>
+      </div>
+      <button type="button" id="btn-go-calc"
+        class="bg-[#F59E0B] hover:bg-amber-600 text-[#0F2942] text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1 transition-colors">
+        হিসাব দেখুন
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ==================== INLINE RESET MODAL ==================== -->
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px] z-50 hidden flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="text-center space-y-1">
+        <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-[#0F2942] text-base">নতুন হিসাব শুরু করবেন?</h3>
+        <p class="text-xs text-slate-500">বর্তমান সব রুম ও তথ্য মুছে শূন্য (0) অবস্থায় ফিরে যাবে।</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="btn-reset-cancel" class="py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50">বাতিল</button>
+        <button type="button" id="btn-reset-confirm" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">রিসেট করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-[#0F2942] text-white px-4 py-2 rounded-full text-xs font-semibold shadow-lg z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-200 flex items-center gap-1.5 no-print">
+    <svg class="w-4 h-4 text-[#10B981]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+    </svg>
+    <span id="toast-msg">সফল হয়েছে</span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'mou_electric_state_v1';
+      var PF = 0.85;
+      var WIRE_LADDER = ['4.0 rm', '6.0 rm', '10.0 rm', '16.0 rm', '25.0 rm'];
+
+      var ITEM_SPECS = [
+        {
+          key: 'lights',
+          label: 'লাইট / হোল্ডার',
+          watt: 60,
+          sub: '60W',
+          icon: '<svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>'
+        },
+        {
+          key: 'fans',
+          label: 'সিলিং / এক্সহস্ট ফ্যান',
+          watt: 75,
+          sub: '75W',
+          icon: '<svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path stroke-linecap="round" d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>'
+        },
+        {
+          key: 'sockets',
+          label: 'সাধারণ সকেট 2/3-পিন',
+          watt: 100,
+          sub: '100W',
+          icon: '<svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path stroke-linecap="round" d="M9 10v2M15 10v2M12 14v2"/></svg>'
+        },
+        {
+          key: 'powerSockets',
+          label: 'পাওয়ার সকেট / ফ্রিজ-টিভি',
+          watt: 500,
+          sub: '500W',
+          icon: '<svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>'
+        },
+        {
+          key: 'acs',
+          label: 'এসি / গিজার / পাম্প পয়েন্ট',
+          watt: 1500,
+          sub: '1500W',
+          icon: '<svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>'
+        },
+        {
+          key: 'ips',
+          label: 'IPS লাইন পয়েন্ট',
+          watt: 60,
+          sub: '60W • আলাদা IPS লাইন',
+          icon: '<svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path stroke-linecap="round" d="M21 10v4M7 12h4M9 10v4"/></svg>'
+        }
+      ];
+
+      function toBnNum(num) {
+        var digits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(num).replace(/\d/g, function (d) { return digits[Number(d)]; });
+      }
+
+      function createDefaultRoom() {
+        return {
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          name: '',
+          lights: 0,
+          fans: 0,
+          sockets: 0,
+          powerSockets: 0,
+          acs: 0,
+          ips: 0
+        };
+      }
+
+      function getDefaultState() {
+        return {
+          projectName: '',
+          phase: 'single',
+          distance: 0,
+          includeLabor: false,
+          rates: { normal: 150, power: 250, heavy: 500, ips: 150 },
+          rooms: [createDefaultRoom()]
+        };
+      }
+
+      function normalizeState(parsed) {
+        if (!parsed || typeof parsed !== 'object') return getDefaultState();
+        if (!Array.isArray(parsed.rooms) || parsed.rooms.length === 0) return getDefaultState();
+
+        var rates = parsed.rates || {};
+        return {
+          projectName: typeof parsed.projectName === 'string' ? parsed.projectName : '',
+          phase: parsed.phase === 'three' ? 'three' : 'single',
+          distance: Number.isFinite(Number(parsed.distance)) ? Math.max(0, Number(parsed.distance)) : 0,
+          includeLabor: Boolean(parsed.includeLabor),
+          rates: {
+            normal: Number.isFinite(Number(rates.normal)) ? Math.max(0, Number(rates.normal)) : 150,
+            power: Number.isFinite(Number(rates.power)) ? Math.max(0, Number(rates.power)) : 250,
+            heavy: Number.isFinite(Number(rates.heavy)) ? Math.max(0, Number(rates.heavy)) : 500,
+            ips: Number.isFinite(Number(rates.ips)) ? Math.max(0, Number(rates.ips)) : 150
+          },
+          rooms: parsed.rooms.map(function (r) {
+            return {
+              id: r && r.id ? r.id : Date.now() + Math.floor(Math.random() * 10000),
+              name: r && typeof r.name === 'string' ? r.name : '',
+              lights: Math.max(0, parseInt(r && r.lights, 10) || 0),
+              fans: Math.max(0, parseInt(r && r.fans, 10) || 0),
+              sockets: Math.max(0, parseInt(r && r.sockets, 10) || 0),
+              powerSockets: Math.max(0, parseInt(r && r.powerSockets, 10) || 0),
+              acs: Math.max(0, parseInt(r && r.acs, 10) || 0),
+              ips: Math.max(0, parseInt(r && r.ips, 10) || 0)
+            };
+          })
+        };
+      }
+
+      var state = getDefaultState();
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.rooms) && parsed.rooms.length > 0) {
+              state = normalizeState(parsed);
+              return;
+            }
+          }
+        } catch (err) {
+          // Ignore storage/parse errors and fall back to default state
+        }
+        state = getDefaultState();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota or sandbox errors
+        }
+      }
+
+      function calcCurrent(watts, phase) {
+        if (watts <= 0) return 0;
+        if (phase === 'three') {
+          return watts / (Math.sqrt(3) * 440 * PF);
+        }
+        return watts / (220 * PF);
+      }
+
+      function getMainWire(amps, distanceFt) {
+        var idx = 0;
+        if (amps <= 20) idx = 0;
+        else if (amps <= 32) idx = 1;
+        else if (amps <= 45) idx = 2;
+        else if (amps <= 63) idx = 3;
+        else idx = 4;
+
+        var bumped = false;
+        if (distanceFt > 50 && idx < WIRE_LADDER.length - 1) {
+          idx += 1;
+          bumped = true;
+        }
+        return { size: WIRE_LADDER[idx], bumped: bumped };
+      }
+
+      function getMainBreaker(amps, phase) {
+        if (amps > 100) return 'MCCB + Busbar';
+        var rating = 32;
+        if (amps <= 25) rating = 32;
+        else if (amps <= 34) rating = 40;
+        else if (amps <= 55) rating = 63;
+        else if (amps <= 70) rating = 80;
+        else rating = 100;
+        return phase === 'single' ? rating + 'A DP' : rating + 'A TP';
+      }
+
+      function getRccb(amps) {
+        var rating = 40;
+        if (amps <= 34) rating = 40;
+        else if (amps <= 55) rating = 63;
+        else rating = 100;
+        return {
+          short: rating + 'A RCCB',
+          full: rating + 'A RCCB (30mA)'
+        };
+      }
+
+      function escapeAttr(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function computeAll() {
+        var totalWatts = 0;
+        var ptsNormal = 0, ptsPower = 0, ptsHeavy = 0, ptsIps = 0;
+        var holders = 0, fans = 0, stdSockets = 0;
+        var mcbs = { '6A': 0, '10A': 0, '16A': 0, '20A': 0, '25A': 0, '32A': 0 };
+        var wireSet = {};
+        var roomResults = [];
+
+        state.rooms.forEach(function (room, idx) {
+          var rLightFanSockW = room.lights * 60 + room.fans * 75 + room.sockets * 100;
+          var rPowerW = room.powerSockets * 500;
+          var rHeavyW = room.acs * 1500;
+          var rIpsW = room.ips * 60;
+
+          totalWatts += rLightFanSockW + rPowerW + rHeavyW + rIpsW;
+
+          holders += room.lights;
+          fans += room.fans;
+          stdSockets += room.sockets;
+
+          ptsNormal += room.lights + room.fans + room.sockets;
+          ptsPower += room.powerSockets;
+          ptsHeavy += room.acs;
+          ptsIps += room.ips;
+
+          var circuits = [];
+
+          if (rLightFanSockW > 0) {
+            var lfAmp = calcCurrent(rLightFanSockW, 'single');
+            var lfWire = lfAmp > 8 ? '2.5 rm' : '1.5 rm';
+            var lfMcb = lfAmp <= 4 ? '6A' : '10A';
+            mcbs[lfMcb] += 1;
+            wireSet[lfWire] = true;
+            circuits.push({
+              label: 'লাইট, ফ্যান ও সাধারণ সকেট',
+              wire: lfWire,
+              mcb: lfMcb + ' MCB',
+              watt: rLightFanSockW,
+              tone: 'slate'
+            });
+          }
+
+          if (rPowerW > 0) {
+            var pAmp = calcCurrent(rPowerW, 'single');
+            var pMcb = pAmp <= 12 ? '16A' : '20A';
+            mcbs[pMcb] += 1;
+            wireSet['2.5 rm'] = true;
+            circuits.push({
+              label: 'পাওয়ার সকেট (ফ্রিজ/টিভি)',
+              wire: '2.5 rm',
+              mcb: pMcb + ' MCB',
+              watt: rPowerW,
+              tone: 'emerald'
+            });
+          }
+
+          if (room.acs > 0) {
+            for (var i = 0; i < room.acs; i++) {
+              var acWire = '4.0 rm';
+              var acMcb = '25A';
+              mcbs[acMcb] += 1;
+              wireSet[acWire] = true;
+              circuits.push({
+                label: 'এসি / গিজার / পাম্প #' + (i + 1),
+                wire: acWire,
+                mcb: acMcb + ' MCB',
+                watt: 1500,
+                tone: 'amber'
+              });
+            }
+          }
+
+          if (room.ips > 0) {
+            wireSet['1.5 rm'] = true;
+            circuits.push({
+              label: 'IPS লাইন (' + room.ips + ' পয়েন্ট)',
+              wire: '1.5 rm',
+              mcb: 'আলাদা IPS সাব-লাইন',
+              watt: rIpsW,
+              tone: 'indigo'
+            });
+          }
+
+          roomResults.push({
+            name: room.name.trim() ? room.name.trim() : 'রুম ' + toBnNum(idx + 1),
+            totalW: rLightFanSockW + rPowerW + rHeavyW + rIpsW,
+            circuits: circuits
+          });
+        });
+
+        var totalKW = totalWatts / 1000;
+        var totalAmps = calcCurrent(totalWatts, state.phase);
+        var mainWire = getMainWire(totalAmps, state.distance);
+        wireSet[mainWire.size] = true;
+
+        var mainBreaker = getMainBreaker(totalAmps, state.phase);
+        var rccb = getRccb(totalAmps);
+
+        var sortedWires = Object.keys(wireSet).sort(function (a, b) {
+          return parseFloat(a) - parseFloat(b);
+        });
+
+        return {
+          totalWatts: totalWatts,
+          totalKW: totalKW,
+          totalAmps: totalAmps,
+          mainWire: mainWire,
+          mainBreaker: mainBreaker,
+          rccb: rccb,
+          mcbs: mcbs,
+          sortedWires: sortedWires,
+          roomResults: roomResults,
+          counts: {
+            holders: holders,
+            fans: fans,
+            switches: ptsNormal,
+            stdSockets: stdSockets,
+            powerSockets: ptsPower,
+            heavy: ptsHeavy,
+            ips: ptsIps
+          },
+          points: {
+            normal: ptsNormal,
+            power: ptsPower,
+            heavy: ptsHeavy,
+            ips: ptsIps,
+            grand: ptsNormal + ptsPower + ptsHeavy + ptsIps
+          }
+        };
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        var msgEl = document.getElementById('toast-msg');
+        if (!el || !msgEl) return;
+        msgEl.textContent = msg;
+        el.classList.remove('opacity-0', '-translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('opacity-0', '-translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      function syncSetupInputs() {
+        document.getElementById('project-name').value = state.projectName;
+        document.getElementById('meter-distance').value = state.distance;
+        document.getElementById('labor-toggle').checked = state.includeLabor;
+        document.getElementById('rate-normal').value = state.rates.normal;
+        document.getElementById('rate-power').value = state.rates.power;
+        document.getElementById('rate-heavy').value = state.rates.heavy;
+        document.getElementById('rate-ips').value = state.rates.ips;
+
+        document.getElementById('labor-section').classList.toggle('hidden', !state.includeLabor);
+        document.getElementById('distance-note').classList.toggle('hidden', !(state.distance > 50));
+
+        var sBtn = document.getElementById('btn-phase-single');
+        var tBtn = document.getElementById('btn-phase-three');
+        if (state.phase === 'single') {
+          sBtn.className = 'py-2 rounded-lg text-xs font-bold transition-all bg-white text-[#0F2942] shadow-sm border border-slate-200';
+          tBtn.className = 'py-2 rounded-lg text-xs font-semibold transition-all text-slate-500 hover:text-[#0F2942]';
+        } else {
+          tBtn.className = 'py-2 rounded-lg text-xs font-bold transition-all bg-white text-[#0F2942] shadow-sm border border-slate-200';
+          sBtn.className = 'py-2 rounded-lg text-xs font-semibold transition-all text-slate-500 hover:text-[#0F2942]';
+        }
+      }
+
+      function renderRooms() {
+        var container = document.getElementById('rooms-container');
+        if (!container) return;
+
+        var html = state.rooms.map(function (room, idx) {
+          var rows = ITEM_SPECS.map(function (spec) {
+            var val = room[spec.key] || 0;
+            return (
+              '<div class="flex items-center justify-between py-2.5 border-t border-slate-100 first:border-t-0">' +
+                '<div class="flex items-center gap-2.5 min-w-0">' +
+                  '<div class="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0">' +
+                    spec.icon +
+                  '</div>' +
+                  '<div class="min-w-0">' +
+                    '<p class="text-[13px] font-semibold text-[#0F2942] truncate">' + spec.label + '</p>' +
+                    '<p class="text-[10px] font-medium text-slate-400">' + spec.sub + '</p>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-2 shrink-0">' +
+                  '<button type="button" data-action="dec" data-room-id="' + room.id + '" data-key="' + spec.key + '" class="stepper-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base flex items-center justify-center">−</button>' +
+                  '<span id="cnt-' + room.id + '-' + spec.key + '" class="w-6 text-center text-sm font-bold text-[#0F2942]">' + val + '</span>' +
+                  '<button type="button" data-action="inc" data-room-id="' + room.id + '" data-key="' + spec.key + '" class="stepper-btn w-8 h-8 rounded-lg bg-[#0F2942] hover:bg-[#091A2B] text-white font-bold text-base flex items-center justify-center">+</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          return (
+            '<div class="app-card overflow-hidden border-l-4 border-l-[#0F2942]" data-card-id="' + room.id + '">' +
+              '<div class="bg-slate-50/90 px-3.5 py-2.5 border-b border-slate-100 flex items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-2.5 flex-1 min-w-0">' +
+                  '<span class="w-7 h-7 rounded-lg bg-[#0F2942] text-white text-xs font-bold flex items-center justify-center shrink-0">' + toBnNum(idx + 1) + '</span>' +
+                  '<input type="text" data-action="rename" data-room-id="' + room.id + '" value="' + escapeAttr(room.name) + '" placeholder="রুমের নাম লিখুন" class="bg-white border border-slate-200 font-semibold text-sm text-[#0F2942] placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/15 rounded-lg px-2.5 py-1.5 w-full transition-all" />' +
+                '</div>' +
+                '<button type="button" data-action="delete" data-room-id="' + room.id + '" title="রুম মুছুন" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0">' +
+                  '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>' +
+                '</button>' +
+              '</div>' +
+              '<div class="px-3.5 py-1">' + rows + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        container.innerHTML = html;
+      }
+
+      function updateCalculationsUI() {
+        var d = computeAll();
+        var kwStr = d.totalKW.toFixed(2);
+
+        // Floating Bottom Bar
+        document.getElementById('bar-kw').textContent = kwStr + ' kW';
+        document.getElementById('bar-pts').textContent = d.points.grand;
+
+        // Warnings
+        var show3Phase = state.phase === 'single' && (d.totalKW >= 10 || d.totalAmps >= 50);
+        document.getElementById('alert-three-phase').classList.toggle('hidden', !show3Phase);
+        document.getElementById('alert-mccb').classList.toggle('hidden', !(d.totalAmps > 100));
+
+        // Hero Card
+        document.getElementById('hero-phase-label').textContent = state.phase === 'single' ? 'সিঙ্গেল ফেজ (220V)' : 'থ্রি ফেজ (440V)';
+        document.getElementById('hero-kw').textContent = kwStr + ' kW';
+        document.getElementById('hero-amp').textContent = d.totalAmps.toFixed(1) + ' A';
+        document.getElementById('hero-main-wire').textContent = d.mainWire.size;
+        document.getElementById('hero-main-breaker').textContent = d.mainBreaker;
+        document.getElementById('hero-rccb').textContent = d.rccb.short;
+        document.getElementById('hero-rccb-full').textContent = 'সুপারিশকৃত সুরক্ষা ব্রেকার: ' + d.rccb.full;
+
+        // MCB Grid
+        var mcbKeys = ['6A', '10A', '16A', '20A', '25A', '32A'];
+        document.getElementById('mcb-grid').innerHTML = mcbKeys.map(function (k) {
+          var qty = d.mcbs[k];
+          var active = qty > 0;
+          return (
+            '<div class="rounded-xl p-2.5 border flex items-center justify-between ' +
+            (active ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200 opacity-55') + '">' +
+              '<span class="text-xs font-bold ' + (active ? 'text-amber-950' : 'text-slate-500') + '">' + k + ' MCB</span>' +
+              '<span class="text-xs font-bold px-2 py-0.5 rounded-lg ' + (active ? 'bg-[#F59E0B] text-[#0F2942]' : 'bg-slate-200 text-slate-600') + '">' + qty + ' টি</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        // Room Circuits
+        document.getElementById('room-circuits-container').innerHTML = d.roomResults.map(function (r) {
+          var body = r.circuits.length ? r.circuits.map(function (c) {
+            var toneMap = {
+              slate: 'bg-slate-100 text-slate-800 border-slate-200',
+              emerald: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+              amber: 'bg-amber-50 text-amber-900 border-amber-200',
+              indigo: 'bg-indigo-50 text-indigo-800 border-indigo-200'
+            };
+            return (
+              '<div class="py-2 flex items-center justify-between gap-2 border-t border-slate-100 first:border-t-0">' +
+                '<div class="min-w-0">' +
+                  '<p class="text-xs font-semibold text-[#0F2942] truncate">' + escapeAttr(c.label) + '</p>' +
+                  '<p class="text-[10px] text-slate-400">' + c.watt + 'W</p>' +
+                '</div>' +
+                '<div class="flex items-center gap-1 shrink-0">' +
+                  '<span class="text-[11px] font-bold bg-sky-50 text-[#0F2942] border border-sky-200 px-2 py-0.5 rounded-md">' + c.wire + '</span>' +
+                  '<span class="text-[11px] font-bold border px-2 py-0.5 rounded-md ' + toneMap[c.tone] + '">' + c.mcb + '</span>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('') : '<p class="text-xs text-slate-400 py-2">কোনো লোড যুক্ত করা হয়নি</p>';
+
+          return (
+            '<div class="app-card px-3.5 py-2.5">' +
+              '<div class="flex items-center justify-between pb-1.5">' +
+                '<h4 class="text-sm font-bold text-[#0F2942]">' + escapeAttr(r.name) + '</h4>' +
+                '<span class="text-[11px] font-semibold text-slate-500">' + r.totalW + 'W</span>' +
+              '</div>' +
+              body +
+            '</div>'
+          );
+        }).join('');
+
+        // Tab 3 Points
+        document.getElementById('est-grand-points').textContent = d.points.grand;
+        document.getElementById('est-pts-normal').textContent = d.points.normal;
+        document.getElementById('est-pts-power').textContent = d.points.power;
+        document.getElementById('est-pts-heavy').textContent = d.points.heavy;
+        document.getElementById('est-pts-ips').textContent = d.points.ips;
+
+        // Tab 3 Labor Bill
+        var bN = d.points.normal * state.rates.normal;
+        var bP = d.points.power * state.rates.power;
+        var bH = d.points.heavy * state.rates.heavy;
+        var bI = d.points.ips * state.rates.ips;
+        var bGrand = bN + bP + bH + bI;
+
+        document.getElementById('bill-normal-desc').textContent = 'সাধারণ পয়েন্ট (' + d.points.normal + ' × ' + state.rates.normal + '৳)';
+        document.getElementById('bill-normal-val').textContent = bN.toLocaleString() + ' ৳';
+        document.getElementById('bill-power-desc').textContent = 'পাওয়ার পয়েন্ট (' + d.points.power + ' × ' + state.rates.power + '৳)';
+        document.getElementById('bill-power-val').textContent = bP.toLocaleString() + ' ৳';
+        document.getElementById('bill-heavy-desc').textContent = 'হেভি পয়েন্ট (' + d.points.heavy + ' × ' + state.rates.heavy + '৳)';
+        document.getElementById('bill-heavy-val').textContent = bH.toLocaleString() + ' ৳';
+        document.getElementById('bill-ips-desc').textContent = 'IPS পয়েন্ট (' + d.points.ips + ' × ' + state.rates.ips + '৳)';
+        document.getElementById('bill-ips-val').textContent = bI.toLocaleString() + ' ৳';
+        document.getElementById('bill-grand-total').textContent = bGrand.toLocaleString() + ' ৳';
+
+        // Tab 3 Accessories
+        var accRows = [
+          ['লাইট হোল্ডার', d.counts.holders + ' টি'],
+          ['ফ্যান পয়েন্ট', d.counts.fans + ' টি'],
+          ['সাধারণ সুইচ', d.counts.switches + ' টি'],
+          ['সাধারণ সকেট (2/3-পিন)', d.counts.stdSockets + ' টি'],
+          ['পাওয়ার সকেট (ফ্রিজ/টিভি)', d.counts.powerSockets + ' টি'],
+          ['হেভি পয়েন্ট (AC/গিজার/পাম্প)', d.counts.heavy + ' টি'],
+          ['IPS পয়েন্ট', d.counts.ips + ' টি']
+        ];
+        document.getElementById('mat-accessories').innerHTML = accRows.map(function (row) {
+          return '<div class="py-1.5 flex justify-between"><span class="text-slate-600">' + row[0] + '</span><span class="font-bold text-[#0F2942]">' + row[1] + '</span></div>';
+        }).join('');
+
+        // Tab 3 Breakers
+        var brkRows = [
+          ['মেইন ব্রেকার (' + d.mainBreaker + ')', '১ টি'],
+          ['সুরক্ষা ব্রেকার (' + d.rccb.full + ')', '১ টি']
+        ];
+        mcbKeys.forEach(function (k) {
+          if (d.mcbs[k] > 0) brkRows.push([k + ' MCB', d.mcbs[k] + ' টি']);
+        });
+        document.getElementById('mat-breakers').innerHTML = brkRows.map(function (row) {
+          return '<div class="py-1.5 flex justify-between"><span class="text-slate-600">' + row[0] + '</span><span class="font-bold text-[#0F2942]">' + row[1] + '</span></div>';
+        }).join('');
+
+        // Tab 3 Wires
+        document.getElementById('mat-wires').innerHTML = d.sortedWires.map(function (w) {
+          return '<span class="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-lg">' + w + '</span>';
+        }).join('');
+
+        // Print Subtitle
+        var pName = state.projectName.trim() ? 'প্রজেক্ট: ' + state.projectName.trim() + ' | ' : '';
+        document.getElementById('print-subtitle').textContent = pName + 'মোট লোড: ' + kwStr + ' kW | কারেন্ট: ' + d.totalAmps.toFixed(1) + ' A | মোট পয়েন্ট: ' + d.points.grand + ' টি';
+      }
+
+      function switchTab(tab) {
+        ['input', 'calc', 'estimate'].forEach(function (t) {
+          var pane = document.getElementById('tab-' + t);
+          var btn = document.getElementById('tab-btn-' + t);
+          if (pane) pane.classList.toggle('hidden', t !== tab);
+          if (btn) {
+            if (t === tab) {
+              btn.className = 'py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap flex items-center justify-center transition-all bg-[#0F2942] text-white shadow-sm';
+            } else {
+              btn.className = 'py-2 px-1 rounded-lg text-[11px] sm:text-xs font-semibold whitespace-nowrap flex items-center justify-center transition-all text-slate-600 hover:text-[#0F2942]';
+            }
+          }
+        });
+        document.getElementById('live-bottom-bar').classList.toggle('hidden', tab !== 'input');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateCalculationsUI();
+      }
+
+      function buildShareText() {
+        var d = computeAll();
+        var kwStr = d.totalKW.toFixed(2);
+        var title = state.projectName.trim() ? 'MOU Electric • প্রজেক্ট: ' + state.projectName.trim() : 'MOU Electric • মৌ ইলেকট্রিক';
+        var lines = [
+          '⚡ *' + title + '*',
+          'সংযোগ: ' + (state.phase === 'single' ? 'সিঙ্গেল ফেজ (220V)' : 'থ্রি ফেজ (440V)'),
+          'মোট লোড: ' + kwStr + ' kW | অ্যাম্পিয়ার: ' + d.totalAmps.toFixed(1) + ' A',
+          'মেইন তার (Meter→DB): ' + d.mainWire.size,
+          '',
+          '🛡️ *সার্কিট ব্রেকার (DB):*',
+          '• মেইন ব্রেকার (' + d.mainBreaker + '): ১ টি',
+          '• সুরক্ষা ব্রেকার (' + d.rccb.full + '): ১ টি'
+        ];
+
+        ['6A', '10A', '16A', '20A', '25A', '32A'].forEach(function (k) {
+          if (d.mcbs[k] > 0) lines.push('• ' + k + ' MCB: ' + d.mcbs[k] + ' টি');
+        });
+
+        lines.push('');
+        lines.push('💡 *হোল্ডার, সুইচ ও সকেট:*');
+        lines.push('• লাইট হোল্ডার: ' + d.counts.holders + ' টি');
+        lines.push('• ফ্যান পয়েন্ট: ' + d.counts.fans + ' টি');
+        lines.push('• সাধারণ সুইচ: ' + d.counts.switches + ' টি');
+        lines.push('• সাধারণ সকেট: ' + d.counts.stdSockets + ' টি');
+        lines.push('• পাওয়ার সকেট: ' + d.counts.powerSockets + ' টি');
+        lines.push('• হেভি পয়েন্ট (AC/গিজার/পাম্প): ' + d.counts.heavy + ' টি');
+        lines.push('• IPS পয়েন্ট: ' + d.counts.ips + ' টি');
+        lines.push('• *সর্বমোট পয়েন্ট:* ' + d.points.grand + ' টি');
+
+        if (state.includeLabor) {
+          var bN = d.points.normal * state.rates.normal;
+          var bP = d.points.power * state.rates.power;
+          var bH = d.points.heavy * state.rates.heavy;
+          var bI = d.points.ips * state.rates.ips;
+          lines.push('');
+          lines.push('💰 *কাজের মজুরির হিসাব:*');
+          lines.push('• সাধারণ পয়েন্ট (' + d.points.normal + ' × ' + state.rates.normal + '৳): ' + bN.toLocaleString() + ' ৳');
+          lines.push('• পাওয়ার পয়েন্ট (' + d.points.power + ' × ' + state.rates.power + '৳): ' + bP.toLocaleString() + ' ৳');
+          lines.push('• হেভি পয়েন্ট (' + d.points.heavy + ' × ' + state.rates.heavy + '৳): ' + bH.toLocaleString() + ' ৳');
+          lines.push('• IPS পয়েন্ট (' + d.points.ips + ' × ' + state.rates.ips + '৳): ' + bI.toLocaleString() + ' ৳');
+          lines.push('• *মোট মজুরি:* ' + (bN + bP + bH + bI).toLocaleString() + ' ৳');
+        }
+
+        lines.push('');
+        lines.push('🧵 *প্রয়োজনীয় তারের সাইজ:* ' + d.sortedWires.join(', '));
+        return lines.join('\n');
+      }
+
+      function copyToClipboard(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast('লিস্ট কপি হয়েছে!');
+        } else {
+          showToast('কপি করা যায়নি');
+        }
+      }
+
+      function bindEvents() {
+        // Tab buttons
+        ['input', 'calc', 'estimate'].forEach(function (t) {
+          document.getElementById('tab-btn-' + t).addEventListener('click', function () {
+            switchTab(t);
+          });
+        });
+
+        // Floating bar CTA
+        document.getElementById('btn-go-calc').addEventListener('click', function () {
+          switchTab('calc');
+        });
+
+        // Phase toggles
+        document.getElementById('btn-phase-single').addEventListener('click', function () {
+          state.phase = 'single';
+          saveState();
+          syncSetupInputs();
+          updateCalculationsUI();
+        });
+        document.getElementById('btn-phase-three').addEventListener('click', function () {
+          state.phase = 'three';
+          saveState();
+          syncSetupInputs();
+          updateCalculationsUI();
+        });
+
+        // Project Name & Distance (live, no re-render of inputs)
+        document.getElementById('project-name').addEventListener('input', function (e) {
+          state.projectName = e.target.value;
+          saveState();
+          updateCalculationsUI();
+        });
+        document.getElementById('meter-distance').addEventListener('input', function (e) {
+          var v = parseFloat(e.target.value);
+          state.distance = Number.isFinite(v) && v >= 0 ? v : 0;
+          document.getElementById('distance-note').classList.toggle('hidden', !(state.distance > 50));
+          saveState();
+          updateCalculationsUI();
+        });
+
+        // Add Room
+        document.getElementById('btn-add-room').addEventListener('click', function () {
+          state.rooms.push(createDefaultRoom());
+          saveState();
+          renderRooms();
+          updateCalculationsUI();
+          showToast('নতুন রুম যোগ হয়েছে');
+        });
+
+        // Delegated events inside rooms container
+        var roomsContainer = document.getElementById('rooms-container');
+        roomsContainer.addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          var action = btn.getAttribute('data-action');
+          var roomId = btn.getAttribute('data-room-id');
+          var room = state.rooms.find(function (r) { return String(r.id) === String(roomId); });
+          if (!room) return;
+
+          if (action === 'delete') {
+            if (state.rooms.length <= 1) {
+              // Reset the single remaining room to 0 instead of leaving list empty
+              room.name = '';
+              room.lights = 0; room.fans = 0; room.sockets = 0;
+              room.powerSockets = 0; room.acs = 0; room.ips = 0;
+              saveState();
+              renderRooms();
+              updateCalculationsUI();
+              showToast('রুমের তথ্য ০ করা হয়েছে');
+            } else {
+              state.rooms = state.rooms.filter(function (r) { return String(r.id) !== String(roomId); });
+              saveState();
+              renderRooms();
+              updateCalculationsUI();
+              showToast('রুম মুছে ফেলা হয়েছে');
+            }
+            return;
+          }
+
+          if (action === 'inc' || action === 'dec') {
+            var key = btn.getAttribute('data-key');
+            var delta = action === 'inc' ? 1 : -1;
+            var nextVal = Math.max(0, Math.min(99, (room[key] || 0) + delta));
+            room[key] = nextVal;
+            var span = document.getElementById('cnt-' + room.id + '-' + key);
+            if (span) span.textContent = nextVal;
+            saveState();
+            updateCalculationsUI();
+          }
+        });
+
+        roomsContainer.addEventListener('input', function (e) {
+          var target = e.target;
+          if (target.getAttribute('data-action') === 'rename') {
+            var roomId = target.getAttribute('data-room-id');
+            var room = state.rooms.find(function (r) { return String(r.id) === String(roomId); });
+            if (room) {
+              room.name = target.value;
+              saveState();
+              updateCalculationsUI();
+            }
+          }
+        });
+
+        // Labor Toggle & Rates
+        document.getElementById('labor-toggle').addEventListener('change', function (e) {
+          state.includeLabor = e.target.checked;
+          document.getElementById('labor-section').classList.toggle('hidden', !state.includeLabor);
+          saveState();
+          updateCalculationsUI();
+        });
+
+        ['normal', 'power', 'heavy', 'ips'].forEach(function (rateKey) {
+          document.getElementById('rate-' + rateKey).addEventListener('input', function (e) {
+            var v = parseFloat(e.target.value);
+            state.rates[rateKey] = Number.isFinite(v) && v >= 0 ? v : 0;
+            saveState();
+            updateCalculationsUI();
+          });
+        });
+
+        // Copy / WhatsApp / Print
+        document.getElementById('btn-copy').addEventListener('click', function () {
+          copyToClipboard(buildShareText());
+        });
+        document.getElementById('btn-whatsapp').addEventListener('click', function () {
+          var url = 'https://wa.me/?text=' + encodeURIComponent(buildShareText());
+          window.open(url, '_blank');
+        });
+        document.getElementById('btn-print').addEventListener('click', function () {
+          window.print();
+        });
+
+        // Reset Modal
+        var resetModal = document.getElementById('reset-modal');
+        document.getElementById('btn-reset-open').addEventListener('click', function () {
+          resetModal.classList.remove('hidden');
+        });
+        document.getElementById('btn-reset-cancel').addEventListener('click', function () {
+          resetModal.classList.add('hidden');
+        });
+        document.getElementById('btn-reset-confirm').addEventListener('click', function () {
+          state = getDefaultState();
+          saveState();
+          syncSetupInputs();
+          renderRooms();
+          updateCalculationsUI();
+          resetModal.classList.add('hidden');
+          switchTab('input');
+          showToast('নতুন হিসাব শুরু হয়েছে');
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        loadState();
+        syncSetupInputs();
+        renderRooms();
+        updateCalculationsUI();
+        bindEvents();
+      });
+    })();
+  </script>
+</body>
+</html>
