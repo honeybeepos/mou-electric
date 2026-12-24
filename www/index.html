@@ -381,6 +381,7 @@
 
       <!-- ==================== TAB 3: মালামাল ও বিল ==================== -->
       <section id="tab-estimate" class="tab-pane hidden space-y-3.5">
+        <button type="button" id="quote-open" class="no-print w-full py-3 rounded-xl bg-[#F59E0B] text-black font-bold text-sm">📄 কোটেশন বানান</button>
 
         <!-- Print Only Header -->
         <div class="print-only border-b-2 border-[#0F2942] pb-3 mb-3">
@@ -1137,6 +1138,17 @@
           line('প্রয়োজনীয় ব্যাটারি', Math.ceil(ah) + ' Ah') + line('ব্যাটারি কিনবেন', (series * strings) + ' টি × 12V ' + unit + 'Ah');
       }
 
+      function quoteText() {
+        function v(id) { return document.getElementById(id).value.trim(); }
+        var d = new Date();
+        var head = ['*' + (v('q-shop') || 'MOU Electric') + '*'];
+        if (v('q-phone')) head.push('মোবাইল: ' + v('q-phone'));
+        head.push('তারিখ: ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear());
+        if (v('q-customer')) head.push('কাস্টমার: ' + v('q-customer'));
+        if (state.projectName.trim()) head.push('প্রজেক্ট: ' + state.projectName.trim());
+        return head.concat('', buildShareText().split('\n').slice(1)).join('\n');
+      }
+
       function switchTab(tab) {
         ['input', 'calc', 'estimate', 'ips'].forEach(function (t) {
           var pane = document.getElementById('tab-' + t);
@@ -1235,6 +1247,18 @@
       }
 
       function bindEvents() {
+        var qd = document.getElementById('quote-dash');
+        function preview() { document.getElementById('q-preview').textContent = quoteText().replace(/\*/g, ''); }
+        function show(on) { qd.classList.toggle('hidden', !on); document.body.classList.toggle('quoting', on); document.body.style.overflow = on ? 'hidden' : ''; }
+        ['q-shop', 'q-phone', 'q-customer'].forEach(function (id) {
+          var el = document.getElementById(id);
+          try { el.value = localStorage.getItem('mou-' + id) || ''; } catch (e) {}
+          el.addEventListener('input', function () { try { localStorage.setItem('mou-' + id, el.value); } catch (e) {} preview(); });
+        });
+        document.getElementById('quote-open').addEventListener('click', function () { preview(); show(true); });
+        document.getElementById('quote-close').addEventListener('click', function () { if (history.state && history.state.quote) history.back(); else show(false); });
+        document.getElementById('q-wa').addEventListener('click', function () { window.open('https://wa.me/?text=' + encodeURIComponent(quoteText()), '_blank'); });
+        document.getElementById('q-pdf').addEventListener('click', function () { window.print(); });
         document.querySelectorAll('.ips-in').forEach(function (el) { el.addEventListener('input', updateIPS); });
         document.getElementById('ips-reset').addEventListener('click', function () {
           document.querySelectorAll('.ips-in').forEach(function (el) { el.value = 0; });
@@ -1511,7 +1535,26 @@
       });
     })();
   </script>
-<div id="wire-app" class="hidden fixed inset-0 flex flex-col" style="z-index:100;background:#000">
+<div id="quote-dash" class="hidden fixed inset-0 overflow-y-auto p-3" style="z-index:100;background:#F4F6F9">
+    <div class="max-w-md mx-auto space-y-3">
+      <button type="button" id="quote-close" class="q-hide w-full rounded-xl bg-black text-white py-3 text-sm font-bold">← ফিরে যান</button>
+      <div class="q-hide app-card p-4 space-y-2"><input type="text" id="q-shop" placeholder="দোকান / আপনার নাম" aria-label="দোকান / আপনার নাম" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-[#0F2942]"><input type="tel" id="q-phone" placeholder="মোবাইল নম্বর" aria-label="মোবাইল নম্বর" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-[#0F2942]"><input type="text" id="q-customer" placeholder="কাস্টমারের নাম" aria-label="কাস্টমারের নাম" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-[#0F2942]"></div>
+      <div class="app-card p-4"><div id="q-preview" class="text-xs leading-relaxed text-slate-800" style="white-space:pre-wrap"></div></div>
+      <div class="q-hide grid grid-cols-2 gap-2">
+        <button type="button" id="q-wa" class="py-3 rounded-xl bg-[#10B981] text-white text-sm font-bold">WhatsApp</button>
+        <button type="button" id="q-pdf" class="py-3 rounded-xl bg-[#0F2942] text-white text-sm font-bold">PDF / প্রিন্ট</button>
+      </div>
+    </div>
+  </div>
+  <style>
+    body.dark #quote-dash { background: #0B1220 !important; }
+    @media print {
+      body.quoting > *:not(#quote-dash), body.quoting .q-hide { display: none !important; }
+      body.quoting, body.quoting #quote-dash, body.quoting #quote-dash .app-card { position: static !important; overflow: visible !important; background: #fff !important; border: 0 !important; box-shadow: none !important; }
+      body.quoting #q-preview { color: #000 !important; }
+    }
+  </style>
+  <div id="wire-app" class="hidden fixed inset-0 flex flex-col" style="z-index:100;background:#000">
     <button type="button" id="wire-close" class="shrink-0 bg-black text-white py-3 text-sm font-bold">← ফিরে যান</button>
     <iframe id="wire-frame" title="তারের হিসাব" class="flex-1 w-full border-0 bg-white"></iframe>
   </div>
@@ -1536,26 +1579,30 @@
       var dash = document.getElementById('unit-dash');
       function tab() { var b = box.querySelector('button.text-white'); return b ? b.dataset.tab : 'input'; }
       var wire = document.getElementById('wire-app');
-      function now() { return { tab: tab(), dash: !dash.classList.contains('hidden'), wire: !wire.classList.contains('hidden') }; }
+      var quote = document.getElementById('quote-dash');
+      function now() { return { tab: tab(), dash: !dash.classList.contains('hidden'), wire: !wire.classList.contains('hidden'), quote: !quote.classList.contains('hidden') }; }
       var current = now();
       try { history.replaceState(current, ''); } catch (e) {}
       // every new screen (tab or dashboard) becomes one history entry
       var watch = new MutationObserver(function () {
         var next = now();
-        if (next.tab === current.tab && next.dash === current.dash && next.wire === current.wire) return;
+        if (next.tab === current.tab && next.dash === current.dash && next.wire === current.wire && next.quote === current.quote) return;
         current = next;
         try { history.pushState(next, ''); } catch (e) {}
       });
       watch.observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
       watch.observe(dash, { attributes: true, attributeFilter: ['class'] });
       watch.observe(wire, { attributes: true, attributeFilter: ['class'] });
+      watch.observe(quote, { attributes: true, attributeFilter: ['class'] });
       window.addEventListener('popstate', function (e) {
         if (!e.state) return;
         current = e.state;
         if (tab() !== current.tab) document.getElementById('tab-btn-' + current.tab).click();
         dash.classList.toggle('hidden', !current.dash);
         wire.classList.toggle('hidden', !current.wire);
-        document.body.style.overflow = current.dash || current.wire ? 'hidden' : '';
+        quote.classList.toggle('hidden', !current.quote);
+        document.body.classList.toggle('quoting', !!current.quote);
+        document.body.style.overflow = current.dash || current.wire || current.quote ? 'hidden' : '';
       });
     })();
   </script>
