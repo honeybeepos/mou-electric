@@ -170,7 +170,8 @@
             <p class="text-[11px] font-medium text-slate-500 truncate">মৌ ইলেকট্রিক • তার, ব্রেকার ও বিল</p>
           </div>
         </div>
-        <button type="button" id="theme-btn" aria-label="লাইট / নাইট মোড" class="ml-auto mr-2 w-10 h-10 shrink-0 rounded-xl border border-slate-200 bg-white text-lg">🌙</button>
+        <button type="button" id="calc-btn" aria-label="ক্যালকুলেটর মেনু" aria-expanded="false" class="ml-auto mr-1.5 w-10 h-10 shrink-0 rounded-xl border border-slate-200 bg-white text-lg text-[#0F2942]">☰</button>
+        <button type="button" id="theme-btn" aria-label="লাইট / নাইট মোড" class="mr-1.5 w-10 h-10 shrink-0 rounded-xl border border-slate-200 bg-white text-lg">🌙</button>
         <button type="button" id="btn-reset-open" title="রিসেট করুন"
           class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-rose-600 hover:border-rose-200 flex items-center justify-center shadow-xs transition-colors shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -202,6 +203,14 @@
           ৪. IPS হিসাব
         </button>
       </nav>
+    <div id="calc-panel" class="hidden app-card p-4 mt-2 space-y-2.5">
+        <h3 class="text-sm font-bold text-[#0F2942]">এম্পিয়ার / ওয়াট ক্যালকুলেটর</h3>
+        <select id="c-type" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-[#0F2942]">
+          <option value="dc">DC</option><option value="ac">AC সিঙ্গেল ফেজ</option><option value="three">AC থ্রি ফেজ</option>
+        </select>
+        <div class="grid grid-cols-2 gap-2"><label class="block text-xs font-semibold text-slate-600">ভোল্ট (V)<input type="number" inputmode="decimal" min="0" step="any" id="c-volt" value="12" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label><label class="block text-xs font-semibold text-slate-600">পাওয়ার ফ্যাক্টর<input type="number" inputmode="decimal" min="0" step="any" id="c-pf" value="0.8" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label><label class="block text-xs font-semibold text-slate-600">এম্পিয়ার (A)<input type="number" inputmode="decimal" min="0" step="any" id="c-amp" value="" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label><label class="block text-xs font-semibold text-slate-600">ওয়াট (W)<input type="number" inputmode="decimal" min="0" step="any" id="c-watt" value="" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label></div>
+        <p class="text-[11px] text-slate-500">এম্পিয়ার লিখলে ওয়াট, আর ওয়াট লিখলে এম্পিয়ার বের হবে।</p>
+      </div>
     </header>
 
     <!-- ==================== MAIN CONTENT ==================== -->
@@ -1438,6 +1447,35 @@
         var dark = !document.body.classList.contains('dark');
         set(dark);
         try { localStorage.setItem('mou-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      });
+    })();
+  </script>
+<script>
+    (function () {
+      function el(id) { return document.getElementById(id); }
+      var last = 'amp';
+      function calc() {
+        var type = el('c-type').value;
+        var v = parseFloat(el('c-volt').value) || 0;
+        var pf = type === 'dc' ? 1 : Math.min(1, parseFloat(el('c-pf').value) || 0);
+        var k = v * pf * (type === 'three' ? Math.sqrt(3) : 1);
+        var from = el('c-' + last), to = el(last === 'amp' ? 'c-watt' : 'c-amp');
+        var n = parseFloat(from.value);
+        to.value = (isNaN(n) || k <= 0) ? '' : +(last === 'amp' ? n * k : n / k).toFixed(2);
+      }
+      ['amp', 'watt'].forEach(function (x) { el('c-' + x).addEventListener('input', function () { last = x; calc(); }); });
+      ['c-volt', 'c-pf'].forEach(function (id) { el(id).addEventListener('input', calc); });
+      function typeChanged() {
+        var type = el('c-type').value;
+        el('c-volt').value = { dc: 12, ac: 220, three: 440 }[type];
+        el('c-pf').parentElement.classList.toggle('invisible', type === 'dc');
+        calc();
+      }
+      el('c-type').addEventListener('change', typeChanged);
+      typeChanged();
+      el('calc-btn').addEventListener('click', function () {
+        var hidden = el('calc-panel').classList.toggle('hidden');
+        this.setAttribute('aria-expanded', !hidden);
       });
     })();
   </script>
