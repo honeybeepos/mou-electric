@@ -123,6 +123,20 @@
     #tab-box button.text-white { background: #F59E0B; color: #000; }
     summary::-webkit-details-marker { display: none; }
     details[open] .ps-arrow { transform: rotate(180deg); }
+    #setup-card { background: #0F766E; border-color: #0F766E; }
+    #setup-card summary h2, #setup-card .ps-arrow { color: #fff; }
+    #setup-card > div { background: #fff; border-radius: .75rem; padding: .875rem; margin-top: .875rem; }
+    #brk-switch { appearance: none; -webkit-appearance: none; width: 2.75rem; height: 1.5rem; border-radius: 1rem; background: #9CA3AF; position: relative; cursor: pointer; flex-shrink: 0; }
+    #brk-switch::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; transition: left .2s; }
+    #brk-switch:checked { background: #F59E0B; }
+    #brk-switch:checked::after { left: 1.4rem; }
+    body.no-brk .brk-part { display: none !important; }
+    body.no-brk .brk-wide { grid-column: 1 / -1; }
+    body.dark { background: #0B1220 !important; color: #E5E7EB; }
+    body.dark header, body.dark .app-card:not(#setup-card), body.dark #setup-card > div { background: #111B2E !important; border-color: #26344D !important; }
+    body.dark .bg-white, body.dark .bg-slate-50, body.dark .bg-slate-100 { background-color: #1B273D !important; border-color: #2E3E5C !important; }
+    body.dark [class*="text-[#0F2942]"]:not([class*="bg-[#F59E0B]"]), body.dark .text-slate-700, body.dark .text-slate-600, body.dark .text-slate-500 { color: #E5E7EB !important; }
+    body.dark input:not([type="checkbox"]), body.dark select { background: #1B273D !important; color: #fff !important; border-color: #2E3E5C !important; }
   </style>
 </head>
 <body class="min-h-screen flex justify-center bg-[#F4F6F9]">
@@ -144,6 +158,7 @@
             <p class="text-[11px] font-medium text-slate-500 truncate">মৌ ইলেকট্রিক • তার, ব্রেকার ও বিল</p>
           </div>
         </div>
+        <button type="button" id="theme-btn" aria-label="লাইট / নাইট মোড" class="ml-auto mr-2 w-10 h-10 shrink-0 rounded-xl border border-slate-200 bg-white text-lg">🌙</button>
         <button type="button" id="btn-reset-open" title="রিসেট করুন"
           class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-rose-600 hover:border-rose-200 flex items-center justify-center shadow-xs transition-colors shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -184,7 +199,7 @@
       <section id="tab-input" class="tab-pane space-y-3.5">
 
         <!-- Project Setup Card -->
-        <details class="app-card p-4">
+        <details id="setup-card" class="app-card p-4">
           <summary class="flex items-center justify-between cursor-pointer list-none">
             <h2 class="text-sm font-bold text-[#0F2942] flex items-center gap-1.5">
               <svg class="w-4 h-4 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -194,6 +209,7 @@
               প্রজেক্ট সেটআপ
             </h2>
             <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">অটো-সেভ</span>
+            <input type="checkbox" role="switch" id="brk-switch" checked aria-label="DB ও সার্কিট ব্রেকার হিসাব" />
             <span class="ps-arrow text-xs text-[#0F2942]" aria-hidden="true">▼</span>
           </summary>
 
@@ -1133,6 +1149,12 @@
           if (d.mcbs[k] > 0) lines.push('• ' + k + ' MCB: ' + d.mcbs[k] + ' টি');
         });
 
+        if (document.body.classList.contains('no-brk')) {
+          var from = lines.indexOf('🛡️ *সার্কিট ব্রেকার (DB):*');
+          var count = 3 + Object.keys(d.mcbs).filter(function (k) { return d.mcbs[k] > 0; }).length;
+          lines.splice(from, count);
+        }
+
         lines.push('');
         lines.push('💡 *হোল্ডার, সুইচ ও সকেট:*');
         if (d.counts.holders > 0) lines.push('• লাইট হোল্ডার: ' + d.counts.holders + ' টি');
@@ -1372,6 +1394,39 @@
       }).observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
       box.addEventListener('click', function () { setOpen(false); });
       window.addEventListener('scroll', function () { if (window.scrollY > 40) setOpen(false); }, { passive: true });
+    })();
+  </script>
+<script>
+    (function () {
+      var sw = document.getElementById('brk-switch');
+      function el(id) { return document.getElementById(id); }
+      [el('hero-main-breaker').parentElement, el('hero-rccb').parentElement, el('hero-rccb-full'),
+       el('mcb-grid').parentElement, el('mat-breakers').parentElement].forEach(function (x) { x.classList.add('brk-part'); });
+      el('hero-main-wire').parentElement.classList.add('brk-wide');
+      try { sw.checked = localStorage.getItem('mou-brk') !== 'off'; } catch (e) {}
+      function apply() { document.body.classList.toggle('no-brk', !sw.checked); }
+      sw.addEventListener('change', function () {
+        apply();
+        try { localStorage.setItem('mou-brk', sw.checked ? 'on' : 'off'); } catch (e) {}
+      });
+      apply();
+    })();
+  </script>
+<script>
+    (function () {
+      var btn = document.getElementById('theme-btn');
+      function set(dark) {
+        document.body.classList.toggle('dark', dark);
+        btn.textContent = dark ? '☀️' : '🌙';
+      }
+      var saved = false;
+      try { saved = localStorage.getItem('mou-theme') === 'dark'; } catch (e) {}
+      set(saved);
+      btn.addEventListener('click', function () {
+        var dark = !document.body.classList.contains('dark');
+        set(dark);
+        try { localStorage.setItem('mou-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      });
     })();
   </script>
 </body>
