@@ -473,6 +473,7 @@
           <div>
             <p class="text-xs font-bold text-[#0F2942] mb-1.5">হোল্ডার, সুইচ ও সকেট</p>
             <div id="mat-accessories" class="divide-y divide-slate-100 text-xs"></div>
+            <div class="no-print flex items-center justify-between gap-2 py-2 text-xs font-semibold"><select id="adj-item" aria-label="কোনটা কমাবেন বা বাড়াবেন" class="rounded-lg border border-slate-200 bg-white px-2 py-2 font-bold text-[#0F2942]"><option value="">বেছে নিন…</option><option value="switches">সুইচ</option><option value="stdSockets">সকেট</option></select><span class="flex items-center gap-3"><button type="button" id="sw-dec" aria-label="কমান" class="w-9 h-9 rounded-lg bg-[#F59E0B] text-black text-lg font-bold">−</button><b id="sw-extra">0</b><button type="button" id="sw-inc" aria-label="বাড়ান" class="w-9 h-9 rounded-lg bg-[#F59E0B] text-black text-lg font-bold">+</button></span></div>
           </div>
 
           <div>
@@ -888,8 +889,8 @@
           counts: {
             holders: holders,
             fans: fans,
-            switches: ptsNormal,
-            stdSockets: stdSockets,
+            switches: Math.max(0, holders + fans + (goods.sockSw ? stdSockets : 0) + (goods.extraSw || 0)),
+            stdSockets: Math.max(0, stdSockets + (goods.extraSock || 0)),
             powerSockets: ptsPower,
             heavy: ptsHeavy,
             ips: ptsIps
@@ -1093,9 +1094,10 @@
           ['হেভি পয়েন্ট (AC/গিজার/পাম্প)', d.counts.heavy + ' টি'],
           ['IPS পয়েন্ট', d.counts.ips + ' টি']
         ];
-        document.getElementById('mat-accessories').innerHTML = accRows.filter(function (row) { return parseInt(row[1], 10) > 0; }).map(function (row) {
-          return '<div class="py-1.5 flex justify-between"><span class="text-slate-600">' + row[0] + '</span><span class="font-bold text-[#0F2942]">' + row[1] + '</span></div>';
-        }).join('') || '<p class="py-1.5 text-slate-400">এখনো কিছু সিলেক্ট করা হয়নি</p>';
+        document.getElementById('mat-accessories').innerHTML = accRows.map(function (row) {
+          var zero = parseInt(row[1], 10) === 0;
+          return '<div class="py-1.5 flex justify-between"><span class="' + (zero ? 'text-rose-600' : 'text-slate-600') + '">' + row[0] + '</span><span class="font-bold ' + (zero ? 'text-rose-600' : 'text-[#0F2942]') + '">' + row[1] + '</span></div>';
+        }).join('');
 
         // Tab 3 Breakers
         var brkRows = [
@@ -1174,14 +1176,15 @@
         });
         var used = Object.keys(wire).length > 0;
         if (used) add(d.mainWire.size, state.distance * (state.phase === 'three' ? 5 : 3));
-        function item(name, qty, unit) { if (qty > 0) items.push({ name: name, qty: qty, unit: unit }); }
+        function item(name, qty, unit) { if (qty > 0 || name === 'সুইচ' || name === 'সকেট') items.push({ name: name, qty: qty, unit: unit }); }
         Object.keys(wire).sort(function (a, b) { return parseFloat(a) - parseFloat(b); }).forEach(function (k) {
           item('তার ' + k, Math.ceil(wire[k] * extra / 3), 'গজ');
         });
         if (!used) return items;
         var c = d.counts, rooms = state.rooms.length;
         var sockets = 0, lights = 0, fans = 0;
-        state.rooms.forEach(function (r) { sockets += r.sockets + r.powerSockets + r.acs; lights += r.lights; fans += r.fans; });
+        sockets = c.stdSockets + c.powerSockets + c.heavy;
+        state.rooms.forEach(function (r) { lights += r.lights; fans += r.fans; });
         item('PVC পাইপ (১০ ফুট)', Math.ceil(pipe * extra / 10), 'টি');
         item('সুইচ বোর্ড ও বক্স', rooms, 'টি');
         item('সকেট বক্স', sockets, 'টি');
@@ -1203,12 +1206,12 @@
 
       function goodsTotal(items) {
         var total = 0, missing = 0;
-        items.forEach(function (x) { if (goods.price[x.name] > 0) total += x.qty * goods.price[x.name]; else missing += 1; });
+        items.forEach(function (x) { if (!x.qty) return; if (goods.off && goods.off[x.name]) return; if (goods.price[x.name] > 0) total += x.qty * goods.price[x.name]; else missing += 1; });
         return { total: Math.round(total), missing: missing };
       }
 
       function goodsLines() {
-        var items = goodsList();
+        var items = goodsList().filter(function (x) { return x.qty > 0 && !(goods.off && goods.off[x.name]); });
         if (!items.length) return [];
         var t = goodsTotal(items);
         var lines = ['', '*মালের পরিমাণ (আনুমানিক)*'];
@@ -1220,11 +1223,26 @@
         return lines;
       }
 
-      function buildShareText() { return [baseShareText()].concat(goodsLines()).join('\n'); }
+      function buildShareText() {
+        // the ticked goods list replaces the older breaker, switch and wire-size sections
+        var skip = false;
+        var head = baseShareText().split('\n').filter(function (line) {
+          if (line.indexOf('🛡️') === 0 || line.indexOf('💡') === 0) skip = true;
+          if (line.indexOf('🧵') === 0) { skip = false; return false; }
+          return !skip;
+        });
+        return head.concat(goodsLines()).join('\n');
+      }
 
       function renderGoods() {
         var box = document.getElementById('goods-card');
-        var open = box.querySelector('details') && box.querySelector('details').open;
+        function isOpen(id) { var el = document.getElementById(id); return el && el.open ? ' open' : ''; }
+        var openAll = isOpen('goods-all'), openDim = isOpen('goods-dim');
+        var picked = document.getElementById('adj-item').value;
+        var shown = document.getElementById('sw-extra');
+        var count = picked ? computeAll().counts[picked] : null;
+        shown.textContent = picked ? count : '–';
+        shown.className = count === 0 ? 'text-rose-600' : '';
         function num(kind, key, val, ph) {
           return '<input type="number" inputmode="decimal" min="0" data-kind="' + kind + '" data-key="' + key + '" value="' + (val || '') + '" placeholder="' + ph + '" class="w-20 rounded-lg border border-slate-200 px-2 py-1 text-right font-bold text-[#0F2942]">';
         }
@@ -1234,25 +1252,48 @@
             num('l', r.id, m.l, 'লম্বা 12') + num('w', r.id, m.w, 'চওড়া 10') + num('d', r.id, m.d, 'DB থেকে 20') + '</div>';
         }).join('');
         var items = goodsList(), t = goodsTotal(items);
-        box.innerHTML = '<h3 class="text-sm font-bold text-[#0F2942]">মালের পরিমাণ ও দাম</h3>' +
-          '<details' + (open ? ' open' : '') + '><summary class="cursor-pointer py-1 font-bold text-emerald-700">📐 রুমের মাপ দিন ▼</summary>' + rooms +
+        box.innerHTML = '<details id="goods-all"' + openAll + '><summary class="cursor-pointer text-sm font-bold text-[#0F2942]">মালের পরিমাণ ও দাম ▼</summary><div class="space-y-2 pt-2">' +
+          '<label class="flex items-center gap-2 py-1 font-bold"><input type="checkbox" data-kind="socksw" class="w-5 h-5"' + (goods.sockSw ? ' checked' : '') + '> সাধারণ সকেটে সুইচ লাগবে</label>' +
+          '<p>যে মাল কাস্টমারকে পাঠাবেন, সেটায় টিক রাখুন।</p>' +
+          '<details id="goods-dim"' + openDim + '><summary class="cursor-pointer py-1 font-bold text-emerald-700">📐 রুমের মাপ দিন ▼</summary>' + rooms +
           '<label class="flex justify-between items-center pt-2">কাটছাঁট বাড়তি (%)' + num('waste', '', goods.waste, '15') + '</label></details>' +
           items.map(function (x) {
-            return '<div class="flex items-center justify-between gap-2"><span class="flex-1">' + x.name + '<br><b>' + x.qty + ' ' + x.unit + '</b></span>' + num('price', x.name, goods.price[x.name], 'দাম/' + x.unit) + '</div>';
+            return '<div class="flex items-center justify-between gap-2"><input type="checkbox" data-kind="use" data-key="' + x.name + '" class="w-5 h-5 shrink-0"' + (goods.off && goods.off[x.name] ? '' : ' checked') + '><span class="flex-1' + (x.qty ? '' : ' text-rose-600') + '">' + x.name + '<br><b>' + x.qty + ' ' + x.unit + '</b></span>' + num('price', x.name, goods.price[x.name], 'দাম/' + x.unit) + '</div>';
           }).join('') +
           '<p class="text-sm font-bold">মালের মোট দাম: ' + t.total + ' ৳' + (t.missing ? ' (' + t.missing + 'টির দাম বাকি)' : '') + '</p>' +
-          '<p class="text-slate-500">মাপ না দিলে রুম ১২×১০ ফুট, DB থেকে ২০ ফুট ধরা হয়।</p>';
+          '<p class="text-slate-500">মাপ না দিলে রুম ১২×১০ ফুট, DB থেকে ২০ ফুট ধরা হয়।</p></div></details>';
       }
 
+      function changeCount(step) {
+        var item = document.getElementById('adj-item').value;
+        if (!item) { showToast('আগে সুইচ বা সকেট বেছে নিন'); return; }
+        var key = item === 'switches' ? 'extraSw' : 'extraSock';
+        var now = computeAll().counts[item];
+        var next = Math.max(0, now + step);
+        var old = goods[key] || 0;
+        goods[key] = 0;
+        var base = computeAll().counts[item];
+        goods[key] = next === now ? old : next - base;
+        try { localStorage.setItem(GOODS_KEY, JSON.stringify(goods)); } catch (err) {}
+        updateCalculationsUI();
+      }
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('#sw-inc, #sw-dec');
+        if (b) changeCount(b.id === 'sw-inc' ? 1 : -1);
+      });
+      document.addEventListener('change', function (e) { if (e.target.id === 'adj-item') updateCalculationsUI(); });
       document.addEventListener('goods-refresh', function () { setTimeout(renderGoods, 0); });
       document.addEventListener('change', function (e) {
         var el = e.target, kind = el.dataset && el.dataset.kind;
         if (!kind) return;
         var v = Math.max(0, parseFloat(el.value) || 0), key = el.dataset.key;
-        if (kind === 'price') goods.price[key] = v;
+        if (kind === 'socksw') goods.sockSw = el.checked;
+        else if (kind === 'use') { goods.off = goods.off || {}; goods.off[key] = !el.checked; }
+        else if (kind === 'price') goods.price[key] = v;
         else if (kind === 'waste') goods.waste = v;
         else { goods.dim[key] = goods.dim[key] || {}; goods.dim[key][kind] = v; }
         try { localStorage.setItem(GOODS_KEY, JSON.stringify(goods)); } catch (err) {}
+        if (el.type === 'checkbox') { el.blur(); updateCalculationsUI(); return; }
         // wait for the next tap to land before redrawing the card
         setTimeout(function () { if (!document.getElementById('goods-card').contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') renderGoods(); }, 150);
       });
@@ -1521,6 +1562,9 @@
           renderRooms();
           updateCalculationsUI();
           resetModal.classList.add('hidden');
+          goods.extraSw = 0; goods.extraSock = 0; goods.dim = {};
+          try { localStorage.setItem(GOODS_KEY, JSON.stringify(goods)); } catch (err) {}
+          updateCalculationsUI();
           switchTab('input');
           showToast('নতুন হিসাব শুরু হয়েছে');
         });
