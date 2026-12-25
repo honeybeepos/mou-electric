@@ -63,6 +63,41 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Add back button handling
+        run: |
+          cat > android/app/src/main/java/com/mou/electric/MainActivity.java <<'EOF'
+          package com.mou.electric;
+
+          import android.os.Bundle;
+          import android.webkit.WebView;
+          import android.widget.Toast;
+          import androidx.activity.OnBackPressedCallback;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              private long lastBack = 0;
+
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                      @Override
+                      public void handleOnBackPressed() {
+                          WebView web = getBridge().getWebView();
+                          if (web.canGoBack()) {
+                              web.goBack();
+                          } else if (System.currentTimeMillis() - lastBack < 2000) {
+                              moveTaskToBack(true);
+                          } else {
+                              lastBack = System.currentTimeMillis();
+                              Toast.makeText(MainActivity.this, "লুকাতে আবার ব্যাক চাপুন", Toast.LENGTH_SHORT).show();
+                          }
+                      }
+                  });
+              }
+          }
+          EOF
+
       - name: Build Debug APK
         working-directory: android
         run: |
