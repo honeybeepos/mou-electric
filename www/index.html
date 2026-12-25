@@ -382,6 +382,7 @@
       <!-- ==================== TAB 3: মালামাল ও বিল ==================== -->
       <section id="tab-estimate" class="tab-pane hidden space-y-3.5">
         <button type="button" id="quote-open" class="no-print w-full py-3 rounded-xl bg-[#F59E0B] text-black font-bold text-sm">📄 কোটেশন বানান</button>
+        <div id="goods-card" class="app-card p-4 space-y-2 text-xs text-[#0F2942] no-print"></div>
 
         <!-- Print Only Header -->
         <div class="print-only border-b-2 border-[#0F2942] pb-3 mb-3">
@@ -590,7 +591,7 @@
 
       var STORAGE_KEY = 'mou_electric_state_v1';
       var PF = 0.85;
-      var WIRE_LADDER = ['4.0 rm', '6.0 rm', '10.0 rm', '16.0 rm', '25.0 rm'];
+      var WIRE_LADDER = ['4.0 rm', '6.0 rm', '10.0 rm', '16.0 rm', '25.0 rm', '35.0 rm'];
 
       var ITEM_SPECS = [
         {
@@ -732,12 +733,11 @@
       }
 
       function getMainWire(amps, distanceFt) {
+        // the wire must carry at least the main breaker's rating, not just the load
+        var rating = parseInt(getMainBreaker(amps, state.phase), 10) || 125;
+        var limits = state.phase === 'three' ? [28, 36, 50, 68, 89] : [32, 41, 57, 76, 101];
         var idx = 0;
-        if (amps <= 20) idx = 0;
-        else if (amps <= 32) idx = 1;
-        else if (amps <= 45) idx = 2;
-        else if (amps <= 63) idx = 3;
-        else idx = 4;
+        while (idx < limits.length && limits[idx] < rating) idx += 1;
 
         var bumped = false;
         if (distanceFt > 50 && idx < WIRE_LADDER.length - 1) {
@@ -803,11 +803,11 @@
           if (rLightFanSockW > 0) {
             var lfAmp = calcCurrent(rLightFanSockW, 'single');
             var lfWire = lfAmp > 8 ? '2.5 rm' : '1.5 rm';
-            var lfMcb = lfAmp <= 4 ? '6A' : '10A';
+            var lfMcb = lfAmp <= 4.8 ? '6A' : (lfAmp <= 8 ? '10A' : '16A');
             mcbs[lfMcb] += 1;
             wireSet[lfWire] = true;
             circuits.push({
-              label: 'লাইট, ফ্যান ও সাধারণ সকেট',
+              label: 'লাইট, ফ্যান ও সাধারণ সকেট' + (lfAmp > 12.8 ? ' (লোড বেশি, সার্কিট ভাগ করুন)' : ''),
               wire: lfWire,
               mcb: lfMcb + ' MCB',
               watt: rLightFanSockW,
@@ -821,7 +821,7 @@
             mcbs[pMcb] += 1;
             wireSet['2.5 rm'] = true;
             circuits.push({
-              label: 'পাওয়ার সকেট (ফ্রিজ/টিভি)',
+              label: 'পাওয়ার সকেট (ফ্রিজ/টিভি)' + (pAmp > 16 ? ' (লোড বেশি, সার্কিট ভাগ করুন)' : ''),
               wire: '2.5 rm',
               mcb: pMcb + ' MCB',
               watt: rPowerW,
@@ -989,6 +989,7 @@
       }
 
       function updateCalculationsUI() {
+        renderGoods();
         var d = computeAll();
         var kwStr = d.totalKW.toFixed(2);
 
@@ -1149,6 +1150,113 @@
         return head.concat('', buildShareText().split('\n').slice(1)).join('\n');
       }
 
+      var GOODS_KEY = 'mou-goods';
+      var goods = { dim: {}, price: {}, waste: 15 };
+      try { goods = Object.assign(goods, JSON.parse(localStorage.getItem(GOODS_KEY)) || {}); } catch (e) {}
+
+      // estimate for concealed wiring; every length is in feet
+      function goodsList() {
+        var d = computeAll(), wire = {}, pipe = state.distance, items = [];
+        var extra = 1 + goods.waste / 100;
+        function add(size, ft) { wire[size] = (wire[size] || 0) + ft; }
+        state.rooms.forEach(function (r, i) {
+          var m = goods.dim[r.id] || {};
+          var run = ((m.l || 12) + (m.w || 10)) / 2 + 5, far = m.d || 20;
+          d.roomResults[i].circuits.forEach(function (c) {
+            var t = c.tone, points, cores;
+            if (t === 'slate') { points = r.lights + r.fans + r.sockets; cores = (r.lights + r.fans) * 2 + r.sockets * 3; }
+            else if (t === 'emerald') { points = r.powerSockets; cores = points * 3; }
+            else if (t === 'amber') { points = 1; cores = 3; }
+            else { points = r.ips; cores = points * 2; }
+            add(c.wire, far * (t === 'indigo' ? 2 : 3) + run * cores);
+            pipe += far + run * points;
+          });
+        });
+        var used = Object.keys(wire).length > 0;
+        if (used) add(d.mainWire.size, state.distance * (state.phase === 'three' ? 5 : 3));
+        function item(name, qty, unit) { if (qty > 0) items.push({ name: name, qty: qty, unit: unit }); }
+        Object.keys(wire).sort(function (a, b) { return parseFloat(a) - parseFloat(b); }).forEach(function (k) {
+          item('তার ' + k, Math.ceil(wire[k] * extra / 3), 'গজ');
+        });
+        if (!used) return items;
+        var c = d.counts, rooms = state.rooms.length;
+        var sockets = 0, lights = 0, fans = 0;
+        state.rooms.forEach(function (r) { sockets += r.sockets + r.powerSockets + r.acs; lights += r.lights; fans += r.fans; });
+        item('PVC পাইপ (১০ ফুট)', Math.ceil(pipe * extra / 10), 'টি');
+        item('সুইচ বোর্ড ও বক্স', rooms, 'টি');
+        item('সকেট বক্স', sockets, 'টি');
+        item('লাইট জাংশন বক্স', lights, 'টি');
+        item('ফ্যান বক্স', fans, 'টি');
+        item('টেপ', rooms, 'টি');
+        item('আর্থিং সেট (রড, ক্ল্যাম্প, তার)', 1, 'সেট');
+        item('লাইট হোল্ডার', lights, 'টি');
+        item('সুইচ', c.switches, 'টি');
+        item('সকেট', sockets, 'টি');
+        if (!document.body.classList.contains('no-brk')) {
+          item('DB বক্স', 1, 'টি');
+          item('মেইন ব্রেকার ' + d.mainBreaker, 1, 'টি');
+          item(d.rccb.short, 1, 'টি');
+          Object.keys(d.mcbs).forEach(function (k) { item(k + ' MCB', d.mcbs[k], 'টি'); });
+        }
+        return items;
+      }
+
+      function goodsTotal(items) {
+        var total = 0, missing = 0;
+        items.forEach(function (x) { if (goods.price[x.name] > 0) total += x.qty * goods.price[x.name]; else missing += 1; });
+        return { total: Math.round(total), missing: missing };
+      }
+
+      function goodsLines() {
+        var items = goodsList();
+        if (!items.length) return [];
+        var t = goodsTotal(items);
+        var lines = ['', '*মালের পরিমাণ (আনুমানিক)*'];
+        items.forEach(function (x) {
+          var p = goods.price[x.name];
+          lines.push('• ' + x.name + ': ' + x.qty + ' ' + x.unit + (p > 0 ? ' × ' + p + ' = ' + Math.round(x.qty * p) + ' ৳' : ''));
+        });
+        if (t.total) lines.push('*মালের দাম: ' + t.total + ' ৳' + (t.missing ? ' (' + t.missing + 'টি মালের দাম বাকি)' : '') + '*');
+        return lines;
+      }
+
+      function buildShareText() { return [baseShareText()].concat(goodsLines()).join('\n'); }
+
+      function renderGoods() {
+        var box = document.getElementById('goods-card');
+        var open = box.querySelector('details') && box.querySelector('details').open;
+        function num(kind, key, val, ph) {
+          return '<input type="number" inputmode="decimal" min="0" data-kind="' + kind + '" data-key="' + key + '" value="' + (val || '') + '" placeholder="' + ph + '" class="w-20 rounded-lg border border-slate-200 px-2 py-1 text-right font-bold text-[#0F2942]">';
+        }
+        var rooms = state.rooms.map(function (r, i) {
+          var m = goods.dim[r.id] || {};
+          return '<p class="font-bold pt-2">' + escapeAttr(r.name || 'রুম ' + toBnNum(i + 1)) + ' (ফুট)</p><div class="flex gap-2">' +
+            num('l', r.id, m.l, 'লম্বা 12') + num('w', r.id, m.w, 'চওড়া 10') + num('d', r.id, m.d, 'DB থেকে 20') + '</div>';
+        }).join('');
+        var items = goodsList(), t = goodsTotal(items);
+        box.innerHTML = '<h3 class="text-sm font-bold text-[#0F2942]">মালের পরিমাণ ও দাম</h3>' +
+          '<details' + (open ? ' open' : '') + '><summary class="cursor-pointer py-1 font-bold text-emerald-700">📐 রুমের মাপ দিন ▼</summary>' + rooms +
+          '<label class="flex justify-between items-center pt-2">কাটছাঁট বাড়তি (%)' + num('waste', '', goods.waste, '15') + '</label></details>' +
+          items.map(function (x) {
+            return '<div class="flex items-center justify-between gap-2"><span class="flex-1">' + x.name + '<br><b>' + x.qty + ' ' + x.unit + '</b></span>' + num('price', x.name, goods.price[x.name], 'দাম/' + x.unit) + '</div>';
+          }).join('') +
+          '<p class="text-sm font-bold">মালের মোট দাম: ' + t.total + ' ৳' + (t.missing ? ' (' + t.missing + 'টির দাম বাকি)' : '') + '</p>' +
+          '<p class="text-slate-500">মাপ না দিলে রুম ১২×১০ ফুট, DB থেকে ২০ ফুট ধরা হয়।</p>';
+      }
+
+      document.addEventListener('goods-refresh', function () { setTimeout(renderGoods, 0); });
+      document.addEventListener('change', function (e) {
+        var el = e.target, kind = el.dataset && el.dataset.kind;
+        if (!kind) return;
+        var v = Math.max(0, parseFloat(el.value) || 0), key = el.dataset.key;
+        if (kind === 'price') goods.price[key] = v;
+        else if (kind === 'waste') goods.waste = v;
+        else { goods.dim[key] = goods.dim[key] || {}; goods.dim[key][kind] = v; }
+        try { localStorage.setItem(GOODS_KEY, JSON.stringify(goods)); } catch (err) {}
+        // wait for the next tap to land before redrawing the card
+        setTimeout(function () { if (!document.getElementById('goods-card').contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') renderGoods(); }, 150);
+      });
+
       function switchTab(tab) {
         ['input', 'calc', 'estimate', 'ips'].forEach(function (t) {
           var pane = document.getElementById('tab-' + t);
@@ -1167,7 +1275,7 @@
         updateCalculationsUI();
       }
 
-      function buildShareText() {
+      function baseShareText() {
         var d = computeAll();
         var kwStr = d.totalKW.toFixed(2);
         var title = state.projectName.trim() ? 'MOU Electric • প্রজেক্ট: ' + state.projectName.trim() : 'MOU Electric • মৌ ইলেকট্রিক';
@@ -1448,6 +1556,7 @@
 <script>
     (function () {
       var sw = document.getElementById('brk-switch');
+      sw.addEventListener('change', function () { document.dispatchEvent(new Event('goods-refresh')); });
       function el(id) { return document.getElementById(id); }
       [el('hero-main-breaker').parentElement, el('hero-rccb').parentElement, el('hero-rccb-full'),
        el('mcb-grid').parentElement, el('mat-breakers').parentElement].forEach(function (x) { x.classList.add('brk-part'); });
