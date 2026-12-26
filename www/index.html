@@ -1850,5 +1850,21 @@ z=Math.min(1.6,Math.max(0.8,Math.round((z+0.1*b.dataset.zoom)*10)/10));
 root.style.setProperty('--goods-zoom',z);
 try{localStorage.setItem('mou-goods-zoom',z);}catch(err){}});})();
 </script>
+<script>
+// Android app back button (called from MainActivity). Returns false when already on the home screen.
+window.mouBack = function () {
+  var open = ['quote-dash','wire-app','unit-dash'].map(function (id) { return document.getElementById(id); })
+    .filter(function (x) { return x && !x.classList.contains('hidden'); })[0];
+  if (open) {
+    open.classList.add('hidden');
+    document.body.classList.remove('quoting');
+    document.body.style.overflow = '';
+    return true;
+  }
+  var tab = document.querySelector('#tab-box button.text-white');
+  if (tab && tab.dataset.tab !== 'input') { document.getElementById('tab-btn-input').click(); return true; }
+  return false;
+};
+</script>
 </body>
 </html>
