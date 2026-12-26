@@ -1903,13 +1903,32 @@ window.mouBack = function () {
     var home = document.getElementById('home-link');
     var btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'no-print shrink-0 ml-auto rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold text-[#0F2942]';
+    btn.textContent = 'G';
+    btn.setAttribute('aria-label', 'অ্যাকাউন্ট');
+    btn.className = 'no-print';
+    btn.style.cssText = 'flex:none;margin-left:auto;margin-right:6px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#4285F4;font-size:18px;font-weight:800;box-shadow:0 0 0 1px #cbd5e1';
+    var menu = document.createElement('div');
+    menu.className = 'no-print';
+    menu.hidden = true;
+    menu.style.cssText = 'position:fixed;z-index:1500;background:#fff;color:#0F2942;border:1px solid #cbd5e1;border-radius:12px;padding:12px;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:center';
+    var who = document.createElement('div');
+    who.style.cssText = 'font-weight:700;font-size:14px;margin-bottom:8px;overflow-wrap:anywhere';
+    var out = document.createElement('button');
+    out.type = 'button';
+    out.textContent = 'লগআউট';
+    out.style.cssText = 'width:100%;border:0;border-radius:8px;padding:8px;background:#e11d48;color:#fff;font-weight:700';
+    menu.appendChild(who);
+    menu.appendChild(out);
+    document.body.appendChild(menu);
+    document.addEventListener('click', function (e) { if (e.target !== btn && !menu.contains(e.target)) menu.hidden = true; });
+    window.addEventListener('scroll', function () { menu.hidden = true; });
     home.parentNode.insertBefore(btn, home.nextSibling);
     auth.onAuthStateChanged(function (u) {
       gate.style.display = u ? 'none' : 'flex';
       msg.textContent = 'অ্যাপ ব্যবহার করতে লগইন করুন।';
       login.hidden = !!u;
-      btn.textContent = u ? (u.displayName || u.email || 'আমি').split(' ')[0] + ' • লগআউট' : 'Google লগইন';
+      who.textContent = u ? (u.displayName || u.email || 'আমি') : '';
+      menu.hidden = true;
     });
     function signIn() {
       auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) {
@@ -1917,7 +1936,13 @@ window.mouBack = function () {
       });
     }
     login.addEventListener('click', signIn);
-    btn.addEventListener('click', function () { if (confirm('লগআউট করবেন?')) auth.signOut(); });
+    btn.addEventListener('click', function () {
+      var r = btn.getBoundingClientRect();
+      menu.style.top = (r.bottom + 8) + 'px';
+      menu.style.right = Math.max(8, window.innerWidth - r.right - 60) + 'px';
+      menu.hidden = !menu.hidden;
+    });
+    out.addEventListener('click', function () { auth.signOut(); });
   }); });
 })();
 </script>
