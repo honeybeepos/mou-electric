@@ -1264,7 +1264,10 @@
         var picked = sel.value;
         var shown = document.getElementById('sw-extra');
         var all = goodsList();
-        sel.innerHTML = '<option value="">বেছে নিন…</option>' + goodsNames.map(function (x) {
+        sel.innerHTML = '<option value="">বেছে নিন…</option>' + all.filter(function (x) {
+          // same items as the list above, plus one just lowered to 0 so + can bring it back
+          return !(goods.off && goods.off[x.name]) && (x.qty > 0 || (goods.adj || {})[x.name]);
+        }).map(function (x) {
           return '<option value="' + escapeAttr(x.name) + '">' + escapeAttr(x.name) + '</option>';
         }).join('');
         sel.value = picked;
@@ -1812,5 +1815,16 @@ function home(){document.getElementById('tab-btn-input').click();window.scrollTo
 h.addEventListener('click',home);
 h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();home();}});})();
 </script>
+<style>
+@media screen{
+#materials-list{background:#0F766E!important;border-color:#0F766E!important}
+#materials-list summary,#materials-list summary span,#materials-list summary+div>div>p{color:#fff!important}
+#materials-list summary+div{border-color:rgba(255,255,255,.3)!important}
+#mat-accessories>*{border-color:rgba(255,255,255,.25)!important}
+#mat-accessories>div>span:first-child,#mat-accessories>p{color:#fff!important;font-weight:700;font-size:.875rem}
+#mat-accessories>div>span:last-child{color:#FDE047!important;font-size:.875rem}
+#sw-extra{color:#fff!important}
+}
+</style>
 </body>
 </html>
