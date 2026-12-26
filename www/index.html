@@ -1866,5 +1866,43 @@ window.mouBack = function () {
   return false;
 };
 </script>
+<script>
+// Google sign-in (web). The Android app needs its own native setup, so the button stays hidden there.
+(function () {
+  if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return;
+  var cfg = {
+    apiKey: "AIzaSyBMoYVXEdhYEbPSgc3Ywh96DFmv-0b-Wok",
+    authDomain: "mou-trade-app.firebaseapp.com",
+    projectId: "mou-trade-app",
+    storageBucket: "mou-trade-app.firebasestorage.app",
+    messagingSenderId: "49893003052",
+    appId: "1:49893003052:web:57749abc68444f4d2ce689"
+  };
+  function load(name, next) {
+    var x = document.createElement('script');
+    x.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-' + name + '-compat.js';
+    x.onload = next;
+    document.head.appendChild(x);
+  }
+  load('app', function () { load('auth', function () {
+    firebase.initializeApp(cfg);
+    var auth = firebase.auth();
+    var home = document.getElementById('home-link');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'no-print shrink-0 ml-auto rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold text-[#0F2942]';
+    home.parentNode.insertBefore(btn, home.nextSibling);
+    auth.onAuthStateChanged(function (u) {
+      btn.textContent = u ? (u.displayName || u.email || 'আমি').split(' ')[0] + ' • লগআউট' : 'Google লগইন';
+    });
+    btn.addEventListener('click', function () {
+      if (auth.currentUser) { if (confirm('লগআউট করবেন?')) auth.signOut(); return; }
+      auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) {
+        if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') alert('লগইন হয়নি: ' + e.code);
+      });
+    });
+  }); });
+})();
+</script>
 </body>
 </html>
