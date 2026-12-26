@@ -1287,7 +1287,12 @@
         box.innerHTML = '<details id="goods-all"' + openAll + '><summary class="cursor-pointer text-sm font-bold text-[#0F2942]">মালের পরিমাণ ও দাম ▼</summary><div class="space-y-2 pt-2">' +
           '<label class="flex items-center gap-2 py-1 font-bold"><input type="checkbox" data-kind="socksw" class="w-5 h-5"' + (goods.sockSw ? ' checked' : '') + '> সাধারণ সকেটে সুইচ লাগবে</label>' +
           '<p>যে মাল কাস্টমারকে পাঠাবেন, সেটায় টিক রাখুন।</p>' +
-          '<div class="grid grid-cols-2 gap-2 no-print"><button type="button" data-tick="1" class="py-2 rounded-lg bg-[#10B981] text-white font-bold">✓ সব টিক দিন</button><button type="button" data-tick="0" class="py-2 rounded-lg border border-slate-300 font-bold text-[#0F2942]">✗ সব টিক তুলুন</button></div>' +
+          (function () {
+            var all = goodsList().every(function (x) { return !(goods.off && goods.off[x.name]); });
+            return '<div class="flex gap-2 no-print"><button type="button" data-tick="' + (all ? 0 : 1) + '" class="flex-1 py-2 rounded-lg bg-[#10B981] text-white font-bold">' + (all ? '✗ সব টিক তুলুন' : '✓ সব টিক দিন') + '</button>' +
+              '<button type="button" data-zoom="-1" aria-label="লেখা ছোট করুন" class="w-12 rounded-lg border border-slate-300 font-bold text-lg text-[#0F2942]">−</button>' +
+              '<button type="button" data-zoom="1" aria-label="লেখা বড় করুন" class="w-12 rounded-lg border border-slate-300 font-bold text-lg text-[#0F2942]">+</button></div>';
+          })() +
           '<details id="goods-dim"' + openDim + '><summary class="cursor-pointer py-1 font-bold text-emerald-700">📐 রুমের মাপ দিন ▼</summary>' + rooms +
           '<label class="flex justify-between items-center pt-2">কাটছাঁট বাড়তি (%)' + num('waste', '', goods.waste, '15') + '</label></details>' +
           items.map(function (x) {
@@ -1830,5 +1835,20 @@ h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.prev
 #sw-extra{color:#fff!important}
 }
 </style>
+<style>
+#goods-card{font-weight:700}
+#goods-card input[type=number],#goods-card input[inputmode]{font-weight:700}
+#goods-card input[data-kind=use]+span{font-weight:700!important;font-size:calc(.9rem * var(--goods-zoom,1));line-height:1.35}
+#goods-card input[data-kind=use]+span b{font-weight:800!important;font-size:calc(1rem * var(--goods-zoom,1))}
+</style>
+<script>
+(function(){var z=1,root=document.documentElement;
+try{z=parseFloat(localStorage.getItem('mou-goods-zoom'))||1;}catch(e){}
+root.style.setProperty('--goods-zoom',z);
+document.addEventListener('click',function(e){var b=e.target.closest('[data-zoom]');if(!b)return;
+z=Math.min(1.6,Math.max(0.8,Math.round((z+0.1*b.dataset.zoom)*10)/10));
+root.style.setProperty('--goods-zoom',z);
+try{localStorage.setItem('mou-goods-zoom',z);}catch(err){}});})();
+</script>
 </body>
 </html>
