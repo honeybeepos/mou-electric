@@ -84,14 +84,15 @@ jobs:
                       @Override
                       public void handleOnBackPressed() {
                           WebView web = getBridge().getWebView();
-                          if (web.canGoBack()) {
-                              web.goBack();
-                          } else if (System.currentTimeMillis() - lastBack < 2000) {
-                              moveTaskToBack(true);
-                          } else {
-                              lastBack = System.currentTimeMillis();
-                              Toast.makeText(MainActivity.this, "লুকাতে আবার ব্যাক চাপুন", Toast.LENGTH_SHORT).show();
-                          }
+                          web.evaluateJavascript("!!(window.mouBack && window.mouBack())", handled -> {
+                              if ("true".equals(handled)) return;
+                              if (System.currentTimeMillis() - lastBack < 2000) {
+                                  moveTaskToBack(true);
+                              } else {
+                                  lastBack = System.currentTimeMillis();
+                                  Toast.makeText(MainActivity.this, "লুকাতে আবার ব্যাক চাপুন", Toast.LENGTH_SHORT).show();
+                              }
+                          });
                       }
                   });
               }
