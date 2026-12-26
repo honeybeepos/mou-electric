@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MOU Electric • মৌ ইলেকট্রিক</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font: Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0F2942',
+              dark: '#091A2B',
+              light: '#1A3E63',
+            },
+            amberbrand: '#F59E0B',
+            emeraldbrand: '#10B981',
+            surface: '#F4F6F9',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: #F4F6F9;
+      color: #0F2942;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Hide number input spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .app-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 10px -2px rgba(15, 41, 66, 0.06);
+      border-radius: 16px;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(145deg, #091A2B 0%, #0F2942 60%, #1A3E63 100%);
+      box-shadow: 0 10px 24px -8px rgba(15, 41, 66, 0.32);
+    }
+
+    .stepper-btn {
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+    .stepper-btn:active {
+      transform: scale(0.92);
+    }
+
+    .tab-pane {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Print Styling */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      #tab-input, #tab-calc {
+        display: none !important;
+      }
+      #tab-estimate {
+        display: block !important;
+      }
+      .app-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      .app-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+    }
+    .print-only {
+      display: none;
+    }
+    #tab-box { background: #000; padding: .5rem; border-radius: 1rem; }
+    #tab-box button { background: #1F2937; color: #fff; padding-top: .65rem; padding-bottom: .65rem; }
+    #tab-box button.text-white { background: #F59E0B; color: #000; }
+    summary::-webkit-details-marker { display: none; }
+    details[open] .ps-arrow { transform: rotate(180deg); }
+    #setup-card { background: #0F766E; border-color: #0F766E; }
+    #setup-card summary h2, #setup-card .ps-arrow { color: #fff; }
+    #setup-card > div { background: #fff; border-radius: .75rem; padding: .875rem; margin-top: .875rem; }
+    #brk-switch { appearance: none; -webkit-appearance: none; width: 2.75rem; height: 1.5rem; border-radius: 1rem; background: #9CA3AF; position: relative; cursor: pointer; flex-shrink: 0; }
+    #brk-switch::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; transition: left .2s; }
+    #brk-switch:checked { background: #F59E0B; }
+    #brk-switch:checked::after { left: 1.4rem; }
+    body.no-brk .brk-part { display: none !important; }
+    body.no-brk .brk-wide { grid-column: 1 / -1; }
+    body.dark { background: #0B1220 !important; color: #E5E7EB; }
+    body.dark header, body.dark .app-card:not(#setup-card), body.dark #setup-card > div { background: #111B2E !important; border-color: #26344D !important; }
+    body.dark .bg-white, body.dark .bg-slate-50, body.dark .bg-slate-100 { background-color: #1B273D !important; border-color: #2E3E5C !important; }
+    body.dark [class*="text-[#0F2942]"]:not([class*="bg-[#F59E0B]"]), body.dark .text-slate-700, body.dark .text-slate-600, body.dark .text-slate-500 { color: #E5E7EB !important; }
+    body.dark input:not([type="checkbox"]), body.dark select { background: #1B273D !important; color: #fff !important; border-color: #2E3E5C !important; }
+    body.dark [class~="bg-emerald-50"] { background-color: #0F2E26 !important; }
+    body.dark [class~="bg-amber-50"], body.dark [class~="bg-amber-50/70"] { background-color: #33260D !important; }
+    body.dark [class~="bg-indigo-50"], body.dark [class~="bg-indigo-50/70"] { background-color: #1E1B45 !important; }
+    body.dark [class~="bg-sky-50"] { background-color: #0C2A40 !important; }
+    body.dark [class~="bg-rose-50"], body.dark [class~="bg-rose-100"] { background-color: #3B1220 !important; }
+    body.dark [class~="bg-white/80"], body.dark [class~="bg-slate-50/90"], body.dark [class~="bg-slate-200"], body.dark [class~="bg-slate-300"], body.dark [class~="bg-[#F4F6F9]"] { background-color: #1B273D !important; }
+    body.dark [class~="text-emerald-600"], body.dark [class~="text-emerald-700"], body.dark [class~="text-emerald-800"], body.dark [class~="text-emerald-900"] { color: #6EE7B7 !important; }
+    body.dark [class~="text-amber-600"], body.dark [class~="text-amber-700/80"], body.dark [class~="text-amber-800"], body.dark [class~="text-amber-900"], body.dark [class~="text-amber-950"] { color: #FCD34D !important; }
+    body.dark [class~="text-indigo-600"], body.dark [class~="text-indigo-700/80"], body.dark [class~="text-indigo-800"], body.dark [class~="text-indigo-900"] { color: #C7D2FE !important; }
+    body.dark [class~="text-sky-600"] { color: #7DD3FC !important; }
+    body.dark [class~="text-rose-600"], body.dark [class~="text-rose-800"], body.dark [class~="text-rose-900"] { color: #FDA4AF !important; }
+    body.dark [class~="text-slate-800"], body.dark [class~="text-slate-400"] { color: #CBD5E1 !important; }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center bg-[#F4F6F9]">
+<div id="login-gate" class="no-print" style="position:fixed;inset:0;z-index:2000;background:#0F2942;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center">
+  <div style="font-size:26px;font-weight:800">⚡ MOU Electric</div>
+  <p id="login-msg" style="font-size:15px">অপেক্ষা করুন…</p>
+  <button type="button" id="login-btn" hidden style="background:#fff;color:#0F2942;border:0;border-radius:12px;padding:12px 24px;font-size:16px;font-weight:700">Google দিয়ে লগইন করুন</button>
+</div>
+<script>
+// the Android app has no Google sign-in yet, so it is not locked
+if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) document.getElementById('login-gate').remove();
+</script>
+
+  <!-- Main Mobile-First Wrapper -->
+  <div class="app-container w-full max-w-[480px] min-h-screen flex flex-col relative pb-32">
+
+    <!-- ==================== HEADER & TABS ==================== -->
+    <header class="relative z-30 bg-[#F4F6F9]/95 backdrop-blur-md pt-3 pb-2 px-3 border-b border-slate-200/80 no-print">
+      <div class="flex items-center justify-between mb-2.5">
+        <div id="home-link" role="button" tabindex="0" aria-label="হোমে যান" class="flex items-center gap-2.5 min-w-0 cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-[#0F2942] text-[#F59E0B] flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-lg font-bold text-[#0F2942] leading-tight truncate">MOU Electric</h1>
+            <p class="text-[11px] font-medium text-slate-500 truncate">মৌ ইলেকট্রিক • তার, ব্রেকার ও বিল</p>
+          </div>
+        </div>
+        <button type="button" id="calc-btn" aria-label="ক্যালকুলেটর মেনু" aria-expanded="false" class="ml-auto mr-1.5 w-10 h-10 shrink-0 rounded-xl border border-slate-200 bg-white text-lg text-[#0F2942]">☰</button>
+        <button type="button" id="theme-btn" aria-label="লাইট / নাইট মোড" class="mr-1.5 w-10 h-10 shrink-0 rounded-xl border border-slate-200 bg-white text-lg">🌙</button>
+        <button type="button" id="btn-reset-open" title="রিসেট করুন"
+          class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-rose-600 hover:border-rose-200 flex items-center justify-center shadow-xs transition-colors shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Equal Height Single Row Tabs -->
+      <div class="flex gap-2">
+      <button type="button" id="tab-toggle" aria-expanded="false" aria-controls="tab-box"
+        class="flex-1 min-w-0 flex items-center justify-between bg-black text-white rounded-xl px-3 py-2 text-xs font-bold">
+        <span id="tab-current">১. রুম ও লোড</span><span aria-hidden="true">▼</span>
+      </button>
+      <button type="button" id="wire-open" class="shrink-0 rounded-xl px-3 bg-[#10B981] text-black text-xs font-bold">🔌 তার</button>
+      <button type="button" id="unit-open" class="shrink-0 rounded-xl px-3 bg-[#F59E0B] text-black text-xs font-bold">📏 মাপ</button>
+      </div>
+      <nav id="tab-box" class="hidden grid grid-cols-1 gap-2 mt-1">
+        <button type="button" data-tab="input" id="tab-btn-input"
+          class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap flex items-center justify-center transition-all bg-[#0F2942] text-white shadow-sm">
+          ১. রুম ও লোড
+        </button>
+        <button type="button" data-tab="calc" id="tab-btn-calc"
+          class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-semibold whitespace-nowrap flex items-center justify-center transition-all text-slate-600 hover:text-[#0F2942]">
+          ২. হিসাব ও ব্রেকার
+        </button>
+        <button type="button" data-tab="estimate" id="tab-btn-estimate"
+          class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-semibold whitespace-nowrap flex items-center justify-center transition-all text-slate-600 hover:text-[#0F2942]">
+          ৩. মালামাল ও বিল
+        </button>
+        <button type="button" data-tab="ips" id="tab-btn-ips"
+          class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-semibold whitespace-nowrap flex items-center justify-center transition-all text-slate-600 hover:text-[#0F2942]">
+          ৪. IPS হিসাব
+        </button>
+      </nav>
+    <div id="calc-panel" class="hidden app-card p-4 mt-2 space-y-2.5">
+        <h3 class="text-sm font-bold text-[#0F2942]">এম্পিয়ার / ওয়াট ক্যালকুলেটর</h3>
+        <select id="c-type" class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-[#0F2942]">
+          <option value="dc">DC</option><option value="ac">AC সিঙ্গেল ফেজ</option><option value="three">AC থ্রি ফেজ</option>
+        </select>
+        <div class="grid grid-cols-2 gap-2"><label class="block text-xs font-semibold text-slate-600">ভোল্ট (V)<input type="number" inputmode="decimal" min="0" step="any" id="c-volt" value="12" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label><label class="block text-xs font-semibold text-slate-600">পাওয়ার ফ্যাক্টর<input type="number" inputmode="decimal" min="0" step="any" id="c-pf" value="0.8" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label><label class="block text-xs font-semibold text-slate-600">এম্পিয়ার (A)<input type="number" inputmode="decimal" min="0" step="any" id="c-amp" value="" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label><label class="block text-xs font-semibold text-slate-600">ওয়াট (W)<input type="number" inputmode="decimal" min="0" step="any" id="c-watt" value="" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label></div>
+        <p class="text-[11px] text-slate-500">এম্পিয়ার লিখলে ওয়াট, আর ওয়াট লিখলে এম্পিয়ার বের হবে।</p>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 px-3 pt-3 space-y-3.5">
+
+      <!-- ==================== TAB 1: রুম ও লোড ==================== -->
+      <section id="tab-input" class="tab-pane space-y-3.5">
+
+        <!-- Project Setup Card -->
+        <details id="setup-card" class="app-card p-4">
+          <summary class="flex items-center justify-between cursor-pointer list-none">
+            <h2 class="text-sm font-bold text-[#0F2942] flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              প্রজেক্ট সেটআপ
+            </h2>
+            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">অটো-সেভ</span>
+            <input type="checkbox" role="switch" id="brk-switch" checked aria-label="DB ও সার্কিট ব্রেকার হিসাব" />
+            <span class="ps-arrow text-xs text-[#0F2942]" aria-hidden="true">▼</span>
+          </summary>
+
+          <div class="space-y-3 pt-3.5">
+            <!-- Project Name -->
+            <div>
+              <label for="project-name" class="block text-xs font-semibold text-slate-600 mb-1">প্রজেক্ট / বাড়ির নাম</label>
+              <input type="text" id="project-name" placeholder="যেমন: করিম ভিলা, ২য় তলা"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-[#0F2942] placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:bg-white focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/15 transition-all" />
+            </div>
+
+            <!-- Connection Phase -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">সংযোগের ধরন</label>
+              <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200">
+                <button type="button" id="btn-phase-single" data-phase="single"
+                  class="py-2 rounded-lg text-xs font-bold transition-all bg-[#F59E0B] text-[#0F2942] shadow-sm border border-[#D97706]">
+                  সিঙ্গেল ফেজ (220V)
+                </button>
+                <button type="button" id="btn-phase-three" data-phase="three"
+                  class="py-2 rounded-lg text-xs font-semibold transition-all text-slate-500 hover:text-[#0F2942]">
+                  থ্রি ফেজ (440V)
+                </button>
+              </div>
+            </div>
+
+            <!-- Distance -->
+            <div>
+              <label for="meter-distance" class="block text-xs font-semibold text-slate-600 mb-1">মিটার থেকে DB দূরত্ব (ফুট)</label>
+              <div class="relative">
+                <input type="number" id="meter-distance" min="0" max="1000" placeholder="0"
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 pr-12 text-sm font-semibold text-[#0F2942] focus:outline-none focus:bg-white focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/15 transition-all" />
+                <span class="absolute right-3.5 top-2.5 text-xs font-semibold text-slate-400">ফুট</span>
+              </div>
+              <div id="distance-note" class="hidden mt-2 flex items-center gap-1.5 bg-amber-50 border border-amber-300 text-amber-900 rounded-lg px-2.5 py-1.5 text-[11px] font-medium">
+                <svg class="w-4 h-4 text-[#F59E0B] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                </svg>
+                <span>দূরত্ব ৫০ ফুটের বেশি! ভোল্টেজ ড্রপ কমাতে মেইন তার ১ সাইজ বড় করা হয়েছে।</span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Rooms List -->
+        <div id="rooms-container" class="space-y-3"></div>
+
+        <!-- Add Room Button -->
+        <button type="button" id="btn-add-room"
+          class="w-full py-3.5 rounded-2xl border-2 border-dashed border-slate-300 bg-white/80 hover:bg-white hover:border-[#0F2942] text-[#0F2942] font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          + নতুন রুম যোগ করুন
+        </button>
+
+      </section>
+
+      <!-- ==================== TAB 2: হিসাব ও ব্রেকার ==================== -->
+      <section id="tab-calc" class="tab-pane hidden space-y-3.5">
+
+        <!-- 3-Phase Warning -->
+        <div id="alert-three-phase" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-3.5 flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-rose-900">থ্রি-ফেজ (440V) সংযোগ প্রয়োজন</h3>
+            <p class="text-xs text-rose-800 leading-relaxed mt-0.5">সিঙ্গেল ফেজে লোড ১০ kW বা কারেন্ট ৫০A-এর বেশি। নিরাপদ ব্যবহারের জন্য <strong>থ্রি-ফেজ (440V)</strong> সংযোগ নির্বাচন করুন।</p>
+          </div>
+        </div>
+
+        <!-- MCCB & Busbar Warning -->
+        <div id="alert-mccb" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-3.5 flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-200/70 text-[#F59E0B] flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-amber-950">MCCB ও বাসবার প্যানেল পরামর্শ</h3>
+            <p class="text-xs text-amber-900 leading-relaxed mt-0.5">মোট কারেন্ট ১০০A-এর বেশি। সাধারণ DP/MCB-এর বদলে <strong>MCCB ও বাসবার (Busbar)</strong> ডিস্ট্রিবিউশন প্যানেল ব্যবহার করুন।</p>
+          </div>
+        </div>
+
+        <!-- Hero Main Line Summary -->
+        <div class="hero-gradient rounded-2xl p-4 text-white space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+            <div>
+              <p class="text-[11px] text-slate-300 font-medium">মিটার থেকে DB মেইন লাইন</p>
+              <h2 class="text-base font-bold text-white" id="hero-phase-label">সিঙ্গেল ফেজ (220V)</h2>
+            </div>
+            <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[11px] font-bold px-2.5 py-1 rounded-full">PF 0.85</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+              <p class="text-[11px] text-slate-300">মোট লোড</p>
+              <p class="text-xl font-bold text-white leading-tight mt-0.5" id="hero-kw">0.00 kW</p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+              <p class="text-[11px] text-slate-300">মোট কারেন্ট</p>
+              <p class="text-xl font-bold text-[#F59E0B] leading-tight mt-0.5" id="hero-amp">0.0 A</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div class="bg-white/5 rounded-xl p-2.5 text-center border border-white/10">
+              <p class="text-[10px] text-slate-300">মেইন তার</p>
+              <p class="text-sm font-bold text-[#10B981] mt-0.5" id="hero-main-wire">4.0 rm</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-2.5 text-center border border-white/10">
+              <p class="text-[10px] text-slate-300">মেইন ব্রেকার</p>
+              <p class="text-xs font-bold text-white mt-1" id="hero-main-breaker">32A DP</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-2.5 text-center border border-white/10">
+              <p class="text-[10px] text-slate-300">সুরক্ষা (RCCB)</p>
+              <p class="text-xs font-bold text-[#10B981] mt-1" id="hero-rccb">40A RCCB</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-200 text-center bg-white/5 rounded-lg py-1.5 border border-white/10" id="hero-rccb-full">সুপারিশকৃত সুরক্ষা ব্রেকার: 40A RCCB (30mA)</p>
+        </div>
+
+        <!-- MCB Breakdown -->
+        <div class="app-card p-4 space-y-3">
+          <h3 class="text-sm font-bold text-[#0F2942] flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            সার্কিট ব্রেকার (MCB) সংখ্যা
+          </h3>
+          <div id="mcb-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Room-by-Room Circuits -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-bold text-[#0F2942] px-1">রুম অনুযায়ী সার্কিট ও তারের হিসাব</h3>
+          <div id="room-circuits-container" class="space-y-2.5"></div>
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB 3: মালামাল ও বিল ==================== -->
+      <section id="tab-estimate" class="tab-pane hidden space-y-3.5">
+        <button type="button" id="quote-open" class="no-print w-full py-3 rounded-xl bg-[#F59E0B] text-black font-bold text-sm">📄 কোটেশন বানান</button>
+        <div id="goods-card" class="app-card p-4 space-y-2 text-xs text-[#0F2942] no-print"></div>
+
+        <!-- Print Only Header -->
+        <div class="print-only border-b-2 border-[#0F2942] pb-3 mb-3">
+          <h1 class="text-2xl font-bold text-[#0F2942]">MOU Electric • মৌ ইলেকট্রিক - মালামাল ও বিলের তালিকা</h1>
+          <p class="text-sm text-slate-600 mt-0.5" id="print-subtitle"></p>
+        </div>
+
+        <!-- Points Summary -->
+        <details id="points-summary" class="app-card p-4">
+          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="text-sm font-bold text-[#0F2942]">মোট পয়েন্ট হিসাব</span>
+            <span class="flex items-center gap-2"><span class="bg-[#10B981] text-white text-xs font-bold px-3 py-1 rounded-full">মোট: <span id="est-grand-points">0</span> টি</span><span id="points-arrow" aria-hidden="true" class="text-xs text-[#0F2942]">▼</span></span>
+          </summary>
+          <div class="grid grid-cols-2 gap-2 text-center mt-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <p class="text-[11px] text-slate-500 font-medium">সাধারণ পয়েন্ট</p>
+              <p class="text-lg font-bold text-[#0F2942]" id="est-pts-normal">0</p>
+              <p class="text-[10px] text-slate-400">লাইট, ফ্যান, সাধারণ সকেট</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <p class="text-[11px] text-slate-500 font-medium">পাওয়ার পয়েন্ট</p>
+              <p class="text-lg font-bold text-[#0F2942]" id="est-pts-power">0</p>
+              <p class="text-[10px] text-slate-400">ফ্রিজ, টিভি ইত্যাদি</p>
+            </div>
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5">
+              <p class="text-[11px] text-amber-800 font-medium">হেভি পয়েন্ট</p>
+              <p class="text-lg font-bold text-amber-900" id="est-pts-heavy">0</p>
+              <p class="text-[10px] text-amber-700/80">AC, গিজার, পাম্প</p>
+            </div>
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-2.5">
+              <p class="text-[11px] text-indigo-800 font-medium">IPS পয়েন্ট</p>
+              <p class="text-lg font-bold text-indigo-900" id="est-pts-ips">0</p>
+              <p class="text-[10px] text-indigo-700/80">আলাদা IPS লাইন</p>
+            </div>
+          </div>
+        </details>
+
+        <!-- Optional Labor Bill -->
+        <div class="app-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[#0F2942]">পয়েন্ট অনুযায়ী মজুরির হিসাব যোগ করুন</h3>
+              <p class="text-[11px] text-slate-500">রেট পরিবর্তন করে মোট কাজের বিল দেখুন</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer no-print shrink-0">
+              <input type="checkbox" id="labor-toggle" class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#10B981]"></div>
+            </label>
+          </div>
+
+          <div id="labor-section" class="hidden space-y-3 pt-2 border-t border-slate-100">
+            <div class="grid grid-cols-2 gap-2.5 no-print">
+              <div>
+                <label for="rate-normal" class="block text-[11px] font-semibold text-slate-600 mb-1">সাধারণ পয়েন্ট (৳)</label>
+                <input type="number" id="rate-normal" min="0" value="150" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#10B981]" />
+              </div>
+              <div>
+                <label for="rate-power" class="block text-[11px] font-semibold text-slate-600 mb-1">পাওয়ার পয়েন্ট (৳)</label>
+                <input type="number" id="rate-power" min="0" value="250" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#10B981]" />
+              </div>
+              <div>
+                <label for="rate-heavy" class="block text-[11px] font-semibold text-slate-600 mb-1">হেভি/AC পয়েন্ট (৳)</label>
+                <input type="number" id="rate-heavy" min="0" value="500" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#10B981]" />
+              </div>
+              <div>
+                <label for="rate-ips" class="block text-[11px] font-semibold text-slate-600 mb-1">IPS পয়েন্ট (৳)</label>
+                <input type="number" id="rate-ips" min="0" value="150" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-[#10B981]" />
+              </div>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1.5 text-xs">
+              <div class="flex justify-between text-slate-700"><span id="bill-normal-desc">সাধারণ পয়েন্ট</span><span class="font-bold" id="bill-normal-val">0 ৳</span></div>
+              <div class="flex justify-between text-slate-700"><span id="bill-power-desc">পাওয়ার পয়েন্ট</span><span class="font-bold" id="bill-power-val">0 ৳</span></div>
+              <div class="flex justify-between text-slate-700"><span id="bill-heavy-desc">হেভি পয়েন্ট</span><span class="font-bold" id="bill-heavy-val">0 ৳</span></div>
+              <div class="flex justify-between text-slate-700"><span id="bill-ips-desc">IPS পয়েন্ট</span><span class="font-bold" id="bill-ips-val">0 ৳</span></div>
+              <div class="flex justify-between text-sm font-bold text-emerald-900 border-t border-emerald-200 pt-2 mt-1">
+                <span>মোট কাজের মজুরি</span>
+                <span id="bill-grand-total">0 ৳</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Materials List -->
+        <details id="materials-list" class="app-card p-4">
+          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-bold text-[#0F2942]">
+            <span>সম্পূর্ণ মালামালের তালিকা</span><span class="drop-arrow text-xs" aria-hidden="true">▼</span>
+          </summary>
+          <div class="space-y-4 mt-3 border-t border-slate-100 pt-3">
+
+          <div>
+            <p class="text-xs font-bold text-[#0F2942] mb-1.5">টিক দেওয়া মাল</p>
+            <div id="mat-accessories" class="divide-y divide-slate-100 text-xs"></div>
+            <div class="no-print flex items-center justify-between gap-2 py-2 text-xs font-semibold"><select id="adj-item" aria-label="কোনটা কমাবেন বা বাড়াবেন" class="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2 py-2 font-bold text-[#0F2942]"><option value="">বেছে নিন…</option><option value="switches">সুইচ</option><option value="stdSockets">সকেট</option></select><span class="flex items-center gap-3"><button type="button" id="sw-dec" aria-label="কমান" class="w-9 h-9 rounded-lg bg-[#F59E0B] text-black text-lg font-bold">−</button><b id="sw-extra">0</b><button type="button" id="sw-inc" aria-label="বাড়ান" class="w-9 h-9 rounded-lg bg-[#F59E0B] text-black text-lg font-bold">+</button></span></div>
+          </div>
+          </div>
+        </details>
+
+        <!-- Breakers and wires: always visible -->
+        <details id="breaker-list" class="brk-part app-card p-4">
+          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-bold text-[#0F2942]">
+            <span>সার্কিট ব্রেকার (DB বোর্ড)</span><span class="drop-arrow text-xs" aria-hidden="true">▼</span>
+          </summary>
+          <div class="mt-3"><div id="mat-breakers" class="divide-y divide-slate-100 text-xs"></div></div>
+        </details>
+
+        <div class="app-card p-4">
+
+          <div>
+            <p class="text-xs font-bold text-[#0F2942] mb-1.5">প্রয়োজনীয় তারের সাইজ (ছোট থেকে বড়)</p>
+            <div id="mat-wires" class="flex flex-wrap gap-1.5 pt-1"></div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="grid grid-cols-1 gap-2 no-print pt-1">
+          <button type="button" id="btn-copy"
+            class="w-full py-3 rounded-xl bg-[#0F2942] hover:bg-[#091A2B] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            লিস্ট কপি করুন
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btn-whatsapp"
+              class="py-3 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.93 11.93 0 005.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.4zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.85 9.85 0 01-1.51-5.24c0-5.44 4.43-9.87 9.87-9.87 2.64 0 5.12 1.03 6.98 2.89a9.82 9.82 0 012.89 6.98c0 5.44-4.43 9.84-9.88 9.84zm5.42-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              WhatsApp শেয়ার
+            </button>
+            <button type="button" id="btn-print"
+              class="py-3 rounded-xl bg-white hover:bg-slate-50 text-[#0F2942] border border-slate-300 font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+              </svg>
+              প্রিন্ট / PDF
+            </button>
+          </div>
+        </div>
+
+      </section>
+  <section id="tab-ips" class="tab-pane hidden space-y-3.5">
+        <div class="app-card p-4 space-y-2.5">
+          <h3 class="text-sm font-bold text-[#0F2942]">IPS-এ কী কী চলবে?</h3>
+          <label class="flex items-center justify-between gap-3 text-xs text-slate-600"><span>লাইট কয়টি</span><input type="number" inputmode="decimal" min="0" step="1" id="ips-light" value="3" class="ips-in w-24 rounded-lg border border-slate-200 px-2 py-2 text-right font-bold text-[#0F2942]"></label>
+          <label class="flex items-center justify-between gap-3 text-xs text-slate-600"><span>প্রতি লাইট (W)</span><input type="number" inputmode="decimal" min="0" step="1" id="ips-lw" value="15" class="ips-in w-24 rounded-lg border border-slate-200 px-2 py-2 text-right font-bold text-[#0F2942]"></label>
+          <label class="flex items-center justify-between gap-3 text-xs text-slate-600"><span>ফ্যান কয়টি</span><input type="number" inputmode="decimal" min="0" step="1" id="ips-fan" value="2" class="ips-in w-24 rounded-lg border border-slate-200 px-2 py-2 text-right font-bold text-[#0F2942]"></label>
+          <label class="flex items-center justify-between gap-3 text-xs text-slate-600"><span>প্রতি ফ্যান (W)</span><input type="number" inputmode="decimal" min="0" step="1" id="ips-fw" value="75" class="ips-in w-24 rounded-lg border border-slate-200 px-2 py-2 text-right font-bold text-[#0F2942]"></label>
+          <label class="flex items-center justify-between gap-3 text-xs text-slate-600"><span>অন্যান্য (মোট W)</span><input type="number" inputmode="decimal" min="0" step="1" id="ips-other" value="0" class="ips-in w-24 rounded-lg border border-slate-200 px-2 py-2 text-right font-bold text-[#0F2942]"></label>
+          <label class="flex items-center justify-between gap-3 text-xs text-slate-600"><span>ব্যাকআপ (ঘণ্টা)</span><input type="number" inputmode="decimal" min="0" step="0.5" id="ips-hour" value="3" class="ips-in w-24 rounded-lg border border-slate-200 px-2 py-2 text-right font-bold text-[#0F2942]"></label>
+        </div>
+        <button type="button" id="ips-reset" class="w-full py-3 rounded-xl bg-[#0F2942] text-white text-sm font-bold">রিসেট করুন</button>
+        <div class="app-card p-4 space-y-2 text-sm text-[#0F2942]">
+          <div id="ips-result" class="space-y-2"></div>
+          <p class="text-[11px] text-slate-500">এটা আনুমানিক হিসাব। ফ্রিজ, AC, গিজার, ইস্ত্রি বা পাম্প এই হিসাবে ধরবেন না। কেনার আগে IPS ও ব্যাটারি কোম্পানির স্পেসিফিকেশন মিলিয়ে নিন।</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== FLOATING BOTTOM BAR (TAB 1) ==================== -->
+    <div id="live-bottom-bar" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[456px] bg-[#0F2942] text-white rounded-2xl px-4 py-2.5 shadow-xl flex items-center justify-between z-20 border border-slate-700/80 no-print">
+      <div class="flex items-center gap-3">
+        <div>
+          <p class="text-[10px] text-slate-300 leading-none">মোট লোড</p>
+          <p class="text-sm font-bold text-[#F59E0B] mt-0.5" id="bar-kw">0.00 kW</p>
+        </div>
+        <div class="w-px h-7 bg-slate-600/80"></div>
+        <div>
+          <p class="text-[10px] text-slate-300 leading-none">মোট পয়েন্ট</p>
+          <p class="text-sm font-bold text-[#10B981] mt-0.5"><span id="bar-pts">0</span> টি</p>
+        </div>
+      </div>
+      <button type="button" id="btn-go-calc"
+        class="bg-[#F59E0B] hover:bg-amber-600 text-[#0F2942] text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1 transition-colors">
+        হিসাব দেখুন
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ==================== INLINE RESET MODAL ==================== -->
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px] z-50 hidden flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="text-center space-y-1">
+        <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-[#0F2942] text-base">নতুন হিসাব শুরু করবেন?</h3>
+        <p class="text-xs text-slate-500">বর্তমান সব রুম ও তথ্য মুছে শূন্য (0) অবস্থায় ফিরে যাবে।</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="btn-reset-cancel" class="py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50">বাতিল</button>
+        <button type="button" id="btn-reset-confirm" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">রিসেট করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-[#0F2942] text-white px-4 py-2 rounded-full text-xs font-semibold shadow-lg z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-200 flex items-center gap-1.5 no-print">
+    <svg class="w-4 h-4 text-[#10B981]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+    </svg>
+    <span id="toast-msg">সফল হয়েছে</span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'mou_electric_state_v1';
+      var PF = 0.85;
+      var WIRE_LADDER = ['4.0 rm', '6.0 rm', '10.0 rm', '16.0 rm', '25.0 rm', '35.0 rm'];
+
+      var ITEM_SPECS = [
+        {
+          key: 'lights',
+          label: 'লাইট / হোল্ডার',
+          watt: 60,
+          sub: '60W',
+          icon: '<svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>'
+        },
+        {
+          key: 'fans',
+          label: 'সিলিং / এক্সহস্ট ফ্যান',
+          watt: 75,
+          sub: '75W',
+          icon: '<svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path stroke-linecap="round" d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>'
+        },
+        {
+          key: 'sockets',
+          label: 'সাধারণ সকেট 2/3-পিন',
+          watt: 100,
+          sub: '100W',
+          icon: '<svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path stroke-linecap="round" d="M9 10v2M15 10v2M12 14v2"/></svg>'
+        },
+        {
+          key: 'powerSockets',
+          label: 'পাওয়ার সকেট / ফ্রিজ-টিভি',
+          watt: 500,
+          sub: '500W',
+          icon: '<svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>'
+        },
+        {
+          key: 'acs',
+          label: 'এসি / গিজার / পাম্প পয়েন্ট',
+          watt: 1500,
+          sub: '1500W',
+          icon: '<svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>'
+        },
+        {
+          key: 'ips',
+          label: 'IPS লাইন পয়েন্ট',
+          watt: 60,
+          sub: '60W • আলাদা IPS লাইন',
+          icon: '<svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path stroke-linecap="round" d="M21 10v4M7 12h4M9 10v4"/></svg>'
+        }
+      ];
+
+      function toBnNum(num) {
+        var digits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(num).replace(/\d/g, function (d) { return digits[Number(d)]; });
+      }
+
+      function createDefaultRoom() {
+        return {
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          name: '',
+          lights: 0,
+          fans: 0,
+          sockets: 0,
+          powerSockets: 0,
+          acs: 0,
+          ips: 0
+        };
+      }
+
+      function getDefaultState() {
+        return {
+          projectName: '',
+          phase: 'single',
+          distance: 0,
+          includeLabor: false,
+          rates: { normal: 150, power: 250, heavy: 500, ips: 150 },
+          rooms: [createDefaultRoom()]
+        };
+      }
+
+      function normalizeState(parsed) {
+        if (!parsed || typeof parsed !== 'object') return getDefaultState();
+        if (!Array.isArray(parsed.rooms) || parsed.rooms.length === 0) return getDefaultState();
+
+        var rates = parsed.rates || {};
+        return {
+          projectName: typeof parsed.projectName === 'string' ? parsed.projectName : '',
+          phase: parsed.phase === 'three' ? 'three' : 'single',
+          distance: Number.isFinite(Number(parsed.distance)) ? Math.max(0, Number(parsed.distance)) : 0,
+          includeLabor: Boolean(parsed.includeLabor),
+          rates: {
+            normal: Number.isFinite(Number(rates.normal)) ? Math.max(0, Number(rates.normal)) : 150,
+            power: Number.isFinite(Number(rates.power)) ? Math.max(0, Number(rates.power)) : 250,
+            heavy: Number.isFinite(Number(rates.heavy)) ? Math.max(0, Number(rates.heavy)) : 500,
+            ips: Number.isFinite(Number(rates.ips)) ? Math.max(0, Number(rates.ips)) : 150
+          },
+          rooms: parsed.rooms.map(function (r) {
+            return {
+              id: r && r.id ? r.id : Date.now() + Math.floor(Math.random() * 10000),
+              name: r && typeof r.name === 'string' ? r.name : '',
+              lights: Math.max(0, parseInt(r && r.lights, 10) || 0),
+              fans: Math.max(0, parseInt(r && r.fans, 10) || 0),
+              sockets: Math.max(0, parseInt(r && r.sockets, 10) || 0),
+              powerSockets: Math.max(0, parseInt(r && r.powerSockets, 10) || 0),
+              acs: Math.max(0, parseInt(r && r.acs, 10) || 0),
+              ips: Math.max(0, parseInt(r && r.ips, 10) || 0)
+            };
+          })
+        };
+      }
+
+      var state = getDefaultState();
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.rooms) && parsed.rooms.length > 0) {
+              state = normalizeState(parsed);
+              return;
+            }
+          }
+        } catch (err) {
+          // Ignore storage/parse errors and fall back to default state
+        }
+        state = getDefaultState();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota or sandbox errors
+        }
+      }
+
+      function calcCurrent(watts, phase) {
+        if (watts <= 0) return 0;
+        if (phase === 'three') {
+          return watts / (Math.sqrt(3) * 440 * PF);
+        }
+        return watts / (220 * PF);
+      }
+
+      function getMainWire(amps, distanceFt) {
+        // the wire must carry at least the main breaker's rating, not just the load
+        var rating = parseInt(getMainBreaker(amps, state.phase), 10) || 125;
+        var limits = state.phase === 'three' ? [28, 36, 50, 68, 89] : [32, 41, 57, 76, 101];
+        var idx = 0;
+        while (idx < limits.length && limits[idx] < rating) idx += 1;
+
+        var bumped = false;
+        if (distanceFt > 50 && idx < WIRE_LADDER.length - 1) {
+          idx += 1;
+          bumped = true;
+        }
+        return { size: WIRE_LADDER[idx], bumped: bumped };
+      }
+
+      function getMainBreaker(amps, phase) {
+        if (amps > 100) return 'MCCB + Busbar';
+        var rating = 32;
+        if (amps <= 25) rating = 32;
+        else if (amps <= 34) rating = 40;
+        else if (amps <= 55) rating = 63;
+        else if (amps <= 70) rating = 80;
+        else rating = 100;
+        return phase === 'single' ? rating + 'A DP' : rating + 'A TP';
+      }
+
+      function getRccb(amps) {
+        var rating = 40;
+        if (amps <= 34) rating = 40;
+        else if (amps <= 55) rating = 63;
+        else rating = 100;
+        return {
+          short: rating + 'A RCCB',
+          full: rating + 'A RCCB (30mA)'
+        };
+      }
+
+      function escapeAttr(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function computeAll() {
+        var totalWatts = 0;
+        var ptsNormal = 0, ptsPower = 0, ptsHeavy = 0, ptsIps = 0;
+        var holders = 0, fans = 0, stdSockets = 0;
+        var mcbs = { '6A': 0, '10A': 0, '16A': 0, '20A': 0, '25A': 0, '32A': 0 };
+        var wireSet = {};
+        var roomResults = [];
+
+        state.rooms.forEach(function (room, idx) {
+          var rLightFanSockW = room.lights * 60 + room.fans * 75 + room.sockets * 100;
+          var rPowerW = room.powerSockets * 500;
+          var rHeavyW = room.acs * 1500;
+          var rIpsW = room.ips * 60;
+
+          totalWatts += rLightFanSockW + rPowerW + rHeavyW + rIpsW;
+
+          holders += room.lights;
+          fans += room.fans;
+          stdSockets += room.sockets;
+
+          ptsNormal += room.lights + room.fans + room.sockets;
+          ptsPower += room.powerSockets;
+          ptsHeavy += room.acs;
+          ptsIps += room.ips;
+
+          var circuits = [];
+
+          if (rLightFanSockW > 0) {
+            var lfAmp = calcCurrent(rLightFanSockW, 'single');
+            var lfWire = lfAmp > 8 ? '2.5 rm' : '1.5 rm';
+            var lfMcb = lfAmp <= 4.8 ? '6A' : (lfAmp <= 8 ? '10A' : '16A');
+            mcbs[lfMcb] += 1;
+            wireSet[lfWire] = true;
+            circuits.push({
+              label: 'লাইট, ফ্যান ও সাধারণ সকেট' + (lfAmp > 12.8 ? ' (লোড বেশি, সার্কিট ভাগ করুন)' : ''),
+              wire: lfWire,
+              mcb: lfMcb + ' MCB',
+              watt: rLightFanSockW,
+              tone: 'slate'
+            });
+          }
+
+          if (rPowerW > 0) {
+            var pAmp = calcCurrent(rPowerW, 'single');
+            var pMcb = pAmp <= 12 ? '16A' : '20A';
+            mcbs[pMcb] += 1;
+            wireSet['2.5 rm'] = true;
+            circuits.push({
+              label: 'পাওয়ার সকেট (ফ্রিজ/টিভি)' + (pAmp > 16 ? ' (লোড বেশি, সার্কিট ভাগ করুন)' : ''),
+              wire: '2.5 rm',
+              mcb: pMcb + ' MCB',
+              watt: rPowerW,
+              tone: 'emerald'
+            });
+          }
+
+          if (room.acs > 0) {
+            for (var i = 0; i < room.acs; i++) {
+              var acWire = '4.0 rm';
+              var acMcb = '25A';
+              mcbs[acMcb] += 1;
+              wireSet[acWire] = true;
+              circuits.push({
+                label: 'এসি / গিজার / পাম্প #' + (i + 1),
+                wire: acWire,
+                mcb: acMcb + ' MCB',
+                watt: 1500,
+                tone: 'amber'
+              });
+            }
+          }
+
+          if (room.ips > 0) {
+            wireSet['1.5 rm'] = true;
+            circuits.push({
+              label: 'IPS লাইন (' + room.ips + ' পয়েন্ট)',
+              wire: '1.5 rm',
+              mcb: 'আলাদা IPS সাব-লাইন',
+              watt: rIpsW,
+              tone: 'indigo'
+            });
+          }
+
+          roomResults.push({
+            name: room.name.trim() ? room.name.trim() : 'রুম ' + toBnNum(idx + 1),
+            totalW: rLightFanSockW + rPowerW + rHeavyW + rIpsW,
+            circuits: circuits
+          });
+        });
+
+        var totalKW = totalWatts / 1000;
+        var totalAmps = calcCurrent(totalWatts, state.phase);
+        var mainWire = getMainWire(totalAmps, state.distance);
+        if (!document.body.classList.contains('no-brk')) wireSet[mainWire.size] = true;
+
+        var mainBreaker = getMainBreaker(totalAmps, state.phase);
+        var rccb = getRccb(totalAmps);
+
+        var sortedWires = Object.keys(wireSet).sort(function (a, b) {
+          return parseFloat(a) - parseFloat(b);
+        });
+
+        return {
+          totalWatts: totalWatts,
+          totalKW: totalKW,
+          totalAmps: totalAmps,
+          mainWire: mainWire,
+          mainBreaker: mainBreaker,
+          rccb: rccb,
+          mcbs: mcbs,
+          sortedWires: sortedWires,
+          roomResults: roomResults,
+          counts: {
+            holders: holders,
+            fans: fans,
+            switches: Math.max(0, holders + fans + (goods.sockSw ? stdSockets : 0) + (goods.extraSw || 0)),
+            stdSockets: Math.max(0, stdSockets + (goods.extraSock || 0)),
+            powerSockets: ptsPower,
+            heavy: ptsHeavy,
+            ips: ptsIps
+          },
+          points: {
+            normal: ptsNormal,
+            power: ptsPower,
+            heavy: ptsHeavy,
+            ips: ptsIps,
+            grand: ptsNormal + ptsPower + ptsHeavy + ptsIps
+          }
+        };
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        var msgEl = document.getElementById('toast-msg');
+        if (!el || !msgEl) return;
+        msgEl.textContent = msg;
+        el.classList.remove('opacity-0', '-translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('opacity-0', '-translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      function syncSetupInputs() {
+        document.getElementById('project-name').value = state.projectName;
+        document.getElementById('meter-distance').value = state.distance;
+        document.getElementById('labor-toggle').checked = state.includeLabor;
+        document.getElementById('rate-normal').value = state.rates.normal;
+        document.getElementById('rate-power').value = state.rates.power;
+        document.getElementById('rate-heavy').value = state.rates.heavy;
+        document.getElementById('rate-ips').value = state.rates.ips;
+
+        document.getElementById('labor-section').classList.toggle('hidden', !state.includeLabor);
+        document.getElementById('distance-note').classList.toggle('hidden', !(state.distance > 50));
+
+        var sBtn = document.getElementById('btn-phase-single');
+        var tBtn = document.getElementById('btn-phase-three');
+        if (state.phase === 'single') {
+          sBtn.className = 'py-2 rounded-lg text-xs font-bold transition-all bg-[#F59E0B] text-[#0F2942] shadow-sm border border-[#D97706]';
+          tBtn.className = 'py-2 rounded-lg text-xs font-semibold transition-all text-slate-500 hover:text-[#0F2942]';
+        } else {
+          tBtn.className = 'py-2 rounded-lg text-xs font-bold transition-all bg-[#F59E0B] text-[#0F2942] shadow-sm border border-[#D97706]';
+          sBtn.className = 'py-2 rounded-lg text-xs font-semibold transition-all text-slate-500 hover:text-[#0F2942]';
+        }
+      }
+
+      function renderRooms() {
+        var container = document.getElementById('rooms-container');
+        if (!container) return;
+
+        var html = state.rooms.map(function (room, idx) {
+          var rows = ITEM_SPECS.map(function (spec) {
+            var val = room[spec.key] || 0;
+            return (
+              '<div class="flex items-center justify-between py-2.5 border-t border-slate-100 first:border-t-0">' +
+                '<div class="flex items-center gap-2.5 min-w-0">' +
+                  '<div class="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0">' +
+                    spec.icon +
+                  '</div>' +
+                  '<div class="min-w-0">' +
+                    '<p class="text-[13px] font-semibold text-[#0F2942] truncate">' + spec.label + '</p>' +
+                    '<p class="text-[10px] font-medium text-slate-400">' + spec.sub + '</p>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-2 shrink-0">' +
+                  '<button type="button" data-action="dec" data-room-id="' + room.id + '" data-key="' + spec.key + '" class="stepper-btn w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base flex items-center justify-center">−</button>' +
+                  '<span id="cnt-' + room.id + '-' + spec.key + '" class="w-6 text-center text-sm font-bold text-[#0F2942]">' + val + '</span>' +
+                  '<button type="button" data-action="inc" data-room-id="' + room.id + '" data-key="' + spec.key + '" class="stepper-btn w-8 h-8 rounded-lg bg-[#0F2942] hover:bg-[#091A2B] text-white font-bold text-base flex items-center justify-center">+</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          return (
+            '<div class="app-card overflow-hidden border-l-4 border-l-[#0F2942]" data-card-id="' + room.id + '">' +
+              '<div class="bg-slate-50/90 px-3.5 py-2.5 border-b border-slate-100 flex items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-2.5 flex-1 min-w-0">' +
+                  '<span class="w-7 h-7 rounded-lg bg-[#0F2942] text-white text-xs font-bold flex items-center justify-center shrink-0">' + toBnNum(idx + 1) + '</span>' +
+                  '<input type="text" data-action="rename" data-room-id="' + room.id + '" value="' + escapeAttr(room.name) + '" placeholder="রুমের নাম লিখুন" class="bg-white border border-slate-200 font-semibold text-sm text-[#0F2942] placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/15 rounded-lg px-2.5 py-1.5 w-full transition-all" />' +
+                '</div>' +
+                '<button type="button" data-action="delete" data-room-id="' + room.id + '" title="রুম মুছুন" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0">' +
+                  '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>' +
+                '</button>' +
+              '</div>' +
+              '<div class="px-3.5 py-1">' + rows + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        container.innerHTML = html;
+      }
+
+      function updateCalculationsUI() {
+        renderGoods();
+        var d = computeAll();
+        var kwStr = d.totalKW.toFixed(2);
+
+        // Floating Bottom Bar
+        document.getElementById('bar-kw').textContent = kwStr + ' kW';
+        document.getElementById('bar-pts').textContent = d.points.grand;
+
+        // Warnings
+        var show3Phase = state.phase === 'single' && (d.totalKW >= 10 || d.totalAmps >= 50);
+        document.getElementById('alert-three-phase').classList.toggle('hidden', !show3Phase);
+        document.getElementById('alert-mccb').classList.toggle('hidden', !(d.totalAmps > 100));
+
+        // Hero Card
+        document.getElementById('hero-phase-label').textContent = state.phase === 'single' ? 'সিঙ্গেল ফেজ (220V)' : 'থ্রি ফেজ (440V)';
+        document.getElementById('hero-kw').textContent = kwStr + ' kW';
+        document.getElementById('hero-amp').textContent = d.totalAmps.toFixed(1) + ' A';
+        document.getElementById('hero-main-wire').textContent = d.mainWire.size;
+        document.getElementById('hero-main-breaker').textContent = d.mainBreaker;
+        document.getElementById('hero-rccb').textContent = d.rccb.short;
+        document.getElementById('hero-rccb-full').textContent = 'সুপারিশকৃত সুরক্ষা ব্রেকার: ' + d.rccb.full;
+
+        // MCB Grid
+        var mcbKeys = ['6A', '10A', '16A', '20A', '25A', '32A'];
+        document.getElementById('mcb-grid').innerHTML = mcbKeys.map(function (k) {
+          var qty = d.mcbs[k];
+          var active = qty > 0;
+          return (
+            '<div class="rounded-xl p-2.5 border flex items-center justify-between ' +
+            (active ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200 opacity-55') + '">' +
+              '<span class="text-xs font-bold ' + (active ? 'text-amber-950' : 'text-slate-500') + '">' + k + ' MCB</span>' +
+              '<span class="text-xs font-bold px-2 py-0.5 rounded-lg ' + (active ? 'bg-[#F59E0B] text-[#0F2942]' : 'bg-slate-200 text-slate-600') + '">' + qty + ' টি</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        // Room Circuits
+        document.getElementById('room-circuits-container').innerHTML = d.roomResults.map(function (r) {
+          var body = r.circuits.length ? r.circuits.map(function (c) {
+            var toneMap = {
+              slate: 'bg-slate-100 text-slate-800 border-slate-200',
+              emerald: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+              amber: 'bg-amber-50 text-amber-900 border-amber-200',
+              indigo: 'bg-indigo-50 text-indigo-800 border-indigo-200'
+            };
+            return (
+              '<div class="py-2 flex items-center justify-between gap-2 border-t border-slate-100 first:border-t-0">' +
+                '<div class="min-w-0">' +
+                  '<p class="text-xs font-semibold text-[#0F2942] truncate">' + escapeAttr(c.label) + '</p>' +
+                  '<p class="text-[10px] text-slate-400">' + c.watt + 'W</p>' +
+                '</div>' +
+                '<div class="flex items-center gap-1 shrink-0">' +
+                  '<span class="text-[11px] font-bold bg-sky-50 text-[#0F2942] border border-sky-200 px-2 py-0.5 rounded-md">' + c.wire + '</span>' +
+                  '<span class="text-[11px] font-bold border px-2 py-0.5 rounded-md ' + toneMap[c.tone] + '">' + c.mcb + '</span>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('') : '<p class="text-xs text-slate-400 py-2">কোনো লোড যুক্ত করা হয়নি</p>';
+
+          return (
+            '<div class="app-card px-3.5 py-2.5">' +
+              '<div class="flex items-center justify-between pb-1.5">' +
+                '<h4 class="text-sm font-bold text-[#0F2942]">' + escapeAttr(r.name) + '</h4>' +
+                '<span class="text-[11px] font-semibold text-slate-500">' + r.totalW + 'W</span>' +
+              '</div>' +
+              body +
+            '</div>'
+          );
+        }).join('');
+
+        // Tab 3 Points
+        document.getElementById('est-grand-points').textContent = d.points.grand;
+        document.getElementById('est-pts-normal').textContent = d.points.normal;
+        document.getElementById('est-pts-power').textContent = d.points.power;
+        document.getElementById('est-pts-heavy').textContent = d.points.heavy;
+        document.getElementById('est-pts-ips').textContent = d.points.ips;
+
+        // Tab 3 Labor Bill
+        var bN = d.points.normal * state.rates.normal;
+        var bP = d.points.power * state.rates.power;
+        var bH = d.points.heavy * state.rates.heavy;
+        var bI = d.points.ips * state.rates.ips;
+        var bGrand = bN + bP + bH + bI;
+
+        document.getElementById('bill-normal-desc').textContent = 'সাধারণ পয়েন্ট (' + d.points.normal + ' × ' + state.rates.normal + '৳)';
+        document.getElementById('bill-normal-val').textContent = bN.toLocaleString() + ' ৳';
+        document.getElementById('bill-power-desc').textContent = 'পাওয়ার পয়েন্ট (' + d.points.power + ' × ' + state.rates.power + '৳)';
+        document.getElementById('bill-power-val').textContent = bP.toLocaleString() + ' ৳';
+        document.getElementById('bill-heavy-desc').textContent = 'হেভি পয়েন্ট (' + d.points.heavy + ' × ' + state.rates.heavy + '৳)';
+        document.getElementById('bill-heavy-val').textContent = bH.toLocaleString() + ' ৳';
+        document.getElementById('bill-ips-desc').textContent = 'IPS পয়েন্ট (' + d.points.ips + ' × ' + state.rates.ips + '৳)';
+        document.getElementById('bill-ips-val').textContent = bI.toLocaleString() + ' ৳';
+        document.getElementById('bill-grand-total').textContent = bGrand.toLocaleString() + ' ৳';
+
+        // Tab 3 Accessories
+        var picked = goodsList().filter(function (x) { return x.qty > 0 && !(goods.off && goods.off[x.name]); });
+        document.getElementById('mat-accessories').innerHTML = picked.map(function (x) {
+          return '<div class="py-1.5 flex justify-between gap-2"><span class="text-slate-600">' + x.name + '</span><span class="font-bold text-[#0F2942] shrink-0">' + x.qty + ' ' + x.unit + '</span></div>';
+        }).join('') || '<p class="py-1.5 text-slate-500">কোনো মালে টিক দেওয়া নেই।</p>';
+
+        // Tab 3 Breakers
+        var brkRows = [
+          ['মেইন ব্রেকার (' + d.mainBreaker + ')', '১ টি'],
+          ['সুরক্ষা ব্রেকার (' + d.rccb.full + ')', '১ টি']
+        ];
+        mcbKeys.forEach(function (k) {
+          if (d.mcbs[k] > 0) brkRows.push([k + ' MCB', d.mcbs[k] + ' টি']);
+        });
+        document.getElementById('mat-breakers').innerHTML = brkRows.map(function (row) {
+          return '<div class="py-1.5 flex justify-between"><span class="text-slate-600">' + row[0] + '</span><span class="font-bold text-[#0F2942]">' + row[1] + '</span></div>';
+        }).join('');
+
+        // Tab 3 Wires
+        document.getElementById('mat-wires').innerHTML = d.sortedWires.map(function (w) {
+          return '<span class="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-lg">' + w + '</span>';
+        }).join('');
+
+        // Print Subtitle
+        var pName = state.projectName.trim() ? 'প্রজেক্ট: ' + state.projectName.trim() + ' | ' : '';
+        document.getElementById('print-subtitle').textContent = pName + 'মোট লোড: ' + kwStr + ' kW | কারেন্ট: ' + d.totalAmps.toFixed(1) + ' A | মোট পয়েন্ট: ' + d.points.grand + ' টি';
+      }
+
+      function updateIPS() {
+        function v(id) { return Math.max(0, parseFloat(document.getElementById(id).value) || 0); }
+        var load = v('ips-light') * v('ips-lw') + v('ips-fan') * v('ips-fw') + v('ips-other');
+        var hours = v('ips-hour');
+        var box = document.getElementById('ips-result');
+        if (!load || !hours) { box.innerHTML = '<p class="text-slate-500">লোড ও ব্যাকআপ সময় লিখুন</p>'; return; }
+        var need = load * 1.25 / 0.8; // 25% spare, power factor 0.8
+        var size = [200, 400, 600, 800, 1000, 1500, 2000, 3000, 5000].filter(function (x) { return x >= need; })[0];
+        if (!size) { box.innerHTML = '<p>লোড ' + load + ' W। এত বড় লোডের জন্য টেকনিশিয়ানের পরামর্শ নিন।</p>'; return; }
+        var volt = size <= 1000 ? 12 : (size <= 2000 ? 24 : 48);
+        var ah = load * hours / (volt * 0.8 * 0.8); // 80% efficiency, 80% usable battery
+        var unit = [100, 130, 150, 165, 200].filter(function (x) { return x >= ah; })[0];
+        var strings = unit ? 1 : Math.ceil(ah / 200);
+        unit = unit || 200;
+        var series = volt / 12;
+        function line(a, b) { return '<div class="flex justify-between gap-3"><span class="text-slate-600">' + a + '</span><b>' + b + '</b></div>'; }
+        box.innerHTML = line('মোট লোড', load + ' W') + line('IPS সাইজ', size + ' VA (' + volt + 'V)') +
+          line('প্রয়োজনীয় ব্যাটারি', Math.ceil(ah) + ' Ah') + line('ব্যাটারি কিনবেন', (series * strings) + ' টি × 12V ' + unit + 'Ah');
+      }
+
+      function quoteText() {
+        function v(id) { return document.getElementById(id).value.trim(); }
+        var d = new Date();
+        var head = ['*' + (v('q-shop') || 'MOU Electric') + '*'];
+        if (v('q-phone')) head.push('মোবাইল: ' + v('q-phone'));
+        head.push('তারিখ: ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear());
+        if (v('q-customer')) head.push('কাস্টমার: ' + v('q-customer'));
+        if (state.projectName.trim()) head.push('প্রজেক্ট: ' + state.projectName.trim());
+        return head.concat('', buildShareText().split('\n').slice(1)).join('\n');
+      }
+
+      var GOODS_KEY = 'mou-goods';
+      var goods = { dim: {}, price: {}, waste: 15 };
+      try { goods = Object.assign(goods, JSON.parse(localStorage.getItem(GOODS_KEY)) || {}); } catch (e) {}
+
+      // estimate for concealed wiring; every length is in feet
+      var goodsNames = [];
+      function goodsList() {
+        [['সুইচ', 'সাধারণ সুইচ'], ['সকেট', 'সাধারণ সকেট']].forEach(function (p) {
+          [goods.price, goods.off].forEach(function (o) {
+            if (o && p[0] in o) { if (!(p[1] in o)) o[p[1]] = o[p[0]]; delete o[p[0]]; }
+          });
+        });
+        var d = computeAll(), wire = {}, pipe = state.distance, items = [];
+        var extra = 1 + goods.waste / 100;
+        function add(size, ft) { wire[size] = (wire[size] || 0) + ft; }
+        state.rooms.forEach(function (r, i) {
+          var m = goods.dim[r.id] || {};
+          var run = ((m.l || 12) + (m.w || 10)) / 2 + 5, far = m.d || 20;
+          d.roomResults[i].circuits.forEach(function (c) {
+            var t = c.tone, points, cores;
+            if (t === 'slate') { points = r.lights + r.fans + r.sockets; cores = (r.lights + r.fans) * 2 + r.sockets * 3; }
+            else if (t === 'emerald') { points = r.powerSockets; cores = points * 3; }
+            else if (t === 'amber') { points = 1; cores = 3; }
+            else { points = r.ips; cores = points * 2; }
+            add(c.wire, far * (t === 'indigo' ? 2 : 3) + run * cores);
+            pipe += far + run * points;
+          });
+        });
+        var used = Object.keys(wire).length > 0;
+        if (used && !document.body.classList.contains('no-brk')) add(d.mainWire.size, state.distance * (state.phase === 'three' ? 5 : 3));
+        goodsNames = [];
+        function item(name, qty, unit) {
+          goodsNames.push({ name: name, unit: unit });
+          var q = Math.max(0, qty + ((goods.adj || {})[name] || 0));
+          if (q > 0 || qty > 0 || name === 'সাধারণ সুইচ' || name === 'সাধারণ সকেট') items.push({ name: name, qty: q, unit: unit, base: qty });
+        }
+        Object.keys(wire).sort(function (a, b) { return parseFloat(a) - parseFloat(b); }).forEach(function (k) {
+          item('তার ' + k, Math.ceil(wire[k] * extra / 3), 'গজ');
+        });
+        if (!used) return items;
+        var c = d.counts, rooms = state.rooms.length;
+        var sockets = 0, lights = 0, fans = 0;
+        sockets = c.stdSockets + c.powerSockets + c.heavy;
+        state.rooms.forEach(function (r) { lights += r.lights; fans += r.fans; });
+        item('PVC পাইপ (১০ ফুট)', Math.ceil(pipe * extra / 10), 'টি');
+        item('সুইচ বোর্ড ও বক্স', rooms, 'টি');
+        item('সকেট বক্স', sockets, 'টি');
+        item('লাইট জাংশন বক্স', lights, 'টি');
+        item('ফ্যান বক্স', fans, 'টি');
+        item('টেপ', rooms, 'টি');
+        item('আর্থিং সেট (রড, ক্ল্যাম্প, তার)', 1, 'সেট');
+        item('লাইট হোল্ডার', lights, 'টি');
+        item('সাধারণ সুইচ', c.switches, 'টি');
+        item('সাধারণ সকেট', c.stdSockets, 'টি');
+        item('পাওয়ার সকেট (ফ্রিজ/টিভি)', c.powerSockets, 'টি');
+        item('20A সকেট (AC/গিজার/পাম্প)', c.heavy, 'টি');
+        item('20A সুইচ (AC/গিজার/পাম্প)', c.heavy, 'টি');
+        item('ফ্যান রেগুলেটর', fans, 'টি');
+        item('ফ্যান হুক', fans, 'টি');
+        item('সিলিং রোজ', fans, 'টি');
+        item('পাইপ বেন্ড', rooms * 4, 'টি');
+        item('পাইপ সকেট (জোড়া দেওয়ার)', Math.ceil(pipe * extra / 10), 'টি');
+        item('পাইপ ক্লিপ', rooms, 'প্যাকেট');
+        item('স্ক্রু ও রয়েল প্লাগ', rooms, 'প্যাকেট');
+        if (!document.body.classList.contains('no-brk')) {
+          item('DB বক্স', 1, 'টি');
+          item('মেইন ব্রেকার ' + d.mainBreaker, 1, 'টি');
+          item(d.rccb.short, 1, 'টি');
+          Object.keys(d.mcbs).forEach(function (k) { item(k + ' MCB', d.mcbs[k], 'টি'); });
+        }
+        return items;
+      }
+
+      function goodsTotal(items) {
+        var total = 0, missing = 0;
+        items.forEach(function (x) { if (!x.qty) return; if (goods.off && goods.off[x.name]) return; if (goods.price[x.name] > 0) total += x.qty * goods.price[x.name]; else missing += 1; });
+        return { total: Math.round(total), missing: missing };
+      }
+
+      function goodsLines() {
+        var items = goodsList().filter(function (x) { return x.qty > 0 && !(goods.off && goods.off[x.name]); });
+        if (!items.length) return [];
+        var t = goodsTotal(items);
+        var lines = ['', '*মালের পরিমাণ (আনুমানিক)*'];
+        items.forEach(function (x) {
+          var p = goods.price[x.name];
+          lines.push('• ' + x.name + ': ' + x.qty + ' ' + x.unit + (p > 0 ? ' × ' + p + ' = ' + Math.round(x.qty * p) + ' ৳' : ''));
+        });
+        if (t.total) lines.push('*মালের দাম: ' + t.total + ' ৳' + (t.missing ? ' (' + t.missing + 'টি মালের দাম বাকি)' : '') + '*');
+        return lines;
+      }
+
+      function buildShareText() {
+        // the ticked goods list replaces the older breaker, switch and wire-size sections
+        var skip = false;
+        var head = baseShareText().split('\n').filter(function (line) {
+          if (line.indexOf('🛡️') === 0 || line.indexOf('💡') === 0) skip = true;
+          if (line.indexOf('🧵') === 0) { skip = false; return false; }
+          return !skip;
+        });
+        return head.concat(goodsLines()).join('\n');
+      }
+
+      function renderGoods() {
+        var box = document.getElementById('goods-card');
+        function isOpen(id) { var el = document.getElementById(id); return el && el.open ? ' open' : ''; }
+        var openAll = isOpen('goods-all'), openDim = isOpen('goods-dim');
+        var sel = document.getElementById('adj-item');
+        var picked = sel.value;
+        var shown = document.getElementById('sw-extra');
+        var all = goodsList();
+        sel.innerHTML = '<option value="">বেছে নিন…</option>' + all.filter(function (x) {
+          // same items as the list above, plus one just lowered to 0 so + can bring it back
+          return !(goods.off && goods.off[x.name]) && (x.qty > 0 || (goods.adj || {})[x.name]);
+        }).map(function (x) {
+          return '<option value="' + escapeAttr(x.name) + '">' + escapeAttr(x.name) + '</option>';
+        }).join('');
+        sel.value = picked;
+        var found = all.filter(function (x) { return x.name === sel.value; })[0];
+        var count = found && !(goods.off && goods.off[found.name]) ? found.qty : 0;
+        shown.textContent = sel.value ? count : '–';
+        shown.className = sel.value && count === 0 ? 'text-rose-600' : '';
+        function num(kind, key, val, ph) {
+          return '<input type="number" inputmode="decimal" min="0" data-kind="' + kind + '" data-key="' + key + '" value="' + (val || '') + '" placeholder="' + ph + '" class="w-20 rounded-lg border border-slate-200 px-2 py-1 text-right font-bold text-[#0F2942]">';
+        }
+        var rooms = state.rooms.map(function (r, i) {
+          var m = goods.dim[r.id] || {};
+          return '<p class="font-bold pt-2">' + escapeAttr(r.name || 'রুম ' + toBnNum(i + 1)) + ' (ফুট)</p><div class="flex gap-2">' +
+            num('l', r.id, m.l, 'লম্বা 12') + num('w', r.id, m.w, 'চওড়া 10') + num('d', r.id, m.d, 'DB থেকে 20') + '</div>';
+        }).join('');
+        var items = goodsList(), t = goodsTotal(items);
+        box.innerHTML = '<details id="goods-all"' + openAll + '><summary class="cursor-pointer text-sm font-bold text-[#0F2942]">মালের পরিমাণ ও দাম ▼</summary><div class="space-y-2 pt-2">' +
+          '<label class="flex items-center gap-2 py-1 font-bold"><input type="checkbox" data-kind="socksw" class="w-5 h-5"' + (goods.sockSw ? ' checked' : '') + '> সাধারণ সকেটে সুইচ লাগবে</label>' +
+          '<p>যে মাল কাস্টমারকে পাঠাবেন, সেটায় টিক রাখুন।</p>' +
+          (function () {
+            var all = goodsList().every(function (x) { return !(goods.off && goods.off[x.name]); });
+            return '<div class="flex gap-2 no-print"><button type="button" data-tick="' + (all ? 0 : 1) + '" class="flex-1 py-2 rounded-lg bg-[#10B981] text-white font-bold">' + (all ? '✗ সব টিক তুলুন' : '✓ সব টিক দিন') + '</button>' +
+              '<button type="button" data-zoom="-1" aria-label="লেখা ছোট করুন" class="w-12 rounded-lg border border-slate-300 font-bold text-lg text-[#0F2942]">−</button>' +
+              '<button type="button" data-zoom="1" aria-label="লেখা বড় করুন" class="w-12 rounded-lg border border-slate-300 font-bold text-lg text-[#0F2942]">+</button></div>';
+          })() +
+          '<details id="goods-dim"' + openDim + '><summary class="cursor-pointer py-1 font-bold text-emerald-700">📐 রুমের মাপ দিন ▼</summary>' + rooms +
+          '<label class="flex justify-between items-center pt-2">কাটছাঁট বাড়তি (%)' + num('waste', '', goods.waste, '15') + '</label></details>' +
+          items.map(function (x) {
+            return '<div class="flex items-center justify-between gap-2"><input type="checkbox" data-kind="use" data-key="' + x.name + '" class="w-5 h-5 shrink-0"' + (goods.off && goods.off[x.name] ? '' : ' checked') + '><span class="flex-1' + (x.qty ? '' : ' text-rose-600') + '">' + x.name + '<br><b>' + x.qty + ' ' + x.unit + '</b></span>' + num('price', x.name, goods.price[x.name], 'দাম/' + x.unit) + '</div>';
+          }).join('') +
+          '<p class="text-sm font-bold">মালের মোট দাম: ' + t.total + ' ৳' + (t.missing ? ' (' + t.missing + 'টির দাম বাকি)' : '') + '</p>' +
+          '<p class="text-slate-500">মাপ না দিলে রুম ১২×১০ ফুট, DB থেকে ২০ ফুট ধরা হয়।</p></div></details>';
+      }
+
+      function changeCount(step) {
+        var name = document.getElementById('adj-item').value;
+        if (!name) { showToast('আগে একটি মাল বেছে নিন'); return; }
+        var found = goodsList().filter(function (x) { return x.name === name; })[0];
+        var base = found ? found.base : 0;
+        goods.adj = goods.adj || {};
+        goods.off = goods.off || {};
+        // an unticked item is not in the list: the first + only puts it there
+        var back = step > 0 && goods.off[name] && found && found.qty > 0;
+        if (!back) goods.adj[name] = Math.max(0, (found ? found.qty : 0) + step) - base;
+        if (step > 0) goods.off[name] = false;
+        try { localStorage.setItem(GOODS_KEY, JSON.stringify(goods)); } catch (err) {}
+        updateCalculationsUI();
+      }
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('#sw-inc, #sw-dec');
+        if (b) changeCount(b.id === 'sw-inc' ? 1 : -1);
+      });
+      document.addEventListener('change', function (e) { if (e.target.id === 'adj-item') updateCalculationsUI(); });
+      document.addEventListener('goods-refresh', function () { setTimeout(updateCalculationsUI, 0); });
+      document.addEventListener('change', function (e) {
+        var el = e.target, kind = el.dataset && el.dataset.kind;
+        if (!kind) return;
+        var v = Math.max(0, parseFloat(el.value) || 0), key = el.dataset.key;
+        if (kind === 'socksw') goods.sockSw = el.checked;
+        else if (kind === 'use') { goods.off = goods.off || {}; goods.off[key] = !el.checked; }
+        else if (kind === 'price') goods.price[key] = v;
+        else if (kind === 'waste') goods.waste = v;
+        else { goods.dim[key] = goods.dim[key] || {}; goods.dim[key][kind] = v; }
+        try { localStorage.setItem(GOODS_KEY, JSON.stringify(goods)); } catch (err) {}
+        if (el.type === 'checkbox') { el.blur(); updateCalculationsUI(); return; }
+        // wait for the next tap to land before redrawing the card
+        setTimeout(function () { if (!document.getElementById('goods-card').contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') renderGoods(); }, 150);
+      });
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-tick]');
+        if (!btn) return;
+        goods.off = goods.off || {};
+        goodsList().forEach(function (x) { goods.off[x.name] = btn.dataset.tick === '0'; });
+        try { localStorage.setItem(GOODS_KEY, JSON.stringify(goods)); } catch (err) {}
+        btn.blur();
+        updateCalculationsUI();
+      });
+
+      function switchTab(tab) {
+        ['input', 'calc', 'estimate', 'ips'].forEach(function (t) {
+          var pane = document.getElementById('tab-' + t);
+          var btn = document.getElementById('tab-btn-' + t);
+          if (pane) pane.classList.toggle('hidden', t !== tab);
+          if (btn) {
+            if (t === tab) {
+              btn.className = 'py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap flex items-center justify-center transition-all bg-[#0F2942] text-white shadow-sm';
+            } else {
+              btn.className = 'py-2 px-1 rounded-lg text-[11px] sm:text-xs font-semibold whitespace-nowrap flex items-center justify-center transition-all text-slate-600 hover:text-[#0F2942]';
+            }
+          }
+        });
+        document.getElementById('live-bottom-bar').classList.toggle('hidden', tab !== 'input');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateCalculationsUI();
+      }
+
+      function baseShareText() {
+        var d = computeAll();
+        var kwStr = d.totalKW.toFixed(2);
+        var title = state.projectName.trim() ? 'MOU Electric • প্রজেক্ট: ' + state.projectName.trim() : 'MOU Electric • মৌ ইলেকট্রিক';
+        var lines = [
+          '⚡ *' + title + '*',
+          'সংযোগ: ' + (state.phase === 'single' ? 'সিঙ্গেল ফেজ (220V)' : 'থ্রি ফেজ (440V)'),
+          'মোট লোড: ' + kwStr + ' kW | অ্যাম্পিয়ার: ' + d.totalAmps.toFixed(1) + ' A',
+          'মেইন তার (Meter→DB): ' + d.mainWire.size,
+          '',
+          '🛡️ *সার্কিট ব্রেকার (DB):*',
+          '• মেইন ব্রেকার (' + d.mainBreaker + '): ১ টি',
+          '• সুরক্ষা ব্রেকার (' + d.rccb.full + '): ১ টি'
+        ];
+
+        ['6A', '10A', '16A', '20A', '25A', '32A'].forEach(function (k) {
+          if (d.mcbs[k] > 0) lines.push('• ' + k + ' MCB: ' + d.mcbs[k] + ' টি');
+        });
+
+        if (document.body.classList.contains('no-brk')) {
+          var from = lines.indexOf('🛡️ *সার্কিট ব্রেকার (DB):*');
+          var count = 3 + Object.keys(d.mcbs).filter(function (k) { return d.mcbs[k] > 0; }).length;
+          lines.splice(from, count);
+        }
+
+        if (document.body.classList.contains('no-brk')) {
+          lines = lines.filter(function (l) { return l.indexOf('DB') === -1; });
+        }
+
+        lines.push('');
+        lines.push('💡 *হোল্ডার, সুইচ ও সকেট:*');
+        if (d.counts.holders > 0) lines.push('• লাইট হোল্ডার: ' + d.counts.holders + ' টি');
+        if (d.counts.fans > 0) lines.push('• ফ্যান পয়েন্ট: ' + d.counts.fans + ' টি');
+        if (d.counts.switches > 0) lines.push('• সাধারণ সুইচ: ' + d.counts.switches + ' টি');
+        if (d.counts.stdSockets > 0) lines.push('• সাধারণ সকেট: ' + d.counts.stdSockets + ' টি');
+        if (d.counts.powerSockets > 0) lines.push('• পাওয়ার সকেট: ' + d.counts.powerSockets + ' টি');
+        if (d.counts.heavy > 0) lines.push('• হেভি পয়েন্ট (AC/গিজার/পাম্প): ' + d.counts.heavy + ' টি');
+        if (d.counts.ips > 0) lines.push('• IPS পয়েন্ট: ' + d.counts.ips + ' টি');
+        lines.push('• *সর্বমোট পয়েন্ট:* ' + d.points.grand + ' টি');
+
+        if (state.includeLabor) {
+          var bN = d.points.normal * state.rates.normal;
+          var bP = d.points.power * state.rates.power;
+          var bH = d.points.heavy * state.rates.heavy;
+          var bI = d.points.ips * state.rates.ips;
+          lines.push('');
+          lines.push('💰 *কাজের মজুরির হিসাব:*');
+          lines.push('• সাধারণ পয়েন্ট (' + d.points.normal + ' × ' + state.rates.normal + '৳): ' + bN.toLocaleString() + ' ৳');
+          lines.push('• পাওয়ার পয়েন্ট (' + d.points.power + ' × ' + state.rates.power + '৳): ' + bP.toLocaleString() + ' ৳');
+          lines.push('• হেভি পয়েন্ট (' + d.points.heavy + ' × ' + state.rates.heavy + '৳): ' + bH.toLocaleString() + ' ৳');
+          lines.push('• IPS পয়েন্ট (' + d.points.ips + ' × ' + state.rates.ips + '৳): ' + bI.toLocaleString() + ' ৳');
+          lines.push('• *মোট মজুরি:* ' + (bN + bP + bH + bI).toLocaleString() + ' ৳');
+        }
+
+        lines.push('');
+        lines.push('🧵 *প্রয়োজনীয় তারের সাইজ:* ' + d.sortedWires.join(', '));
+        return lines.join('\n');
+      }
+
+      function copyToClipboard(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast('লিস্ট কপি হয়েছে!');
+        } else {
+          showToast('কপি করা যায়নি');
+        }
+      }
+
+      function bindEvents() {
+        var qd = document.getElementById('quote-dash');
+        function preview() { document.getElementById('q-preview').textContent = quoteText().replace(/\*/g, ''); }
+        function show(on) { qd.classList.toggle('hidden', !on); document.body.classList.toggle('quoting', on); document.body.style.overflow = on ? 'hidden' : ''; }
+        ['q-shop', 'q-phone', 'q-customer'].forEach(function (id) {
+          var el = document.getElementById(id);
+          try { el.value = localStorage.getItem('mou-' + id) || ''; } catch (e) {}
+          el.addEventListener('input', function () { try { localStorage.setItem('mou-' + id, el.value); } catch (e) {} preview(); });
+        });
+        document.getElementById('quote-open').addEventListener('click', function () { preview(); show(true); });
+        document.getElementById('quote-close').addEventListener('click', function () { if (history.state && history.state.quote) history.back(); else show(false); });
+        document.getElementById('q-wa').addEventListener('click', function () { window.open('https://wa.me/?text=' + encodeURIComponent(quoteText()), '_blank'); });
+        document.getElementById('q-pdf').addEventListener('click', function () { window.print(); });
+        document.querySelectorAll('.ips-in').forEach(function (el) { el.addEventListener('input', updateIPS); });
+        document.getElementById('ips-reset').addEventListener('click', function () {
+          document.querySelectorAll('.ips-in').forEach(function (el) { el.value = 0; });
+          updateIPS();
+        });
+        updateIPS();
+        // Tab buttons
+        ['input', 'calc', 'estimate', 'ips'].forEach(function (t) {
+          document.getElementById('tab-btn-' + t).addEventListener('click', function () {
+            switchTab(t);
+          });
+        });
+
+        // Floating bar CTA
+        document.getElementById('btn-go-calc').addEventListener('click', function () {
+          switchTab('estimate');
+        });
+
+        // Phase toggles
+        document.getElementById('btn-phase-single').addEventListener('click', function () {
+          state.phase = 'single';
+          saveState();
+          syncSetupInputs();
+          updateCalculationsUI();
+        });
+        document.getElementById('btn-phase-three').addEventListener('click', function () {
+          state.phase = 'three';
+          saveState();
+          syncSetupInputs();
+          updateCalculationsUI();
+        });
+
+        // Project Name & Distance (live, no re-render of inputs)
+        document.getElementById('project-name').addEventListener('input', function (e) {
+          state.projectName = e.target.value;
+          saveState();
+          updateCalculationsUI();
+        });
+        document.getElementById('meter-distance').addEventListener('input', function (e) {
+          var v = parseFloat(e.target.value);
+          state.distance = Number.isFinite(v) && v >= 0 ? v : 0;
+          document.getElementById('distance-note').classList.toggle('hidden', !(state.distance > 50));
+          saveState();
+          updateCalculationsUI();
+        });
+
+        // Add Room
+        document.getElementById('btn-add-room').addEventListener('click', function () {
+          state.rooms.push(createDefaultRoom());
+          saveState();
+          renderRooms();
+          updateCalculationsUI();
+          showToast('নতুন রুম যোগ হয়েছে');
+        });
+
+        // Delegated events inside rooms container
+        var roomsContainer = document.getElementById('rooms-container');
+        roomsContainer.addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          var action = btn.getAttribute('data-action');
+          var roomId = btn.getAttribute('data-room-id');
+          var room = state.rooms.find(function (r) { return String(r.id) === String(roomId); });
+          if (!room) return;
+
+          if (action === 'delete') {
+            if (state.rooms.length <= 1) {
+              // Reset the single remaining room to 0 instead of leaving list empty
+              room.name = '';
+              room.lights = 0; room.fans = 0; room.sockets = 0;
+              room.powerSockets = 0; room.acs = 0; room.ips = 0;
+              saveState();
+              renderRooms();
+              updateCalculationsUI();
+              showToast('রুমের তথ্য ০ করা হয়েছে');
+            } else {
+              state.rooms = state.rooms.filter(function (r) { return String(r.id) !== String(roomId); });
+              saveState();
+              renderRooms();
+              updateCalculationsUI();
+              showToast('রুম মুছে ফেলা হয়েছে');
+            }
+            return;
+          }
+
+          if (action === 'inc' || action === 'dec') {
+            var key = btn.getAttribute('data-key');
+            var delta = action === 'inc' ? 1 : -1;
+            var nextVal = Math.max(0, Math.min(99, (room[key] || 0) + delta));
+            room[key] = nextVal;
+            var span = document.getElementById('cnt-' + room.id + '-' + key);
+            if (span) span.textContent = nextVal;
+            saveState();
+            updateCalculationsUI();
+          }
+        });
+
+        roomsContainer.addEventListener('input', function (e) {
+          var target = e.target;
+          if (target.getAttribute('data-action') === 'rename') {
+            var roomId = target.getAttribute('data-room-id');
+            var room = state.rooms.find(function (r) { return String(r.id) === String(roomId); });
+            if (room) {
+              room.name = target.value;
+              saveState();
+              updateCalculationsUI();
+            }
+          }
+        });
+
+        // Labor Toggle & Rates
+        document.getElementById('labor-toggle').addEventListener('change', function (e) {
+          state.includeLabor = e.target.checked;
+          document.getElementById('labor-section').classList.toggle('hidden', !state.includeLabor);
+          saveState();
+          updateCalculationsUI();
+        });
+
+        ['normal', 'power', 'heavy', 'ips'].forEach(function (rateKey) {
+          document.getElementById('rate-' + rateKey).addEventListener('input', function (e) {
+            var v = parseFloat(e.target.value);
+            state.rates[rateKey] = Number.isFinite(v) && v >= 0 ? v : 0;
+            saveState();
+            updateCalculationsUI();
+          });
+        });
+
+        // Copy / WhatsApp / Print
+        document.getElementById('btn-copy').addEventListener('click', function () {
+          copyToClipboard(buildShareText());
+        });
+        document.getElementById('btn-whatsapp').addEventListener('click', function () {
+          var url = 'https://wa.me/?text=' + encodeURIComponent(buildShareText());
+          window.open(url, '_blank');
+        });
+        document.getElementById('btn-print').addEventListener('click', function () {
+          window.print();
+        });
+
+        // Reset Modal
+        var resetModal = document.getElementById('reset-modal');
+        document.getElementById('btn-reset-open').addEventListener('click', function () {
+          resetModal.classList.remove('hidden');
+        });
+        document.getElementById('btn-reset-cancel').addEventListener('click', function () {
+          resetModal.classList.add('hidden');
+        });
+        document.getElementById('btn-reset-confirm').addEventListener('click', function () {
+          state = getDefaultState();
+          saveState();
+          syncSetupInputs();
+          renderRooms();
+          updateCalculationsUI();
+          resetModal.classList.add('hidden');
+          goods.extraSw = 0; goods.extraSock = 0; goods.adj = {}; goods.dim = {};
+          try { localStorage.setItem(GOODS_KEY, JSON.stringify(goods)); } catch (err) {}
+          updateCalculationsUI();
+          switchTab('input');
+          showToast('নতুন হিসাব শুরু হয়েছে');
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        loadState();
+        syncSetupInputs();
+        renderRooms();
+        updateCalculationsUI();
+        bindEvents();
+      });
+    })();
+  </script>
+<script>
+    (function () {
+      var toggle = document.getElementById('tab-toggle');
+      var box = document.getElementById('tab-box');
+      function setOpen(open) {
+        box.classList.toggle('hidden', !open);
+        toggle.setAttribute('aria-expanded', open);
+      }
+      toggle.addEventListener('click', function () { setOpen(box.classList.contains('hidden')); });
+      // switchTab() marks the active button with text-white, so the label follows it
+      new MutationObserver(function () {
+        var active = box.querySelector('button.text-white');
+        if (active) document.getElementById('tab-current').textContent = active.textContent.trim();
+      }).observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      box.addEventListener('click', function () { setOpen(false); });
+      window.addEventListener('scroll', function () { if (window.scrollY > 40) setOpen(false); }, { passive: true });
+    })();
+  </script>
+<script>
+    (function () {
+      var sw = document.getElementById('brk-switch');
+      sw.addEventListener('change', function () { document.dispatchEvent(new Event('goods-refresh')); });
+      function el(id) { return document.getElementById(id); }
+      [el('hero-main-breaker').parentElement, el('hero-rccb').parentElement, el('hero-rccb-full'),
+       el('mcb-grid').parentElement, el('mat-breakers').parentElement].forEach(function (x) { x.classList.add('brk-part'); });
+      el('hero-main-wire').parentElement.classList.add('brk-wide');
+      try { sw.checked = localStorage.getItem('mou-brk') !== 'off'; } catch (e) {}
+      function apply() { document.body.classList.toggle('no-brk', !sw.checked); }
+      sw.addEventListener('change', function () {
+        apply();
+        try { localStorage.setItem('mou-brk', sw.checked ? 'on' : 'off'); } catch (e) {}
+      });
+      apply();
+    })();
+  </script>
+<script>
+    (function () {
+      var btn = document.getElementById('theme-btn');
+      function set(dark) {
+        document.body.classList.toggle('dark', dark);
+        btn.textContent = dark ? '☀️' : '🌙';
+      }
+      var saved = false;
+      try { saved = localStorage.getItem('mou-theme') === 'dark'; } catch (e) {}
+      set(saved);
+      btn.addEventListener('click', function () {
+        var dark = !document.body.classList.contains('dark');
+        set(dark);
+        try { localStorage.setItem('mou-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      });
+    })();
+  </script>
+<script>
+    (function () {
+      function el(id) { return document.getElementById(id); }
+      var last = 'amp';
+      function calc() {
+        var type = el('c-type').value;
+        var v = parseFloat(el('c-volt').value) || 0;
+        var pf = type === 'dc' ? 1 : Math.min(1, parseFloat(el('c-pf').value) || 0);
+        var k = v * pf * (type === 'three' ? Math.sqrt(3) : 1);
+        var from = el('c-' + last), to = el(last === 'amp' ? 'c-watt' : 'c-amp');
+        var n = parseFloat(from.value);
+        to.value = (isNaN(n) || k <= 0) ? '' : +(last === 'amp' ? n * k : n / k).toFixed(2);
+      }
+      ['amp', 'watt'].forEach(function (x) { el('c-' + x).addEventListener('input', function () { last = x; calc(); }); });
+      ['c-volt', 'c-pf'].forEach(function (id) { el(id).addEventListener('input', calc); });
+      function typeChanged() {
+        var type = el('c-type').value;
+        el('c-volt').value = { dc: 12, ac: 220, three: 440 }[type];
+        el('c-pf').parentElement.classList.toggle('invisible', type === 'dc');
+        calc();
+      }
+      el('c-type').addEventListener('change', typeChanged);
+      typeChanged();
+      el('calc-btn').addEventListener('click', function () {
+        var hidden = el('calc-panel').classList.toggle('hidden');
+        this.setAttribute('aria-expanded', !hidden);
+      });
+    })();
+  </script>
+<div id="unit-dash" class="hidden fixed inset-0 overflow-y-auto p-3" style="z-index:100;background:#F4F6F9">
+    <div class="max-w-md mx-auto space-y-3">
+      <button type="button" id="unit-close" class="w-full rounded-2xl bg-black text-white py-3 text-sm font-bold">← ফিরে যান</button>
+      <div class="app-card p-4"><h3 class="text-sm font-bold text-[#0F2942] mb-2">দৈর্ঘ্য / তার</h3><div class="unit-group grid grid-cols-2 gap-2"><label class="block text-xs font-semibold text-slate-600">ফুট<input type="number" inputmode="decimal" min="0" step="any" data-f="0.3048" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label><label class="block text-xs font-semibold text-slate-600">মিটার<input type="number" inputmode="decimal" min="0" step="any" data-f="1" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label><label class="block text-xs font-semibold text-slate-600">ইঞ্চি<input type="number" inputmode="decimal" min="0" step="any" data-f="0.0254" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label><label class="block text-xs font-semibold text-slate-600">সেন্টিমিটার<input type="number" inputmode="decimal" min="0" step="any" data-f="0.01" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label><label class="block text-xs font-semibold text-slate-600">গজ<input type="number" inputmode="decimal" min="0" step="any" data-f="0.9144" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label><label class="block text-xs font-semibold text-slate-600">কয়েল (১০০ গজ)<input type="number" inputmode="decimal" min="0" step="any" data-f="91.44" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label></div></div>
+<div class="app-card p-4"><h3 class="text-sm font-bold text-[#0F2942] mb-2">পাওয়ার</h3><div class="unit-group grid grid-cols-2 gap-2"><label class="block text-xs font-semibold text-slate-600">ওয়াট (W)<input type="number" inputmode="decimal" min="0" step="any" data-f="1" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label><label class="block text-xs font-semibold text-slate-600">কিলোওয়াট (kW)<input type="number" inputmode="decimal" min="0" step="any" data-f="1000" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label><label class="block text-xs font-semibold text-slate-600">হর্স পাওয়ার (HP)<input type="number" inputmode="decimal" min="0" step="any" data-f="746" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#0F2942]"></label></div></div>
+<p class="text-[11px] text-slate-500">যেকোনো একটা ঘরে লিখলে বাকিগুলো বের হবে।</p>
+    </div>
+  </div>
+  <style>body.dark #unit-dash { background: #0B1220 !important; }</style>
+  <script>
+    (function () {
+      var dash = document.getElementById('unit-dash');
+      function show(on) { dash.classList.toggle('hidden', !on); document.body.style.overflow = on ? 'hidden' : ''; }
+      document.getElementById('unit-open').addEventListener('click', function () { show(true); });
+      document.getElementById('unit-close').addEventListener('click', function () { if (history.state && history.state.dash) history.back(); else show(false); });
+      dash.querySelectorAll('.unit-group').forEach(function (g) {
+        var inputs = g.querySelectorAll('input');
+        inputs.forEach(function (from) {
+          from.addEventListener('input', function () {
+            var base = parseFloat(from.value) * from.dataset.f;
+            inputs.forEach(function (to) {
+              if (to !== from) to.value = isNaN(base) ? '' : +(base / to.dataset.f).toFixed(3);
+            });
+          });
+        });
+      });
+    })();
+  </script>
+<div id="quote-dash" class="hidden fixed inset-0 overflow-y-auto p-3" style="z-index:100;background:#F4F6F9">
+    <div class="max-w-md mx-auto space-y-3">
+      <button type="button" id="quote-close" class="q-hide w-full rounded-xl bg-black text-white py-3 text-sm font-bold">← ফিরে যান</button>
+      <div class="q-hide app-card p-4 space-y-2"><input type="text" id="q-shop" placeholder="দোকান / আপনার নাম" aria-label="দোকান / আপনার নাম" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-[#0F2942]"><input type="tel" id="q-phone" placeholder="মোবাইল নম্বর" aria-label="মোবাইল নম্বর" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-[#0F2942]"><input type="text" id="q-customer" placeholder="কাস্টমারের নাম" aria-label="কাস্টমারের নাম" class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-[#0F2942]"></div>
+      <div class="app-card p-4"><div id="q-preview" class="text-xs leading-relaxed text-slate-800" style="white-space:pre-wrap"></div></div>
+      <div class="q-hide grid grid-cols-2 gap-2">
+        <button type="button" id="q-wa" class="py-3 rounded-xl bg-[#10B981] text-white text-sm font-bold">WhatsApp</button>
+        <button type="button" id="q-pdf" class="py-3 rounded-xl bg-[#0F2942] text-white text-sm font-bold">PDF / প্রিন্ট</button>
+      </div>
+    </div>
+  </div>
+  <style>
+    body.dark #quote-dash { background: #0B1220 !important; }
+    @media print {
+      body.quoting > *:not(#quote-dash), body.quoting .q-hide { display: none !important; }
+      body.quoting, body.quoting #quote-dash, body.quoting #quote-dash .app-card { position: static !important; overflow: visible !important; background: #fff !important; border: 0 !important; box-shadow: none !important; }
+      body.quoting #q-preview { color: #000 !important; }
+    }
+  </style>
+  <div id="wire-app" class="hidden fixed inset-0 flex flex-col" style="z-index:100;background:#000">
+    <button type="button" id="wire-close" class="shrink-0 bg-black text-white py-3 text-sm font-bold">← ফিরে যান</button>
+    <iframe id="wire-frame" title="তারের হিসাব" class="flex-1 w-full border-0 bg-white"></iframe>
+  </div>
+  <script>
+    (function () {
+      var data = "PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImJuIj4KPGhlYWQ+CiAgPG1ldGEgY2hhcnNldD0iVVRGLTgiIC8+CiAgPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLjAiIC8+CiAgPHRpdGxlPuCmpOCmvuCmsOCnh+CmsCDgprngpr/gprjgpr7gpqwgKFdpcmUgQ2FsY3VsYXRvcik8L3RpdGxlPgogIDwhLS0gVGFpbHdpbmQgQ1NTIC0tPgogIDxzY3JpcHQgc3JjPSJodHRwczovL2Nkbi50YWlsd2luZGNzcy5jb20iPjwvc2NyaXB0PgogIDwhLS0gR29vZ2xlIEZvbnRzOiBIaW5kIFNpbGlndXJpICYgTm90byBTYW5zIEJlbmdhbGkgLS0+CiAgPGxpbmsgcmVsPSJwcmVjb25uZWN0IiBocmVmPSJodHRwczovL2ZvbnRzLmdvb2dsZWFwaXMuY29tIiAvPgogIDxsaW5rIHJlbD0icHJlY29ubmVjdCIgaHJlZj0iaHR0cHM6Ly9mb250cy5nc3RhdGljLmNvbSIgY3Jvc3NvcmlnaW4gLz4KICA8bGluawogICAgaHJlZj0iaHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT1IaW5kK1NpbGlndXJpOndnaHRANDAwOzUwMDs2MDA7NzAwJmZhbWlseT1Ob3RvK1NhbnMrQmVuZ2FsaTp3Z2h0QDQwMDs1MDA7NjAwOzcwMCZkaXNwbGF5PXN3YXAiCiAgICByZWw9InN0eWxlc2hlZXQiCiAgLz4KICA8c2NyaXB0PgogICAgdGFpbHdpbmQuY29uZmlnID0gewogICAgICB0aGVtZTogewogICAgICAgIGV4dGVuZDogewogICAgICAgICAgZm9udEZhbWlseTogewogICAgICAgICAgICBzYW5zOiBbJyJIaW5kIFNpbGlndXJpIicsICciTm90byBTYW5zIEJlbmdhbGkiJywgJ3NhbnMtc2VyaWYnXSwKICAgICAgICAgIH0sCiAgICAgICAgICBjb2xvcnM6IHsKICAgICAgICAgICAgc2xhdGU6IHsKICAgICAgICAgICAgICA1MDogJyNmOGZhZmMnLAogICAgICAgICAgICAgIDEwMDogJyNmMWY1ZjknLAogICAgICAgICAgICAgIDIwMDogJyNlMmU4ZjAnLAogICAgICAgICAgICAgIDMwMDogJyNjYmQ1ZTEnLAogICAgICAgICAgICAgIDQwMDogJyM5NGEzYjgnLAogICAgICAgICAgICAgIDUwMDogJyM2NDc0OGInLAogICAgICAgICAgICAgIDYwMDogJyM0NzU1NjknLAogICAgICAgICAgICAgIDcwMDogJyMzMzQxNTUnLAogICAgICAgICAgICAgIDgwMDogJyMxZTI5M2InLAogICAgICAgICAgICAgIDkwMDogJyMwZjE3MmEnLAogICAgICAgICAgICB9LAogICAgICAgICAgfSwKICAgICAgICB9LAogICAgICB9LAogICAgfTsKICA8L3NjcmlwdD4KICA8c3R5bGU+CiAgICAvKiBIaWRlIG51bWJlciBpbnB1dCBhcnJvd3MgZm9yIGNsZWFuZXIgbG9vayAqLwogICAgaW5wdXRbdHlwZT0ibnVtYmVyIl06Oi13ZWJraXQtaW5uZXItc3Bpbi1idXR0b24sCiAgICBpbnB1dFt0eXBlPSJudW1iZXIiXTo6LXdlYmtpdC1vdXRlci1zcGluLWJ1dHRvbiB7CiAgICAgIC13ZWJraXQtYXBwZWFyYW5jZTogbm9uZTsKICAgICAgbWFyZ2luOiAwOwogICAgfQogICAgaW5wdXRbdHlwZT0ibnVtYmVyIl0gewogICAgICAtbW96LWFwcGVhcmFuY2U6IHRleHRmaWVsZDsKICAgIH0KICAgIC8qIFNtb290aCB0b2FzdCB0cmFuc2l0aW9uICovCiAgICAjdG9hc3QgewogICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4zcyBlYXNlLCBvcGFjaXR5IDAuM3MgZWFzZTsKICAgIH0KICA8L3N0eWxlPgo8c3R5bGU+CiN1bml0TWV0ZXJCdG4uYmctd2hpdGUsI3VuaXRGZWV0QnRuLmJnLXdoaXRle2JhY2tncm91bmQ6IzA0Nzg1NyFpbXBvcnRhbnQ7Y29sb3I6I2ZmZiFpbXBvcnRhbnR9CiNjb2lsOTFCdG4uYmctd2hpdGUsI2NvaWwxMDBCdG4uYmctd2hpdGV7YmFja2dyb3VuZDojMWQ0ZWQ4IWltcG9ydGFudDtjb2xvcjojZmZmIWltcG9ydGFudH0KPC9zdHlsZT4KPC9oZWFkPgo8Ym9keSBjbGFzcz0iYmctc2xhdGUtNTAgdGV4dC1zbGF0ZS04MDAgZm9udC1zYW5zIGFudGlhbGlhc2VkIG1pbi1oLXNjcmVlbiBwYi0xNiI+CiAgPCEtLSBIZWFkZXIgLS0+CiAgPGhlYWRlciBjbGFzcz0iYmctd2hpdGUgYm9yZGVyLWIgYm9yZGVyLXNsYXRlLTIwMCBzdGlja3kgdG9wLTAgei0zMCBzaGFkb3ctc20iPgogICAgPGRpdiBjbGFzcz0ibWF4LXctM3hsIG14LWF1dG8gcHgtNCBweS0zLjUgZmxleCBmbGV4LXdyYXAgaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBnYXAtMiI+CiAgICAgIDxkaXYgY2xhc3M9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0yLjUiPgogICAgICAgIDxkaXYgY2xhc3M9InctMTAgaC0xMCByb3VuZGVkLXhsIGJnLWVtZXJhbGQtNjAwIHRleHQtd2hpdGUgZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgc2hhZG93LXNtIj4KICAgICAgICAgIDwhLS0gV2lyZSAvIEJvbHQgU1ZHIEljb24gLS0+CiAgICAgICAgICA8c3ZnIGNsYXNzPSJ3LTYgaC02IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiB2aWV3Qm94PSIwIDAgMjQgMjQiPgogICAgICAgICAgICA8cGF0aCBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xMyAxMFYzTDQgMTRoN3Y3bDktMTFoLTd6IiAvPgogICAgICAgICAgPC9zdmc+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdj4KICAgICAgICAgIDxoMSBjbGFzcz0idGV4dC14bCBmb250LWJvbGQgdGV4dC1zbGF0ZS05MDAgbGVhZGluZy10aWdodCI+4Kak4Ka+4Kaw4KeH4KawIOCmueCmv+CmuOCmvuCmrDwvaDE+CiAgICAgICAgICA8cCBjbGFzcz0idGV4dC14cyB0ZXh0LXNsYXRlLTUwMCI+V2lyZSBDYWxjdWxhdG9yIOKAoiDgpqzgpr7gpoLgprLgpr7gpqbgp4fgprY8L3A+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvZGl2PgoKICAgICAgPCEtLSBRdWljayBBY3Rpb246IFJlc2V0IEN1cnJlbnQgRm9ybSAtLT4KICAgICAgPGJ1dHRvbgogICAgICAgIHR5cGU9ImJ1dHRvbiIKICAgICAgICBvbmNsaWNrPSJyZXNldEZvcm0oKSIKICAgICAgICBjbGFzcz0idGV4dC14cyBmb250LW1lZGl1bSB0ZXh0LXNsYXRlLTYwMCBob3Zlcjp0ZXh0LXJvc2UtNjAwIGJnLXNsYXRlLTEwMCBob3ZlcjpiZy1yb3NlLTUwIHB4LTMgcHktMiByb3VuZGVkLWxnIHRyYW5zaXRpb24gZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTEuNSIKICAgICAgPgogICAgICAgIDxzdmcgY2xhc3M9InctNCBoLTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIiIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgICAgICAgICA8cGF0aCBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik00IDR2NWguNTgybTE1LjM1NiAyQTguMDAxIDguMDAxIDAgMDA0LjU4MiA5bTAgMEg5bTExIDExdi01aC0uNTgxbTAgMGE4LjAwMyA4LjAwMyAwIDAxLTE1LjM1Ny0ybTE1LjM1NyAySDE1IiAvPgogICAgICAgIDwvc3ZnPgogICAgICAgIOCmsOCmv+CmuOCnh+CmnyDgppXgprDgp4HgpqgKICAgICAgPC9idXR0b24+CiAgICA8L2Rpdj4KICA8L2hlYWRlcj4KCiAgPG1haW4gY2xhc3M9Im1heC13LTN4bCBteC1hdXRvIHB4LTQgcHktNSBzcGFjZS15LTUiPgogICAgPCEtLSAxLiBHbG9iYWwgU2V0dGluZ3M6IFVuaXQgJiBDb2lsIFNpemUgLS0+CiAgICA8c2VjdGlvbiBjbGFzcz0iYmctd2hpdGUgcm91bmRlZC0yeGwgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgcC00IHNoYWRvdy1zbSI+CiAgICAgIDxkaXYgY2xhc3M9ImdyaWQgZ3JpZC1jb2xzLTEgc206Z3JpZC1jb2xzLTIgZ2FwLTQiPgogICAgICAgIDwhLS0gVW5pdCBTZWxlY3RvciAtLT4KICAgICAgICA8ZGl2PgogICAgICAgICAgPGxhYmVsIGNsYXNzPSJibG9jayB0ZXh0LXhzIGZvbnQtc2VtaWJvbGQgdGV4dC1zbGF0ZS01MDAgbWItMiI+4Kaq4KeN4Kaw4Ka+4Kal4Kau4Ka/4KaVIOCmj+CmleCmlSAoVW5pdCk8L2xhYmVsPgogICAgICAgICAgPGRpdiBjbGFzcz0iZ3JpZCBncmlkLWNvbHMtMiBnYXAtMiBiZy1zbGF0ZS0xMDAgcC0xIHJvdW5kZWQteGwiPgogICAgICAgICAgICA8YnV0dG9uCiAgICAgICAgICAgICAgdHlwZT0iYnV0dG9uIgogICAgICAgICAgICAgIGlkPSJ1bml0TWV0ZXJCdG4iCiAgICAgICAgICAgICAgb25jbGljaz0ic2V0VW5pdCgnbWV0ZXInKSIKICAgICAgICAgICAgICBjbGFzcz0icHktMiByb3VuZGVkLWxnIHRleHQtc20gZm9udC1zZW1pYm9sZCB0cmFuc2l0aW9uIGJnLXdoaXRlIHRleHQtZW1lcmFsZC03MDAgc2hhZG93LXNtIgogICAgICAgICAgICA+CiAgICAgICAgICAgICAg4Kau4Ka/4Kaf4Ka+4KawIChNZXRlcikKICAgICAgICAgICAgPC9idXR0b24+CiAgICAgICAgICAgIDxidXR0b24KICAgICAgICAgICAgICB0eXBlPSJidXR0b24iCiAgICAgICAgICAgICAgaWQ9InVuaXRGZWV0QnRuIgogICAgICAgICAgICAgIG9uY2xpY2s9InNldFVuaXQoJ2ZlZXQnKSIKICAgICAgICAgICAgICBjbGFzcz0icHktMiByb3VuZGVkLWxnIHRleHQtc20gZm9udC1zZW1pYm9sZCB0cmFuc2l0aW9uIHRleHQtc2xhdGUtNjAwIGhvdmVyOnRleHQtc2xhdGUtODAwIgogICAgICAgICAgICA+CiAgICAgICAgICAgICAg4Kar4KeB4KafIChGZWV0KQogICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgoKICAgICAgICA8IS0tIENvaWwgU2l6ZSBTZWxlY3RvciAtLT4KICAgICAgICA8ZGl2PgogICAgICAgICAgPGxhYmVsIGNsYXNzPSJibG9jayB0ZXh0LXhzIGZvbnQtc2VtaWJvbGQgdGV4dC1zbGF0ZS01MDAgbWItMiI+4KaV4Kef4KeH4Kay4KeH4KawIOCmuOCmvuCmh+CmnCAoQ29pbCBTaXplKTwvbGFiZWw+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJncmlkIGdyaWQtY29scy0yIGdhcC0yIGJnLXNsYXRlLTEwMCBwLTEgcm91bmRlZC14bCI+CiAgICAgICAgICAgIDxidXR0b24KICAgICAgICAgICAgICB0eXBlPSJidXR0b24iCiAgICAgICAgICAgICAgaWQ9ImNvaWw5MUJ0biIKICAgICAgICAgICAgICBvbmNsaWNrPSJzZXRDb2lsU2l6ZSg5MS40NCkiCiAgICAgICAgICAgICAgY2xhc3M9InB5LTIgcm91bmRlZC1sZyB0ZXh0LXNtIGZvbnQtc2VtaWJvbGQgdHJhbnNpdGlvbiBiZy13aGl0ZSB0ZXh0LWJsdWUtNzAwIHNoYWRvdy1zbSIKICAgICAgICAgICAgPgogICAgICAgICAgICAgIOCnr+CnpyDgpq7gpr8uICjgp6fgp6bgp6Yg4KaX4KacKQogICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICAgIHR5cGU9ImJ1dHRvbiIKICAgICAgICAgICAgICBpZD0iY29pbDEwMEJ0biIKICAgICAgICAgICAgICBvbmNsaWNrPSJzZXRDb2lsU2l6ZSgxMDApIgogICAgICAgICAgICAgIGNsYXNzPSJweS0yIHJvdW5kZWQtbGcgdGV4dC1zbSBmb250LXNlbWlib2xkIHRyYW5zaXRpb24gdGV4dC1zbGF0ZS02MDAgaG92ZXI6dGV4dC1zbGF0ZS04MDAiCiAgICAgICAgICAgID4KICAgICAgICAgICAgICDgp6fgp6bgp6Yg4Kau4Ka/4Kaf4Ka+4KawCiAgICAgICAgICAgIDwvYnV0dG9uPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvZGl2PgogICAgPC9zZWN0aW9uPgoKICAgIDwhLS0gMi4gUm9vbSBJbnB1dCBGb3JtIC0tPgogICAgPHNlY3Rpb24gY2xhc3M9ImJnLXdoaXRlIHJvdW5kZWQtMnhsIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIHAtNCBzbTpwLTUgc2hhZG93LXNtIHNwYWNlLXktNSI+CiAgICAgIDxkaXYgY2xhc3M9ImZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBib3JkZXItYiBib3JkZXItc2xhdGUtMTAwIHBiLTMiPgogICAgICAgIDxoMiBjbGFzcz0idGV4dC1iYXNlIGZvbnQtYm9sZCB0ZXh0LXNsYXRlLTgwMCBmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMiI+CiAgICAgICAgICA8c3BhbiBjbGFzcz0idy0yLjUgaC0yLjUgcm91bmRlZC1mdWxsIGJnLWVtZXJhbGQtNTAwIj48L3NwYW4+CiAgICAgICAgICDgprDgp4Hgpq7gp4fgprAg4Kak4Kal4KeN4KavIOCmkyDgpqrgp5/gp4fgpqjgp43gpp8g4Ka44KaC4KaW4KeN4Kav4Ka+CiAgICAgICAgPC9oMj4KICAgICAgICA8c3BhbiBjbGFzcz0idGV4dC14cyB0ZXh0LXNsYXRlLTQwMCI+4Ka44KeN4Kas4Kef4KaC4KaV4KeN4Kaw4Ka/4KefIOCmueCmv+CmuOCmvuCmrDwvc3Bhbj4KICAgICAgPC9kaXY+CgogICAgICA8IS0tIFJvb20gTmFtZSAmIFNpemUgLS0+CiAgICAgIDxkaXYgY2xhc3M9ImdyaWQgZ3JpZC1jb2xzLTEgc206Z3JpZC1jb2xzLTIgZ2FwLTQiPgogICAgICAgIDxkaXY+CiAgICAgICAgICA8bGFiZWwgZm9yPSJyb29tTmFtZSIgY2xhc3M9ImJsb2NrIHRleHQtc20gZm9udC1tZWRpdW0gdGV4dC1zbGF0ZS03MDAgbWItMS41Ij7gprDgp4Hgpq7gp4fgprAg4Kao4Ka+4KauPC9sYWJlbD4KICAgICAgICAgIDxpbnB1dAogICAgICAgICAgICB0eXBlPSJ0ZXh0IgogICAgICAgICAgICBpZD0icm9vbU5hbWUiCiAgICAgICAgICAgIHBsYWNlaG9sZGVyPSLgpq/gp4fgpq7gpqg6IOCmrOCnh+CmoeCmsOCngeCmriDgp6csIOCmoeCnjeCmsOCnn+Cmv+CmgiDgprDgp4Hgpq4iCiAgICAgICAgICAgIGNsYXNzPSJ3LWZ1bGwgcHgtMy41IHB5LTIuNSByb3VuZGVkLXhsIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIGJnLXNsYXRlLTUwIGZvY3VzOmJnLXdoaXRlIGZvY3VzOmJvcmRlci1lbWVyYWxkLTUwMCBmb2N1czpyaW5nLTIgZm9jdXM6cmluZy1lbWVyYWxkLTEwMCBvdXRsaW5lLW5vbmUgdGV4dC1zbSB0cmFuc2l0aW9uIgogICAgICAgICAgLz4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2PgogICAgICAgICAgPGxhYmVsIGZvcj0icm9vbUFyZWEiIGNsYXNzPSJibG9jayB0ZXh0LXNtIGZvbnQtbWVkaXVtIHRleHQtc2xhdGUtNzAwIG1iLTEuNSI+CiAgICAgICAgICAgIOCmsOCngeCmruCnh+CmsCDgprjgpr7gpofgppwgKOCmuOCnjeCmleCnn+CmvuCmsCDgpqvgp4Hgpp8pIDxzcGFuIGNsYXNzPSJ0ZXh0LXhzIHRleHQtc2xhdGUtNDAwIGZvbnQtbm9ybWFsIj7gppDgpprgp43gppvgpr/gppU8L3NwYW4+CiAgICAgICAgICA8L2xhYmVsPgogICAgICAgICAgPGlucHV0CiAgICAgICAgICAgIHR5cGU9Im51bWJlciIKICAgICAgICAgICAgaWQ9InJvb21BcmVhIgogICAgICAgICAgICBtaW49IjAiCiAgICAgICAgICAgIHBsYWNlaG9sZGVyPSLgpq/gp4fgpq7gpqg6IDE1MCIKICAgICAgICAgICAgb25pbnB1dD0iY2FsY3VsYXRlQ3VycmVudFJvb20oKSIKICAgICAgICAgICAgY2xhc3M9InctZnVsbCBweC0zLjUgcHktMi41IHJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgYmctc2xhdGUtNTAgZm9jdXM6Ymctd2hpdGUgZm9jdXM6Ym9yZGVyLWVtZXJhbGQtNTAwIGZvY3VzOnJpbmctMiBmb2N1czpyaW5nLWVtZXJhbGQtMTAwIG91dGxpbmUtbm9uZSB0ZXh0LXNtIHRyYW5zaXRpb24iCiAgICAgICAgICAvPgogICAgICAgICAgPHAgaWQ9ImFyZWFIZWxwZXIiIGNsYXNzPSJ0ZXh0LVsxMXB4XSB0ZXh0LXNsYXRlLTUwMCBtdC0xIj4KICAgICAgICAgICAg4Kas4KecIOCmsOCngeCmriDgprngprLgp4cg4Kak4Ka+4Kaw4KeH4KawIOCml+CnnCDgpqbgp4LgprDgpqTgp43gpqwg4Ka44KeN4Kas4Kef4KaC4KaV4KeN4Kaw4Ka/4Kef4Kat4Ka+4Kas4KeHIOCmj+CmleCmn+CngSDgpqzgpr7gp5zgpr/gp5/gp4cg4Kan4Kaw4Ka+IOCmueCmrOCnh+ClpAogICAgICAgICAgPC9wPgogICAgICAgIDwvZGl2PgogICAgICA8L2Rpdj4KCiAgICAgIDwhLS0gUG9pbnQgU3RlcHBlcnMgR3JpZCAtLT4KICAgICAgPGRpdiBjbGFzcz0iZ3JpZCBncmlkLWNvbHMtMSBzbTpncmlkLWNvbHMtMiBnYXAtMy41Ij4KICAgICAgICA8IS0tIExpZ2h0IFBvaW50IC0tPgogICAgICAgIDxkaXYgY2xhc3M9ImZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBwLTMgcm91bmRlZC14bCBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCBiZy1zbGF0ZS01MC83MCI+CiAgICAgICAgICA8ZGl2PgogICAgICAgICAgICA8cCBjbGFzcz0idGV4dC1zbSBmb250LXNlbWlib2xkIHRleHQtc2xhdGUtODAwIj7gprLgpr7gpofgpp8g4Kaq4Kef4KeH4Kao4KeN4KafPC9wPgogICAgICAgICAgICA8cCBjbGFzcz0idGV4dC1bMTFweF0gdGV4dC1lbWVyYWxkLTcwMCBmb250LW1lZGl1bSI+MS41IHJtICjgpqvgp4fgppwgKyDgpqjgpr/gpongpp/gp43gprDgpr7gprIpPC9wPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMS41Ij4KICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIG9uY2xpY2s9InN0ZXAoJ2xpZ2h0Q291bnQnLCAtMSkiIGNsYXNzPSJ3LTkgaC05IHJvdW5kZWQtbGcgYmctd2hpdGUgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgdGV4dC1zbGF0ZS03MDAgZm9udC1ib2xkIHRleHQtbGcgaG92ZXI6Ymctc2xhdGUtMTAwIGFjdGl2ZTpzY2FsZS05NSB0cmFuc2l0aW9uIj7iiJI8L2J1dHRvbj4KICAgICAgICAgICAgPGlucHV0IHR5cGU9Im51bWJlciIgaWQ9ImxpZ2h0Q291bnQiIHZhbHVlPSIwIiBtaW49IjAiIG9uaW5wdXQ9ImNhbGN1bGF0ZUN1cnJlbnRSb29tKCkiIGNsYXNzPSJ3LTEyIGgtOSB0ZXh0LWNlbnRlciByb3VuZGVkLWxnIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIGJnLXdoaXRlIGZvbnQtc2VtaWJvbGQgdGV4dC1zbGF0ZS04MDAgdGV4dC1zbSBvdXRsaW5lLW5vbmUgZm9jdXM6Ym9yZGVyLWVtZXJhbGQtNTAwIiAvPgogICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgb25jbGljaz0ic3RlcCgnbGlnaHRDb3VudCcsIDEpIiBjbGFzcz0idy05IGgtOSByb3VuZGVkLWxnIGJnLWVtZXJhbGQtNjAwIHRleHQtd2hpdGUgZm9udC1ib2xkIHRleHQtbGcgaG92ZXI6YmctZW1lcmFsZC03MDAgYWN0aXZlOnNjYWxlLTk1IHRyYW5zaXRpb24iPis8L2J1dHRvbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgoKICAgICAgICA8IS0tIEZhbiBQb2ludCAtLT4KICAgICAgICA8ZGl2IGNsYXNzPSJmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4gcC0zIHJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgYmctc2xhdGUtNTAvNzAiPgogICAgICAgICAgPGRpdj4KICAgICAgICAgICAgPHAgY2xhc3M9InRleHQtc20gZm9udC1zZW1pYm9sZCB0ZXh0LXNsYXRlLTgwMCI+4Kar4KeN4Kav4Ka+4KaoIOCmquCnn+Cnh+CmqOCnjeCmnzwvcD4KICAgICAgICAgICAgPHAgY2xhc3M9InRleHQtWzExcHhdIHRleHQtZW1lcmFsZC03MDAgZm9udC1tZWRpdW0iPjEuNSBybSAo4Kar4KeH4KacICsg4Kao4Ka/4KaJ4Kaf4KeN4Kaw4Ka+4KayKTwvcD4KICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTEuNSI+CiAgICAgICAgICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBvbmNsaWNrPSJzdGVwKCdmYW5Db3VudCcsIC0xKSIgY2xhc3M9InctOSBoLTkgcm91bmRlZC1sZyBiZy13aGl0ZSBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCB0ZXh0LXNsYXRlLTcwMCBmb250LWJvbGQgdGV4dC1sZyBob3ZlcjpiZy1zbGF0ZS0xMDAgYWN0aXZlOnNjYWxlLTk1IHRyYW5zaXRpb24iPuKIkjwvYnV0dG9uPgogICAgICAgICAgICA8aW5wdXQgdHlwZT0ibnVtYmVyIiBpZD0iZmFuQ291bnQiIHZhbHVlPSIwIiBtaW49IjAiIG9uaW5wdXQ9ImNhbGN1bGF0ZUN1cnJlbnRSb29tKCkiIGNsYXNzPSJ3LTEyIGgtOSB0ZXh0LWNlbnRlciByb3VuZGVkLWxnIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIGJnLXdoaXRlIGZvbnQtc2VtaWJvbGQgdGV4dC1zbGF0ZS04MDAgdGV4dC1zbSBvdXRsaW5lLW5vbmUgZm9jdXM6Ym9yZGVyLWVtZXJhbGQtNTAwIiAvPgogICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgb25jbGljaz0ic3RlcCgnZmFuQ291bnQnLCAxKSIgY2xhc3M9InctOSBoLTkgcm91bmRlZC1sZyBiZy1lbWVyYWxkLTYwMCB0ZXh0LXdoaXRlIGZvbnQtYm9sZCB0ZXh0LWxnIGhvdmVyOmJnLWVtZXJhbGQtNzAwIGFjdGl2ZTpzY2FsZS05NSB0cmFuc2l0aW9uIj4rPC9idXR0b24+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KCiAgICAgICAgPCEtLSBHZW5lcmFsIFNvY2tldCAtLT4KICAgICAgICA8ZGl2IGNsYXNzPSJmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4gcC0zIHJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgYmctc2xhdGUtNTAvNzAiPgogICAgICAgICAgPGRpdj4KICAgICAgICAgICAgPHAgY2xhc3M9InRleHQtc20gZm9udC1zZW1pYm9sZCB0ZXh0LXNsYXRlLTgwMCI+4Ka44Ka+4Kan4Ka+4Kaw4KajIOCmuOCmleCnh+CmnzwvcD4KICAgICAgICAgICAgPHAgY2xhc3M9InRleHQtWzExcHhdIHRleHQtYmx1ZS03MDAgZm9udC1tZWRpdW0iPjIuNSBybSAo4Kar4KeH4KacICsg4Kao4Ka/4KaJ4Kaf4KeN4Kaw4Ka+4KayICsg4KaG4Kaw4KeN4Kal4Ka/4KaCKTwvcD4KICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTEuNSI+CiAgICAgICAgICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBvbmNsaWNrPSJzdGVwKCdzb2NrZXRDb3VudCcsIC0xKSIgY2xhc3M9InctOSBoLTkgcm91bmRlZC1sZyBiZy13aGl0ZSBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCB0ZXh0LXNsYXRlLTcwMCBmb250LWJvbGQgdGV4dC1sZyBob3ZlcjpiZy1zbGF0ZS0xMDAgYWN0aXZlOnNjYWxlLTk1IHRyYW5zaXRpb24iPuKIkjwvYnV0dG9uPgogICAgICAgICAgICA8aW5wdXQgdHlwZT0ibnVtYmVyIiBpZD0ic29ja2V0Q291bnQiIHZhbHVlPSIwIiBtaW49IjAiIG9uaW5wdXQ9ImNhbGN1bGF0ZUN1cnJlbnRSb29tKCkiIGNsYXNzPSJ3LTEyIGgtOSB0ZXh0LWNlbnRlciByb3VuZGVkLWxnIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIGJnLXdoaXRlIGZvbnQtc2VtaWJvbGQgdGV4dC1zbGF0ZS04MDAgdGV4dC1zbSBvdXRsaW5lLW5vbmUgZm9jdXM6Ym9yZGVyLWJsdWUtNTAwIiAvPgogICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgb25jbGljaz0ic3RlcCgnc29ja2V0Q291bnQnLCAxKSIgY2xhc3M9InctOSBoLTkgcm91bmRlZC1sZyBiZy1ibHVlLTYwMCB0ZXh0LXdoaXRlIGZvbnQtYm9sZCB0ZXh0LWxnIGhvdmVyOmJnLWJsdWUtNzAwIGFjdGl2ZTpzY2FsZS05NSB0cmFuc2l0aW9uIj4rPC9idXR0b24+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KCiAgICAgICAgPCEtLSBQb3dlciBTb2NrZXQgKEZyaWRnZS9HZXlzZXIvZXRjLikgLS0+CiAgICAgICAgPGRpdiBjbGFzcz0icC0zIHJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgYmctc2xhdGUtNTAvNzAgc3BhY2UteS0yIj4KICAgICAgICAgIDxkaXYgY2xhc3M9ImZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiI+CiAgICAgICAgICAgIDxkaXY+CiAgICAgICAgICAgICAgPHAgY2xhc3M9InRleHQtc20gZm9udC1zZW1pYm9sZCB0ZXh0LXNsYXRlLTgwMCI+4Kaq4Ka+4KaT4Kef4Ka+4KawIOCmuOCmleCnh+CmnzwvcD4KICAgICAgICAgICAgICA8cCBjbGFzcz0idGV4dC1bMTFweF0gdGV4dC1zbGF0ZS01MDAiPuCmq+CnjeCmsOCmv+CmnCwg4KaX4Ka/4Kac4Ka+4KawLCDgppPgpq3gp4fgpqgg4KaH4Kak4KeN4Kav4Ka+4Kam4Ka/PC9wPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTEuNSI+CiAgICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIG9uY2xpY2s9InN0ZXAoJ3Bvd2VyU29ja2V0Q291bnQnLCAtMSkiIGNsYXNzPSJ3LTkgaC05IHJvdW5kZWQtbGcgYmctd2hpdGUgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgdGV4dC1zbGF0ZS03MDAgZm9udC1ib2xkIHRleHQtbGcgaG92ZXI6Ymctc2xhdGUtMTAwIGFjdGl2ZTpzY2FsZS05NSB0cmFuc2l0aW9uIj7iiJI8L2J1dHRvbj4KICAgICAgICAgICAgICA8aW5wdXQgdHlwZT0ibnVtYmVyIiBpZD0icG93ZXJTb2NrZXRDb3VudCIgdmFsdWU9IjAiIG1pbj0iMCIgb25pbnB1dD0iY2FsY3VsYXRlQ3VycmVudFJvb20oKSIgY2xhc3M9InctMTIgaC05IHRleHQtY2VudGVyIHJvdW5kZWQtbGcgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgYmctd2hpdGUgZm9udC1zZW1pYm9sZCB0ZXh0LXNsYXRlLTgwMCB0ZXh0LXNtIG91dGxpbmUtbm9uZSBmb2N1czpib3JkZXItaW5kaWdvLTUwMCIgLz4KICAgICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgb25jbGljaz0ic3RlcCgncG93ZXJTb2NrZXRDb3VudCcsIDEpIiBjbGFzcz0idy05IGgtOSByb3VuZGVkLWxnIGJnLWluZGlnby02MDAgdGV4dC13aGl0ZSBmb250LWJvbGQgdGV4dC1sZyBob3ZlcjpiZy1pbmRpZ28tNzAwIGFjdGl2ZTpzY2FsZS05NSB0cmFuc2l0aW9uIj4rPC9idXR0b24+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4gcHQtMSBib3JkZXItdCBib3JkZXItc2xhdGUtMjAwLzcwIj4KICAgICAgICAgICAgPHNwYW4gY2xhc3M9InRleHQtWzExcHhdIHRleHQtc2xhdGUtNjAwIGZvbnQtbWVkaXVtIj7gpqTgpr7gprDgp4fgprAg4Ka44Ka+4KaH4KacOjwvc3Bhbj4KICAgICAgICAgICAgPHNlbGVjdCBpZD0icG93ZXJTb2NrZXRTaXplIiBvbmNoYW5nZT0iY2FsY3VsYXRlQ3VycmVudFJvb20oKSIgY2xhc3M9InRleHQteHMgZm9udC1zZW1pYm9sZCBiZy13aGl0ZSBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCByb3VuZGVkLWxnIHB4LTIgcHktMSB0ZXh0LWluZGlnby03MDAgb3V0bGluZS1ub25lIGZvY3VzOmJvcmRlci1pbmRpZ28tNTAwIj4KICAgICAgICAgICAgICA8b3B0aW9uIHZhbHVlPSIyLjUiPjIuNSBybTwvb3B0aW9uPgogICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9IjQuMCIgc2VsZWN0ZWQ+NC4wIHJtPC9vcHRpb24+CiAgICAgICAgICAgIDwvc2VsZWN0PgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CgogICAgICAgIDwhLS0gQUMgUG9pbnQgLS0+CiAgICAgICAgPGRpdiBjbGFzcz0iZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuIHAtMyByb3VuZGVkLXhsIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIGJnLXNsYXRlLTUwLzcwIj4KICAgICAgICAgIDxkaXY+CiAgICAgICAgICAgIDxwIGNsYXNzPSJ0ZXh0LXNtIGZvbnQtc2VtaWJvbGQgdGV4dC1zbGF0ZS04MDAiPuCmj+CmuOCmvyDgpqrgp5/gp4fgpqjgp43gpp8gKEFDKTwvcD4KICAgICAgICAgICAgPHAgY2xhc3M9InRleHQtWzExcHhdIHRleHQtYW1iZXItNzAwIGZvbnQtbWVkaXVtIj40LjAgcm0gKOCmuOCmsOCmvuCmuOCmsOCmvyBEQiDgpqXgp4fgppXgp4cpPC9wPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMS41Ij4KICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIG9uY2xpY2s9InN0ZXAoJ2FjQ291bnQnLCAtMSkiIGNsYXNzPSJ3LTkgaC05IHJvdW5kZWQtbGcgYmctd2hpdGUgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgdGV4dC1zbGF0ZS03MDAgZm9udC1ib2xkIHRleHQtbGcgaG92ZXI6Ymctc2xhdGUtMTAwIGFjdGl2ZTpzY2FsZS05NSB0cmFuc2l0aW9uIj7iiJI8L2J1dHRvbj4KICAgICAgICAgICAgPGlucHV0IHR5cGU9Im51bWJlciIgaWQ9ImFjQ291bnQiIHZhbHVlPSIwIiBtaW49IjAiIG9uaW5wdXQ9ImNhbGN1bGF0ZUN1cnJlbnRSb29tKCkiIGNsYXNzPSJ3LTEyIGgtOSB0ZXh0LWNlbnRlciByb3VuZGVkLWxnIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIGJnLXdoaXRlIGZvbnQtc2VtaWJvbGQgdGV4dC1zbGF0ZS04MDAgdGV4dC1zbSBvdXRsaW5lLW5vbmUgZm9jdXM6Ym9yZGVyLWFtYmVyLTUwMCIgLz4KICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIG9uY2xpY2s9InN0ZXAoJ2FjQ291bnQnLCAxKSIgY2xhc3M9InctOSBoLTkgcm91bmRlZC1sZyBiZy1hbWJlci01MDAgdGV4dC13aGl0ZSBmb250LWJvbGQgdGV4dC1sZyBob3ZlcjpiZy1hbWJlci02MDAgYWN0aXZlOnNjYWxlLTk1IHRyYW5zaXRpb24iPis8L2J1dHRvbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgoKICAgICAgICA8IS0tIElQUyBQb2ludCAtLT4KICAgICAgICA8ZGl2IGNsYXNzPSJwLTMgcm91bmRlZC14bCBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCBiZy1zbGF0ZS01MC83MCBzcGFjZS15LTIiPgogICAgICAgICAgPGRpdiBjbGFzcz0iZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuIj4KICAgICAgICAgICAgPGRpdj4KICAgICAgICAgICAgICA8cCBjbGFzcz0idGV4dC1zbSBmb250LXNlbWlib2xkIHRleHQtc2xhdGUtODAwIj7gpobgpofgpqrgpr/gpo/gprgg4Kay4Ka+4KaH4KaoIChJUFMpPC9wPgogICAgICAgICAgICAgIDxwIGNsYXNzPSJ0ZXh0LVsxMXB4XSB0ZXh0LXRlYWwtNzAwIGZvbnQtbWVkaXVtIj7gprbgp4Hgpqfgp4Eg4Kar4KeH4KacIOCmpOCmvuCmsDwvcD4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0xLjUiPgogICAgICAgICAgICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBvbmNsaWNrPSJzdGVwKCdpcHNDb3VudCcsIC0xKSIgY2xhc3M9InctOSBoLTkgcm91bmRlZC1sZyBiZy13aGl0ZSBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCB0ZXh0LXNsYXRlLTcwMCBmb250LWJvbGQgdGV4dC1sZyBob3ZlcjpiZy1zbGF0ZS0xMDAgYWN0aXZlOnNjYWxlLTk1IHRyYW5zaXRpb24iPuKIkjwvYnV0dG9uPgogICAgICAgICAgICAgIDxpbnB1dCB0eXBlPSJudW1iZXIiIGlkPSJpcHNDb3VudCIgdmFsdWU9IjAiIG1pbj0iMCIgb25pbnB1dD0iY2FsY3VsYXRlQ3VycmVudFJvb20oKSIgY2xhc3M9InctMTIgaC05IHRleHQtY2VudGVyIHJvdW5kZWQtbGcgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgYmctd2hpdGUgZm9udC1zZW1pYm9sZCB0ZXh0LXNsYXRlLTgwMCB0ZXh0LXNtIG91dGxpbmUtbm9uZSBmb2N1czpib3JkZXItdGVhbC01MDAiIC8+CiAgICAgICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIG9uY2xpY2s9InN0ZXAoJ2lwc0NvdW50JywgMSkiIGNsYXNzPSJ3LTkgaC05IHJvdW5kZWQtbGcgYmctdGVhbC02MDAgdGV4dC13aGl0ZSBmb250LWJvbGQgdGV4dC1sZyBob3ZlcjpiZy10ZWFsLTcwMCBhY3RpdmU6c2NhbGUtOTUgdHJhbnNpdGlvbiI+KzwvYnV0dG9uPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPGRpdiBjbGFzcz0iZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuIHB0LTEgYm9yZGVyLXQgYm9yZGVyLXNsYXRlLTIwMC83MCI+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJ0ZXh0LVsxMXB4XSB0ZXh0LXNsYXRlLTYwMCBmb250LW1lZGl1bSI+SVBTIOCmpOCmvuCmsOCnh+CmsCDgprjgpr7gpofgppw6PC9zcGFuPgogICAgICAgICAgICA8c2VsZWN0IGlkPSJpcHNTaXplIiBvbmNoYW5nZT0iY2FsY3VsYXRlQ3VycmVudFJvb20oKSIgY2xhc3M9InRleHQteHMgZm9udC1zZW1pYm9sZCBiZy13aGl0ZSBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCByb3VuZGVkLWxnIHB4LTIgcHktMSB0ZXh0LXRlYWwtNzAwIG91dGxpbmUtbm9uZSBmb2N1czpib3JkZXItdGVhbC01MDAiPgogICAgICAgICAgICAgIDxvcHRpb24gdmFsdWU9IjEuMCIgc2VsZWN0ZWQ+MS4wIHJtPC9vcHRpb24+CiAgICAgICAgICAgICAgPG9wdGlvbiB2YWx1ZT0iMS41Ij4xLjUgcm08L29wdGlvbj4KICAgICAgICAgICAgPC9zZWxlY3Q+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgPC9kaXY+CgogICAgICA8IS0tIERCIERpc3RhbmNlICYgV2FzdGFnZSBNYXJnaW4gLS0+CiAgICAgIDxkaXYgY2xhc3M9ImdyaWQgZ3JpZC1jb2xzLTEgc206Z3JpZC1jb2xzLTIgZ2FwLTQgcHQtMiBib3JkZXItdCBib3JkZXItc2xhdGUtMTAwIj4KICAgICAgICA8ZGl2PgogICAgICAgICAgPGxhYmVsIGZvcj0iZGJEaXN0YW5jZSIgY2xhc3M9ImJsb2NrIHRleHQtc20gZm9udC1tZWRpdW0gdGV4dC1zbGF0ZS03MDAgbWItMS41Ij4KICAgICAgICAgICAg4Kau4KeH4KaH4KaoIERCIOCmpeCnh+CmleCnhyDgprjgp4Hgpofgpprgpqzgp4vgprDgp43gpqHgp4fgprAg4Kam4KeC4Kaw4Kak4KeN4KasICg8c3BhbiBpZD0iZGJEaXN0VW5pdExhYmVsIj7gpq7gpr/gpp/gpr7gprA8L3NwYW4+KQogICAgICAgICAgPC9sYWJlbD4KICAgICAgICAgIDxpbnB1dAogICAgICAgICAgICB0eXBlPSJudW1iZXIiCiAgICAgICAgICAgIGlkPSJkYkRpc3RhbmNlIgogICAgICAgICAgICB2YWx1ZT0iMCIKICAgICAgICAgICAgbWluPSIwIgogICAgICAgICAgICBzdGVwPSIwLjUiCiAgICAgICAgICAgIG9uaW5wdXQ9ImNhbGN1bGF0ZUN1cnJlbnRSb29tKCkiCiAgICAgICAgICAgIGNsYXNzPSJ3LWZ1bGwgcHgtMy41IHB5LTIuNSByb3VuZGVkLXhsIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIGJnLXNsYXRlLTUwIGZvY3VzOmJnLXdoaXRlIGZvY3VzOmJvcmRlci1lbWVyYWxkLTUwMCBmb2N1czpyaW5nLTIgZm9jdXM6cmluZy1lbWVyYWxkLTEwMCBvdXRsaW5lLW5vbmUgdGV4dC1zbSB0cmFuc2l0aW9uIgogICAgICAgICAgLz4KICAgICAgICAgIDxwIGNsYXNzPSJ0ZXh0LVsxMXB4XSB0ZXh0LXNsYXRlLTQwMCBtdC0xIj7gpq7gp4fgpofgpqgg4Kay4Ka+4KaH4Kao4KeH4KawIOCmnOCmqOCnjeCmryAyLjUgcm0g4KaTIOCmj+CmuOCmv+CmsCDgppzgpqjgp43gpq8gNC4wIHJtIOCmpuCnguCmsOCmpOCnjeCmrOClpDwvcD4KICAgICAgICA8L2Rpdj4KCiAgICAgICAgPGRpdj4KICAgICAgICAgIDxsYWJlbCBmb3I9Im1hcmdpblBlcmNlbnQiIGNsYXNzPSJibG9jayB0ZXh0LXNtIGZvbnQtbWVkaXVtIHRleHQtc2xhdGUtNzAwIG1iLTEuNSI+CiAgICAgICAgICAgIOCmrOCmvuCnnOCmpOCmvyAvIOCmnOCnn+Cnh+CmqOCnjeCmnyDgpq7gpr7gprDgp43gppzgpr/gpqggKCUpCiAgICAgICAgICA8L2xhYmVsPgogICAgICAgICAgPGRpdiBjbGFzcz0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTIiPgogICAgICAgICAgICA8aW5wdXQKICAgICAgICAgICAgICB0eXBlPSJudW1iZXIiCiAgICAgICAgICAgICAgaWQ9Im1hcmdpblBlcmNlbnQiCiAgICAgICAgICAgICAgdmFsdWU9IjEwIgogICAgICAgICAgICAgIG1pbj0iMCIKICAgICAgICAgICAgICBtYXg9IjUwIgogICAgICAgICAgICAgIG9uaW5wdXQ9ImNhbGN1bGF0ZUN1cnJlbnRSb29tKCkiCiAgICAgICAgICAgICAgY2xhc3M9InctZnVsbCBweC0zLjUgcHktMi41IHJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgYmctc2xhdGUtNTAgZm9jdXM6Ymctd2hpdGUgZm9jdXM6Ym9yZGVyLWVtZXJhbGQtNTAwIGZvY3VzOnJpbmctMiBmb2N1czpyaW5nLWVtZXJhbGQtMTAwIG91dGxpbmUtbm9uZSB0ZXh0LXNtIHRyYW5zaXRpb24iCiAgICAgICAgICAgIC8+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJ0ZXh0LXNtIGZvbnQtYm9sZCB0ZXh0LXNsYXRlLTUwMCI+JTwvc3Bhbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPHAgY2xhc3M9InRleHQtWzExcHhdIHRleHQtc2xhdGUtNDAwIG10LTEiPuCmquCmvuCmh+CmquCnh+CmsCDgpq7gp4vgp5wg4KaTIOCmleCmvuCmqOCnh+CmleCmtuCmqOCnh+CmsCDgppzgpqjgp43gpq8g4Ka44Ka+4Kan4Ka+4Kaw4Kaj4KakIOCnp+CnpiUg4Kaw4Ka+4KaW4Ka+IOCmueCnn+ClpDwvcD4KICAgICAgICA8L2Rpdj4KICAgICAgPC9kaXY+CgogICAgICA8IS0tIEN1cnJlbnQgUm9vbSBMaXZlIFByZXZpZXcgU3VtbWFyeSAtLT4KICAgICAgPGRpdiBjbGFzcz0iYmctc2xhdGUtNTAgcm91bmRlZC14bCBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCBwLTMuNSBzcGFjZS15LTMiPgogICAgICAgIDxkaXYgY2xhc3M9ImZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiI+CiAgICAgICAgICA8aDMgY2xhc3M9InRleHQtc20gZm9udC1ib2xkIHRleHQtc2xhdGUtNzAwIj7gpqzgprDgp43gpqTgpq7gpr7gpqgg4Kaw4KeB4Kau4KeH4KawIOCmueCmv+CmuOCmvuCmrCAoTGl2ZSk8L2gzPgogICAgICAgICAgPHNwYW4gaWQ9ImN1cnJlbnRSb29tVG90YWxCYWRnZSIgY2xhc3M9InRleHQteHMgZm9udC1ib2xkIGJnLWVtZXJhbGQtMTAwIHRleHQtZW1lcmFsZC04MDAgcHgtMi41IHB5LTEgcm91bmRlZC1mdWxsIj7gpq7gp4vgpp86IOCnpiDgpq7gpr/gpp/gpr7gprA8L3NwYW4+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdiBpZD0iY3VycmVudFJvb21SZXN1bHRzIiBjbGFzcz0iZ3JpZCBncmlkLWNvbHMtMiBzbTpncmlkLWNvbHMtNCBnYXAtMi41IHRleHQtY2VudGVyIj4KICAgICAgICAgIDwhLS0gUG9wdWxhdGVkIGR5bmFtaWNhbGx5IC0tPgogICAgICAgIDwvZGl2PgogICAgICA8L2Rpdj4KCiAgICAgIDwhLS0gQWRkIFJvb20gQnV0dG9uIC0tPgogICAgICA8YnV0dG9uCiAgICAgICAgdHlwZT0iYnV0dG9uIgogICAgICAgIG9uY2xpY2s9ImFkZFJvb20oKSIKICAgICAgICBjbGFzcz0idy1mdWxsIHB5LTMgcm91bmRlZC14bCBiZy1lbWVyYWxkLTYwMCBob3ZlcjpiZy1lbWVyYWxkLTcwMCBhY3RpdmU6c2NhbGUtWzAuOTldIHRleHQtd2hpdGUgZm9udC1ib2xkIHRleHQtYmFzZSBzaGFkb3ctc20gdHJhbnNpdGlvbiBmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciBnYXAtMiIKICAgICAgPgogICAgICAgIDxzdmcgY2xhc3M9InctNSBoLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIuNSIgdmlld0JveD0iMCAwIDI0IDI0Ij4KICAgICAgICAgIDxwYXRoIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTEyIDR2MTZtOC04SDQiIC8+CiAgICAgICAgPC9zdmc+CiAgICAgICAg4Kaw4KeB4KauIOCmueCmv+CmuOCnh+CmrOCnhyDgpq/gp4vgppcg4KaV4Kaw4KeB4KaoCiAgICAgIDwvYnV0dG9uPgogICAgPC9zZWN0aW9uPgoKICAgIDwhLS0gMy4gU2F2ZWQgUm9vbXMgTGlzdCAmIENvbWJpbmVkIEdyYW5kIFRvdGFsIC0tPgogICAgPHNlY3Rpb24gY2xhc3M9ImJnLXdoaXRlIHJvdW5kZWQtMnhsIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIHAtNCBzbTpwLTUgc2hhZG93LXNtIHNwYWNlLXktNCI+CiAgICAgIDxkaXYgY2xhc3M9ImZsZXggZmxleC13cmFwIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4gZ2FwLTIgYm9yZGVyLWIgYm9yZGVyLXNsYXRlLTEwMCBwYi0zIj4KICAgICAgICA8ZGl2PgogICAgICAgICAgPGgyIGNsYXNzPSJ0ZXh0LWJhc2UgZm9udC1ib2xkIHRleHQtc2xhdGUtODAwIGZsZXggaXRlbXMtY2VudGVyIGdhcC0yIj4KICAgICAgICAgICAgPHNwYW4gY2xhc3M9InctMi41IGgtMi41IHJvdW5kZWQtZnVsbCBiZy1ibHVlLTUwMCI+PC9zcGFuPgogICAgICAgICAgICDgpq7gp4vgpp8g4Ka54Ka/4Ka44Ka+4KasIOCmkyDgprjgp4fgpq0g4KaV4Kaw4Ka+IOCmsOCngeCmriAoPHNwYW4gaWQ9InNhdmVkUm9vbXNDb3VudCI+4KemPC9zcGFuPikKICAgICAgICAgIDwvaDI+CiAgICAgICAgICA8cCBjbGFzcz0idGV4dC14cyB0ZXh0LXNsYXRlLTUwMCI+4Ka44Kas4KaX4KeB4Kay4KeLIOCmsOCngeCmruCnh+CmsCDgpqTgpr7gprAg4KaP4KaV4Kak4KeN4Kaw4KeHIOCmr+Cni+CmlyDgppXgprDgp4cg4Kam4KeH4KaW4Ka+4Kao4KeLIOCmueCmmuCnjeCmm+CnhzwvcD4KICAgICAgICA8L2Rpdj4KICAgICAgICA8YnV0dG9uCiAgICAgICAgICB0eXBlPSJidXR0b24iCiAgICAgICAgICBpZD0iY2xlYXJBbGxCdG4iCiAgICAgICAgICBvbmNsaWNrPSJjbGVhckFsbFJvb21zKCkiCiAgICAgICAgICBjbGFzcz0iaGlkZGVuIHRleHQteHMgZm9udC1zZW1pYm9sZCB0ZXh0LXJvc2UtNjAwIGhvdmVyOmJnLXJvc2UtNTAgcHgtMyBweS0xLjUgcm91bmRlZC1sZyBib3JkZXIgYm9yZGVyLXJvc2UtMjAwIHRyYW5zaXRpb24iCiAgICAgICAgPgogICAgICAgICAg4Ka44KasIOCmruCngeCmm+CngeCmqAogICAgICAgIDwvYnV0dG9uPgogICAgICA8L2Rpdj4KCiAgICAgIDwhLS0gR3JhbmQgVG90YWwgQ2FyZHMgLS0+CiAgICAgIDxkaXYgaWQ9ImdyYW5kVG90YWxHcmlkIiBjbGFzcz0iZ3JpZCBncmlkLWNvbHMtMSBzbTpncmlkLWNvbHMtMiBnYXAtMyI+CiAgICAgICAgPCEtLSBQb3B1bGF0ZWQgZHluYW1pY2FsbHkgLS0+CiAgICAgIDwvZGl2PgoKICAgICAgPCEtLSBHcmFuZCBUb3RhbCBCYXIgLS0+CiAgICAgIDxkaXYgY2xhc3M9ImJnLWdyYWRpZW50LXRvLXIgZnJvbS1zbGF0ZS04MDAgdG8tc2xhdGUtOTAwIHRleHQtd2hpdGUgcm91bmRlZC14bCBwLTQgZmxleCBmbGV4LXdyYXAgaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBnYXAtMyI+CiAgICAgICAgPGRpdj4KICAgICAgICAgIDxwIGNsYXNzPSJ0ZXh0LXhzIHRleHQtc2xhdGUtMzAwIj7gprjgprDgp43gpqzgpq7gp4vgpp8g4Kak4Ka+4Kaw4KeH4KawIOCmquCmsOCmv+CmruCmvuCmozwvcD4KICAgICAgICAgIDxwIGlkPSJncmFuZFRvdGFsTGVuZ3RoIiBjbGFzcz0idGV4dC14bCBmb250LWJvbGQgdGV4dC1lbWVyYWxkLTQwMCI+4KemIOCmruCmv+Cmn+CmvuCmsCAo4KemIOCmq+CngeCmnyk8L3A+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0idGV4dC1yaWdodCI+CiAgICAgICAgICA8cCBjbGFzcz0idGV4dC14cyB0ZXh0LXNsYXRlLTMwMCI+4KaG4Kao4KeB4Kau4Ka+4Kao4Ka/4KaVIOCmruCni+CmnyDgppbgprDgppo8L3A+CiAgICAgICAgICA8cCBpZD0iZ3JhbmRUb3RhbENvc3QiIGNsYXNzPSJ0ZXh0LXhsIGZvbnQtYm9sZCB0ZXh0LXdoaXRlIj7gp7Mg4KemPC9wPgogICAgICAgIDwvZGl2PgogICAgICA8L2Rpdj4KCiAgICAgIDwhLS0gQ29weSBTdW1tYXJ5IEJ1dHRvbiAtLT4KICAgICAgPGRpdiBjbGFzcz0iZmxleCBmbGV4LXdyYXAgZ2FwLTIuNSI+CiAgICAgICAgPGJ1dHRvbgogICAgICAgICAgdHlwZT0iYnV0dG9uIgogICAgICAgICAgb25jbGljaz0iY29weVN1bW1hcnkoKSIKICAgICAgICAgIGNsYXNzPSJmbGV4LTEgcHktMi41IHB4LTQgcm91bmRlZC14bCBiZy1ibHVlLTYwMCBob3ZlcjpiZy1ibHVlLTcwMCB0ZXh0LXdoaXRlIGZvbnQtc2VtaWJvbGQgdGV4dC1zbSBzaGFkb3ctc20gdHJhbnNpdGlvbiBmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciBnYXAtMiIKICAgICAgICA+CiAgICAgICAgICA8c3ZnIGNsYXNzPSJ3LTQgaC00IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiB2aWV3Qm94PSIwIDAgMjQgMjQiPgogICAgICAgICAgICA8cGF0aCBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik04IDE2SDZhMiAyIDAgMDEtMi0yVjZhMiAyIDAgMDEyLTJoOGEyIDIgMCAwMTIgMnYybS02IDEyaDhhMiAyIDAgMDAyLTJ2LThhMiAyIDAgMDAtMi0yaC04YTIgMiAwIDAwLTIgMnY4YTIgMiAwIDAwMiAyeiIgLz4KICAgICAgICAgIDwvc3ZnPgogICAgICAgICAg4Ka54Ka/4Ka44Ka+4KasIOCmleCmquCmvyDgppXgprDgp4HgpqgKICAgICAgICA8L2J1dHRvbj4KICAgICAgPC9kaXY+CgogICAgICA8IS0tIFNhdmVkIFJvb21zIExpc3QgLS0+CiAgICAgIDxkaXYgaWQ9InNhdmVkUm9vbXNMaXN0IiBjbGFzcz0ic3BhY2UteS0yLjUgcHQtMiI+CiAgICAgICAgPCEtLSBQb3B1bGF0ZWQgZHluYW1pY2FsbHkgLS0+CiAgICAgIDwvZGl2PgogICAgPC9zZWN0aW9uPgoKICAgIDwhLS0gNC4gT3B0aW9uYWwgUHJpY2UgU2V0dGluZ3MgKENvc3QgRXN0aW1hdG9yKSAtLT4KICAgIDxzZWN0aW9uIGNsYXNzPSJiZy13aGl0ZSByb3VuZGVkLTJ4bCBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCBwLTQgc206cC01IHNoYWRvdy1zbSBzcGFjZS15LTQiPgogICAgICA8ZGl2IGNsYXNzPSJmbGV4IGZsZXgtd3JhcCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuIGdhcC0yIGJvcmRlci1iIGJvcmRlci1zbGF0ZS0xMDAgcGItMyI+CiAgICAgICAgPGRpdj4KICAgICAgICAgIDxoMiBjbGFzcz0idGV4dC1iYXNlIGZvbnQtYm9sZCB0ZXh0LXNsYXRlLTgwMCI+4Kak4Ka+4Kaw4KeH4KawIOCmpuCmvuCmriAo4KaQ4Kaa4KeN4Kab4Ka/4KaVIC0g4KaW4Kaw4Kaa4KeH4KawIOCmueCmv+CmuOCmvuCmrCk8L2gyPgogICAgICAgICAgPHAgY2xhc3M9InRleHQteHMgdGV4dC1zbGF0ZS01MDAiPuCmquCnjeCmsOCmpOCmvyDgpq7gpr/gpp/gpr7gprAg4KaF4Kal4Kas4Ka+IOCmquCnjeCmsOCmpOCmvyDgppXgp5/gp4fgprLgp4fgprAg4Kam4Ka+4KauIOCmsuCmv+CmluCnhyDgpq7gp4vgpp8g4KaW4Kaw4KaaIOCmpuCnh+CmluCngeCmqDwvcD4KICAgICAgICA8L2Rpdj4KICAgICAgICA8c2VsZWN0IGlkPSJwcmljZU1vZGUiIG9uY2hhbmdlPSJyZW5kZXJHcmFuZFRvdGFsKCkiIGNsYXNzPSJ0ZXh0LXhzIGZvbnQtc2VtaWJvbGQgYmctc2xhdGUtMTAwIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIHJvdW5kZWQtbGcgcHgtMi41IHB5LTEuNSB0ZXh0LXNsYXRlLTcwMCBvdXRsaW5lLW5vbmUiPgogICAgICAgICAgPG9wdGlvbiB2YWx1ZT0iY29pbCI+4Kaq4KeN4Kaw4Kak4Ka/IOCmleCnn+Cnh+CmsuCnh+CmsCDgpqbgpr7gpq4gKOCnsyk8L29wdGlvbj4KICAgICAgICAgIDxvcHRpb24gdmFsdWU9Im1ldGVyIj7gpqrgp43gprDgpqTgpr8g4Kau4Ka/4Kaf4Ka+4Kaw4KeH4KawIOCmpuCmvuCmriAo4KezKTwvb3B0aW9uPgogICAgICAgIDwvc2VsZWN0PgogICAgICA8L2Rpdj4KCiAgICAgIDxkaXYgY2xhc3M9ImdyaWQgZ3JpZC1jb2xzLTIgc206Z3JpZC1jb2xzLTQgZ2FwLTMiPgogICAgICAgIDxkaXY+CiAgICAgICAgICA8bGFiZWwgY2xhc3M9ImJsb2NrIHRleHQteHMgZm9udC1zZW1pYm9sZCB0ZXh0LXRlYWwtNzAwIG1iLTEiPklQUyAoMS4wLzEuNSBybSk8L2xhYmVsPgogICAgICAgICAgPGlucHV0IHR5cGU9Im51bWJlciIgaWQ9InByaWNlX2lwcyIgbWluPSIwIiBwbGFjZWhvbGRlcj0i4KezIDAiIG9uaW5wdXQ9InNhdmVQcmljZXNBbmRSZW5kZXIoKSIgY2xhc3M9InctZnVsbCBweC0zIHB5LTIgcm91bmRlZC1sZyBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCBiZy1zbGF0ZS01MCBmb2N1czpiZy13aGl0ZSBmb2N1czpib3JkZXItdGVhbC01MDAgb3V0bGluZS1ub25lIHRleHQtc20iIC8+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdj4KICAgICAgICAgIDxsYWJlbCBjbGFzcz0iYmxvY2sgdGV4dC14cyBmb250LXNlbWlib2xkIHRleHQtZW1lcmFsZC03MDAgbWItMSI+MS41IHJtIOCmpOCmvuCmsDwvbGFiZWw+CiAgICAgICAgICA8aW5wdXQgdHlwZT0ibnVtYmVyIiBpZD0icHJpY2VfMV81IiBtaW49IjAiIHBsYWNlaG9sZGVyPSLgp7MgMCIgb25pbnB1dD0ic2F2ZVByaWNlc0FuZFJlbmRlcigpIiBjbGFzcz0idy1mdWxsIHB4LTMgcHktMiByb3VuZGVkLWxnIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIGJnLXNsYXRlLTUwIGZvY3VzOmJnLXdoaXRlIGZvY3VzOmJvcmRlci1lbWVyYWxkLTUwMCBvdXRsaW5lLW5vbmUgdGV4dC1zbSIgLz4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2PgogICAgICAgICAgPGxhYmVsIGNsYXNzPSJibG9jayB0ZXh0LXhzIGZvbnQtc2VtaWJvbGQgdGV4dC1ibHVlLTcwMCBtYi0xIj4yLjUgcm0g4Kak4Ka+4KawPC9sYWJlbD4KICAgICAgICAgIDxpbnB1dCB0eXBlPSJudW1iZXIiIGlkPSJwcmljZV8yXzUiIG1pbj0iMCIgcGxhY2Vob2xkZXI9IuCnsyAwIiBvbmlucHV0PSJzYXZlUHJpY2VzQW5kUmVuZGVyKCkiIGNsYXNzPSJ3LWZ1bGwgcHgtMyBweS0yIHJvdW5kZWQtbGcgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgYmctc2xhdGUtNTAgZm9jdXM6Ymctd2hpdGUgZm9jdXM6Ym9yZGVyLWJsdWUtNTAwIG91dGxpbmUtbm9uZSB0ZXh0LXNtIiAvPgogICAgICAgIDwvZGl2PgogICAgICAgIDxkaXY+CiAgICAgICAgICA8bGFiZWwgY2xhc3M9ImJsb2NrIHRleHQteHMgZm9udC1zZW1pYm9sZCB0ZXh0LWFtYmVyLTcwMCBtYi0xIj40LjAgcm0g4Kak4Ka+4KawPC9sYWJlbD4KICAgICAgICAgIDxpbnB1dCB0eXBlPSJudW1iZXIiIGlkPSJwcmljZV80XzAiIG1pbj0iMCIgcGxhY2Vob2xkZXI9IuCnsyAwIiBvbmlucHV0PSJzYXZlUHJpY2VzQW5kUmVuZGVyKCkiIGNsYXNzPSJ3LWZ1bGwgcHgtMyBweS0yIHJvdW5kZWQtbGcgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgYmctc2xhdGUtNTAgZm9jdXM6Ymctd2hpdGUgZm9jdXM6Ym9yZGVyLWFtYmVyLTUwMCBvdXRsaW5lLW5vbmUgdGV4dC1zbSIgLz4KICAgICAgICA8L2Rpdj4KICAgICAgPC9kaXY+CiAgICA8L3NlY3Rpb24+CgogICAgPCEtLSBDYWxjdWxhdGlvbiBOb3RlcyAtLT4KICAgIDxzZWN0aW9uIGNsYXNzPSJ0ZXh0LXhzIHRleHQtc2xhdGUtNTAwIHB4LTEgc3BhY2UteS0xIGxlYWRpbmctcmVsYXhlZCI+CiAgICAgIDxwIGNsYXNzPSJmb250LXNlbWlib2xkIHRleHQtc2xhdGUtNjAwIj7gprngpr/gprjgpr7gpqzgp4fgprAg4Kan4Kaw4KaoICjgpobgpqjgp4Hgpq7gpr7gpqjgpr/gppUg4KaX4KecKTo8L3A+CiAgICAgIDx1bCBjbGFzcz0ibGlzdC1kaXNjIHBsLTQgc3BhY2UteS0wLjUiPgogICAgICAgIDxsaT7gpqrgp43gprDgpqTgpr/gpp/gpr8g4Kay4Ka+4KaH4KafIOCmrOCmviDgpqvgp43gpq/gpr7gpqgg4Kaq4Kef4KeH4Kao4KeN4KafICgxLjUgcm0pOiDgppfgp5zgp4cg4KetIOCmruCmv+Cmn+CmvuCmsCAo4Kar4KeH4KacICsg4Kao4Ka/4KaJ4Kaf4KeN4Kaw4Ka+4KayKeClpCDgprDgp4Hgpq7gp4fgprAg4Ka44Ka+4KaH4KacIOCnp+Cnq+CnpiDgprjgp43gppXgp5/gpr7gprAg4Kar4KeB4Kaf4KeH4KawIOCmrOCnh+CmtuCmvyDgprngprLgp4cg4Ka44KeN4Kas4Kef4KaC4KaV4KeN4Kaw4Ka/4Kef4Kat4Ka+4Kas4KeHIOCmleCmv+Cmm+CngeCmn+CmviDgpqzgp4Pgpqbgp43gpqfgpr8g4Kaq4Ka+4Kef4KWkPC9saT4KICAgICAgICA8bGk+4Kaq4KeN4Kaw4Kak4Ka/4Kaf4Ka/IOCmuOCmvuCmp+CmvuCmsOCmoyDgprjgppXgp4fgpp8gKDIuNSBybSk6IOCml+CnnOCnhyDgp64g4Kau4Ka/4Kaf4Ka+4KawICjgpqvgp4fgppwgKyDgpqjgpr/gpongpp/gp43gprDgpr7gprIgKyDgpobgprDgp43gpqXgpr/gpoIp4KWkPC9saT4KICAgICAgICA8bGk+4Kaq4KeN4Kaw4Kak4Ka/4Kaf4Ka/IOCmquCmvuCmk+Cnn+CmvuCmsCDgprjgppXgp4fgpp8gKDIuNSDgpqzgpr4gNC4wIHJtKTog4KaX4Kec4KeHIOCnp+CnqCDgpq7gpr/gpp/gpr7gprAgKOCmq+Cnh+CmnCArIOCmqOCmv+CmieCmn+CnjeCmsOCmvuCmsiArIOCmhuCmsOCnjeCmpeCmv+CmgingpaQ8L2xpPgogICAgICAgIDxsaT7gpo/gprjgpr8g4Kaq4Kef4KeH4Kao4KeN4KafICg0LjAgcm0pOiDgprjgprDgpr7gprjgprDgpr8gREIg4Kas4KeL4Kaw4KeN4KahIOCmpeCnh+CmleCnhyAo4Kam4KeC4Kaw4Kak4KeN4KasIMOXIOCnqSDgpqTgpr7gprA7IOCmpuCnguCmsOCmpOCnjeCmrCDgpqjgpr4g4Kam4Ka/4Kay4KeHIOCml+CnnOCnhyDgp6fgp64g4Kau4Ka/4Kaf4Ka+4KawKeClpDwvbGk+CiAgICAgICAgPGxpPuCmhuCmh+CmquCmv+Cmj+CmuCDgpqrgp5/gp4fgpqjgp43gpp8gKDEuMC8xLjUgcm0pOiDgprbgp4Hgpqfgp4Eg4Kar4KeH4KacIOCmpOCmvuCmsCDgprngpr/gprjgp4fgpqzgp4cg4KaX4Kec4KeHIOCnqiDgpq7gpr/gpp/gpr7gprAg4Kaq4KeN4Kaw4Kak4Ka/IOCmquCnn+Cnh+CmqOCnjeCmn+ClpDwvbGk+CiAgICAgICAgPGxpPkRCIOCmrOCni+CmsOCnjeCmoSDgpqXgp4fgppXgp4cg4Ka44KeB4KaH4Kaa4Kas4KeL4Kaw4KeN4Kah4KeH4KawIOCmruCnh+Cmh+CmqCDgprLgpr7gpofgpqggKDIuNSBybSk6IOCmpuCnguCmsOCmpOCnjeCmrCDDlyDgp6kg4Kak4Ka+4KawICjgpqvgp4fgppwgKyDgpqjgpr/gpongpp/gp43gprDgpr7gprIgKyDgpobgprDgp43gpqXgpr/gpoIp4KWkPC9saT4KICAgICAgPC91bD4KICAgIDwvc2VjdGlvbj4KICA8L21haW4+CgogIDwhLS0gVG9hc3QgTm90aWZpY2F0aW9uIC0tPgogIDxkaXYKICAgIGlkPSJ0b2FzdCIKICAgIGNsYXNzPSJmaXhlZCBib3R0b20tNSBsZWZ0LTEvMiAtdHJhbnNsYXRlLXgtMS8yIGJnLXNsYXRlLTkwMCB0ZXh0LXdoaXRlIHRleHQtc20gZm9udC1tZWRpdW0gcHgtNSBweS0yLjUgcm91bmRlZC1mdWxsIHNoYWRvdy1sZyBvcGFjaXR5LTAgcG9pbnRlci1ldmVudHMtbm9uZSB0cmFuc2xhdGUteS00IHotNTAiCiAgPgogICAg4Ka44Kar4KayIOCmueCnn+Cnh+Cmm+CnhyEKICA8L2Rpdj4KCiAgPHNjcmlwdD4KICAgIC8vIC0tLSBTdGF0ZSAtLS0KICAgIGxldCBjdXJyZW50VW5pdCA9ICdtZXRlcic7IC8vICdtZXRlcicgfCAnZmVldCcKICAgIGxldCBjb2lsU2l6ZU1ldGVycyA9IDkxLjQ0OyAvLyA5MS40NG0gKDEwMCB5YXJkcykgb3IgMTAwbQogICAgbGV0IHNhdmVkUm9vbXMgPSBbXTsKICAgIGNvbnN0IFNUT1JBR0VfS0VZID0gJ2JkX3dpcmVfY2FsY19yb29tc192MSc7CiAgICBjb25zdCBQUklDRV9LRVkgPSAnYmRfd2lyZV9jYWxjX3ByaWNlc192MSc7CgogICAgLy8gQ29udmVydCBFbmdsaXNoIGRpZ2l0cyB0byBCZW5nYWxpIGRpZ2l0cyBmb3IgZGlzcGxheQogICAgY29uc3QgYm5EaWdpdHMgPSBbJ+CnpicsICfgp6cnLCAn4KeoJywgJ+CnqScsICfgp6onLCAn4KerJywgJ+CnrCcsICfgp60nLCAn4KeuJywgJ+CnryddOwogICAgZnVuY3Rpb24gdG9CbihudW0pIHsKICAgICAgcmV0dXJuIFN0cmluZyhudW0pLnJlcGxhY2UoL1xkL2csIChkKSA9PiBibkRpZ2l0c1tkXSk7CiAgICB9CgogICAgZnVuY3Rpb24gZm9ybWF0TnVtKHZhbCwgZGVjaW1hbHMgPSAxKSB7CiAgICAgIGNvbnN0IG4gPSBOdW1iZXIodmFsKSB8fCAwOwogICAgICBjb25zdCBmaXhlZCA9IG4gJSAxID09PSAwID8gbi50b1N0cmluZygpIDogbi50b0ZpeGVkKGRlY2ltYWxzKTsKICAgICAgcmV0dXJuIHRvQm4oZml4ZWQpOwogICAgfQoKICAgIGZ1bmN0aW9uIG1ldGVyc1RvRmVldChtKSB7CiAgICAgIHJldHVybiBtICogMy4yODA4NDsKICAgIH0KCiAgICBmdW5jdGlvbiBmZWV0VG9NZXRlcnMoZnQpIHsKICAgICAgcmV0dXJuIGZ0IC8gMy4yODA4NDsKICAgIH0KCiAgICAvLyBUb2FzdCBmZWVkYmFjawogICAgbGV0IHRvYXN0VGltZXI7CiAgICBmdW5jdGlvbiBzaG93VG9hc3QobXNnKSB7CiAgICAgIGNvbnN0IGVsID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3RvYXN0Jyk7CiAgICAgIGVsLnRleHRDb250ZW50ID0gbXNnOwogICAgICBlbC5jbGFzc0xpc3QucmVtb3ZlKCdvcGFjaXR5LTAnLCAndHJhbnNsYXRlLXktNCcpOwogICAgICBlbC5jbGFzc0xpc3QuYWRkKCdvcGFjaXR5LTEwMCcsICd0cmFuc2xhdGUteS0wJyk7CiAgICAgIGNsZWFyVGltZW91dCh0b2FzdFRpbWVyKTsKICAgICAgdG9hc3RUaW1lciA9IHNldFRpbWVvdXQoKCkgPT4gewogICAgICAgIGVsLmNsYXNzTGlzdC5hZGQoJ29wYWNpdHktMCcsICd0cmFuc2xhdGUteS00Jyk7CiAgICAgICAgZWwuY2xhc3NMaXN0LnJlbW92ZSgnb3BhY2l0eS0xMDAnLCAndHJhbnNsYXRlLXktMCcpOwogICAgICB9LCAyNDAwKTsKICAgIH0KCiAgICAvLyAtLS0gVW5pdCAmIENvaWwgU2VsZWN0b3JzIC0tLQogICAgZnVuY3Rpb24gc2V0VW5pdCh1bml0KSB7CiAgICAgIGN1cnJlbnRVbml0ID0gdW5pdDsKICAgICAgY29uc3QgbUJ0biA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd1bml0TWV0ZXJCdG4nKTsKICAgICAgY29uc3QgZkJ0biA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCd1bml0RmVldEJ0bicpOwogICAgICBjb25zdCBkYkxhYmVsID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2RiRGlzdFVuaXRMYWJlbCcpOwoKICAgICAgaWYgKHVuaXQgPT09ICdtZXRlcicpIHsKICAgICAgICBtQnRuLmNsYXNzTmFtZSA9ICdweS0yIHJvdW5kZWQtbGcgdGV4dC1zbSBmb250LXNlbWlib2xkIHRyYW5zaXRpb24gYmctd2hpdGUgdGV4dC1lbWVyYWxkLTcwMCBzaGFkb3ctc20nOwogICAgICAgIGZCdG4uY2xhc3NOYW1lID0gJ3B5LTIgcm91bmRlZC1sZyB0ZXh0LXNtIGZvbnQtc2VtaWJvbGQgdHJhbnNpdGlvbiB0ZXh0LXNsYXRlLTYwMCBob3Zlcjp0ZXh0LXNsYXRlLTgwMCc7CiAgICAgICAgZGJMYWJlbC50ZXh0Q29udGVudCA9ICfgpq7gpr/gpp/gpr7gprAnOwogICAgICB9IGVsc2UgewogICAgICAgIGZCdG4uY2xhc3NOYW1lID0gJ3B5LTIgcm91bmRlZC1sZyB0ZXh0LXNtIGZvbnQtc2VtaWJvbGQgdHJhbnNpdGlvbiBiZy13aGl0ZSB0ZXh0LWVtZXJhbGQtNzAwIHNoYWRvdy1zbSc7CiAgICAgICAgbUJ0bi5jbGFzc05hbWUgPSAncHktMiByb3VuZGVkLWxnIHRleHQtc20gZm9udC1zZW1pYm9sZCB0cmFuc2l0aW9uIHRleHQtc2xhdGUtNjAwIGhvdmVyOnRleHQtc2xhdGUtODAwJzsKICAgICAgICBkYkxhYmVsLnRleHRDb250ZW50ID0gJ+Cmq+CngeCmnyc7CiAgICAgIH0KICAgICAgY2FsY3VsYXRlQ3VycmVudFJvb20oKTsKICAgICAgcmVuZGVyR3JhbmRUb3RhbCgpOwogICAgICByZW5kZXJTYXZlZFJvb21zKCk7CiAgICB9CgogICAgZnVuY3Rpb24gc2V0Q29pbFNpemUoc2l6ZSkgewogICAgICBjb2lsU2l6ZU1ldGVycyA9IHNpemU7CiAgICAgIGNvbnN0IGI5MSA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjb2lsOTFCdG4nKTsKICAgICAgY29uc3QgYjEwMCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjb2lsMTAwQnRuJyk7CgogICAgICBpZiAoc2l6ZSA9PT0gOTEuNDQpIHsKICAgICAgICBiOTEuY2xhc3NOYW1lID0gJ3B5LTIgcm91bmRlZC1sZyB0ZXh0LXNtIGZvbnQtc2VtaWJvbGQgdHJhbnNpdGlvbiBiZy13aGl0ZSB0ZXh0LWJsdWUtNzAwIHNoYWRvdy1zbSc7CiAgICAgICAgYjEwMC5jbGFzc05hbWUgPSAncHktMiByb3VuZGVkLWxnIHRleHQtc20gZm9udC1zZW1pYm9sZCB0cmFuc2l0aW9uIHRleHQtc2xhdGUtNjAwIGhvdmVyOnRleHQtc2xhdGUtODAwJzsKICAgICAgfSBlbHNlIHsKICAgICAgICBiMTAwLmNsYXNzTmFtZSA9ICdweS0yIHJvdW5kZWQtbGcgdGV4dC1zbSBmb250LXNlbWlib2xkIHRyYW5zaXRpb24gYmctd2hpdGUgdGV4dC1ibHVlLTcwMCBzaGFkb3ctc20nOwogICAgICAgIGI5MS5jbGFzc05hbWUgPSAncHktMiByb3VuZGVkLWxnIHRleHQtc20gZm9udC1zZW1pYm9sZCB0cmFuc2l0aW9uIHRleHQtc2xhdGUtNjAwIGhvdmVyOnRleHQtc2xhdGUtODAwJzsKICAgICAgfQogICAgICBjYWxjdWxhdGVDdXJyZW50Um9vbSgpOwogICAgICByZW5kZXJHcmFuZFRvdGFsKCk7CiAgICB9CgogICAgLy8gLS0tIFN0ZXBwZXIgaGVscGVyIC0tLQogICAgZnVuY3Rpb24gc3RlcChpZCwgZGVsdGEpIHsKICAgICAgY29uc3QgaW5wdXQgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCk7CiAgICAgIGNvbnN0IGN1cnJlbnQgPSBwYXJzZUludChpbnB1dC52YWx1ZSwgMTApIHx8IDA7CiAgICAgIGNvbnN0IG5leHQgPSBNYXRoLm1heCgwLCBjdXJyZW50ICsgZGVsdGEpOwogICAgICBpbnB1dC52YWx1ZSA9IG5leHQ7CiAgICAgIGNhbGN1bGF0ZUN1cnJlbnRSb29tKCk7CiAgICB9CgogICAgLy8gLS0tIENvcmUgQ2FsY3VsYXRpb24gTG9naWMgLS0tCiAgICBmdW5jdGlvbiBjb21wdXRlV2lyZVJlcXVpcmVtZW50cygpIHsKICAgICAgY29uc3Qgcm9vbUFyZWEgPSBNYXRoLm1heCgwLCBwYXJzZUZsb2F0KGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdyb29tQXJlYScpLnZhbHVlKSB8fCAwKTsKICAgICAgY29uc3QgbGlnaHRzID0gTWF0aC5tYXgoMCwgcGFyc2VJbnQoZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2xpZ2h0Q291bnQnKS52YWx1ZSwgMTApIHx8IDApOwogICAgICBjb25zdCBmYW5zID0gTWF0aC5tYXgoMCwgcGFyc2VJbnQoZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2ZhbkNvdW50JykudmFsdWUsIDEwKSB8fCAwKTsKICAgICAgY29uc3Qgc29ja2V0cyA9IE1hdGgubWF4KDAsIHBhcnNlSW50KGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzb2NrZXRDb3VudCcpLnZhbHVlLCAxMCkgfHwgMCk7CiAgICAgIGNvbnN0IHBvd2VyU29ja2V0cyA9IE1hdGgubWF4KDAsIHBhcnNlSW50KGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdwb3dlclNvY2tldENvdW50JykudmFsdWUsIDEwKSB8fCAwKTsKICAgICAgY29uc3QgcG93ZXJTb2NrZXRTaXplID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Bvd2VyU29ja2V0U2l6ZScpLnZhbHVlOyAvLyAnMi41JyB8ICc0LjAnCiAgICAgIGNvbnN0IGFjcyA9IE1hdGgubWF4KDAsIHBhcnNlSW50KGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdhY0NvdW50JykudmFsdWUsIDEwKSB8fCAwKTsKICAgICAgY29uc3QgaXBzID0gTWF0aC5tYXgoMCwgcGFyc2VJbnQoZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2lwc0NvdW50JykudmFsdWUsIDEwKSB8fCAwKTsKICAgICAgY29uc3QgaXBzU2l6ZSA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdpcHNTaXplJykudmFsdWU7IC8vICcxLjAnIHwgJzEuNScKICAgICAgY29uc3QgcmF3RGJEaXN0ID0gTWF0aC5tYXgoMCwgcGFyc2VGbG9hdChkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZGJEaXN0YW5jZScpLnZhbHVlKSB8fCAwKTsKICAgICAgY29uc3QgbWFyZ2luUGVyY2VudCA9IE1hdGgubWF4KDAsIHBhcnNlRmxvYXQoZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ21hcmdpblBlcmNlbnQnKS52YWx1ZSkgfHwgMCk7CgogICAgICAvLyBDb252ZXJ0IERCIGRpc3RhbmNlIHRvIG1ldGVycwogICAgICBjb25zdCBkYkRpc3RNZXRlcnMgPSBjdXJyZW50VW5pdCA9PT0gJ2ZlZXQnID8gZmVldFRvTWV0ZXJzKHJhd0RiRGlzdCkgOiByYXdEYkRpc3Q7CgogICAgICAvLyBBcmVhIGFkanVzdG1lbnQgZmFjdG9yIGZvciBsYXJnZXIgcm9vbXMgKD4gMTUwIHNxIGZ0IGFkZHMgc2xpZ2h0IGV4dHJhIGxlbmd0aCBwZXIgcG9pbnQpCiAgICAgIGNvbnN0IGFyZWFGYWN0b3IgPSByb29tQXJlYSA+IDE1MCA/IE1hdGgubWluKDEuNSwgMSArIChyb29tQXJlYSAtIDE1MCkgLyA1MDApIDogMTsKCiAgICAgIGNvbnN0IGFyZWFIZWxwZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnYXJlYUhlbHBlcicpOwogICAgICBpZiAocm9vbUFyZWEgPiAxNTApIHsKICAgICAgICBhcmVhSGVscGVyLnRleHRDb250ZW50ID0gYOCmrOCnnCDgprDgp4Hgpq7gp4fgprAgKCR7dG9Cbihyb29tQXJlYSl9IOCmrOCmsOCnjeCml+Cmq+CngeCmnykg4Kac4Kao4KeN4KavIOCmpOCmvuCmsOCnh+CmsCDgpqbgp4jgprDgp43gppjgp43gpq8gJHt0b0JuKE1hdGgucm91bmQoKGFyZWFGYWN0b3IgLSAxKSAqIDEwMCkpfSUg4Kas4Ka+4Kec4Ka/4Kef4KeHIOCmueCmv+CmuOCmvuCmrCDgppXgprDgpr4g4Ka54Kef4KeH4Kab4KeH4KWkYDsKICAgICAgfSBlbHNlIHsKICAgICAgICBhcmVhSGVscGVyLnRleHRDb250ZW50ID0gJ+CmrOCnnCDgprDgp4Hgpq4g4Ka54Kay4KeHIOCmpOCmvuCmsOCnh+CmsCDgppfgp5wg4Kam4KeC4Kaw4Kak4KeN4KasIOCmuOCnjeCmrOCnn+CmguCmleCnjeCmsOCmv+Cnn+CmreCmvuCmrOCnhyDgpo/gppXgpp/gp4Eg4Kas4Ka+4Kec4Ka/4Kef4KeHIOCmp+CmsOCmviDgprngpqzgp4fgpaQnOwogICAgICB9CgogICAgICAvLyBCYXNlIHdpcmUgbGVuZ3RocyBpbiBtZXRlcnMgKGJlZm9yZSBtYXJnaW4pCiAgICAgIGxldCB3MV81ID0gKGxpZ2h0cyAqIDcgKyBmYW5zICogNy41KSAqIGFyZWFGYWN0b3I7IC8vIFBoYXNlICsgTmV1dHJhbAogICAgICBsZXQgdzJfNSA9IChzb2NrZXRzICogOCkgKiBhcmVhRmFjdG9yOyAvLyBQaGFzZSArIE5ldXRyYWwgKyBFYXJ0aGluZwogICAgICBsZXQgdzRfMCA9IDA7CiAgICAgIGxldCB3SXBzID0gaXBzICogNCAqIGFyZWFGYWN0b3I7IC8vIFBoYXNlIG9ubHkKCiAgICAgIC8vIE1haW4gREIgbGluZSB0byBzd2l0Y2hib2FyZCAoUGhhc2UgKyBOZXV0cmFsICsgRWFydGhpbmcgPSAzIHdpcmVzKQogICAgICBpZiAoZGJEaXN0TWV0ZXJzID4gMCkgewogICAgICAgIHcyXzUgKz0gZGJEaXN0TWV0ZXJzICogMzsKICAgICAgfQoKICAgICAgLy8gUG93ZXIgU29ja2V0CiAgICAgIGlmIChwb3dlclNvY2tldHMgPiAwKSB7CiAgICAgICAgY29uc3QgcExlbiA9IHBvd2VyU29ja2V0cyAqIDEyICogYXJlYUZhY3RvcjsKICAgICAgICBpZiAocG93ZXJTb2NrZXRTaXplID09PSAnNC4wJykgewogICAgICAgICAgdzRfMCArPSBwTGVuOwogICAgICAgIH0gZWxzZSB7CiAgICAgICAgICB3Ml81ICs9IHBMZW47CiAgICAgICAgfQogICAgICB9CgogICAgICAvLyBBQyBQb2ludCAoRGlyZWN0IGZyb20gREI6IGRpc3RhbmNlICogMywgZGVmYXVsdCAxOG0gcGVyIEFDIGlmIGRpc3RhbmNlIG5vdCBnaXZlbikKICAgICAgaWYgKGFjcyA+IDApIHsKICAgICAgICBjb25zdCBwZXJBY0Rpc3QgPSBkYkRpc3RNZXRlcnMgPiAwID8gZGJEaXN0TWV0ZXJzICogMyArIDQgOiAxODsKICAgICAgICB3NF8wICs9IGFjcyAqIHBlckFjRGlzdDsKICAgICAgfQoKICAgICAgLy8gQXBwbHkgd2FzdGFnZSAvIGpvaW50IG1hcmdpbgogICAgICBjb25zdCBtdWx0ID0gMSArIG1hcmdpblBlcmNlbnQgLyAxMDA7CiAgICAgIHcxXzUgKj0gbXVsdDsKICAgICAgdzJfNSAqPSBtdWx0OwogICAgICB3NF8wICo9IG11bHQ7CiAgICAgIHdJcHMgKj0gbXVsdDsKCiAgICAgIHJldHVybiB7CiAgICAgICAgdzFfNSwKICAgICAgICB3Ml81LAogICAgICAgIHc0XzAsCiAgICAgICAgd0lwcywKICAgICAgICBpcHNTaXplLAogICAgICAgIHBvd2VyU29ja2V0U2l6ZSwKICAgICAgICBtZXRhOiB7CiAgICAgICAgICByb29tQXJlYSwKICAgICAgICAgIGxpZ2h0cywKICAgICAgICAgIGZhbnMsCiAgICAgICAgICBzb2NrZXRzLAogICAgICAgICAgcG93ZXJTb2NrZXRzLAogICAgICAgICAgYWNzLAogICAgICAgICAgaXBzLAogICAgICAgICAgZGJEaXN0TWV0ZXJzLAogICAgICAgICAgbWFyZ2luUGVyY2VudCwKICAgICAgICB9LAogICAgICB9OwogICAgfQoKICAgIGZ1bmN0aW9uIGNhbGN1bGF0ZUN1cnJlbnRSb29tKCkgewogICAgICBjb25zdCByZXMgPSBjb21wdXRlV2lyZVJlcXVpcmVtZW50cygpOwogICAgICBjb25zdCB0b3RhbE0gPSByZXMudzFfNSArIHJlcy53Ml81ICsgcmVzLnc0XzAgKyByZXMud0lwczsKICAgICAgY29uc3QgdG90YWxEaXNwbGF5ID0KICAgICAgICBjdXJyZW50VW5pdCA9PT0gJ2ZlZXQnCiAgICAgICAgICA/IGAke2Zvcm1hdE51bShtZXRlcnNUb0ZlZXQodG90YWxNKSl9IOCmq+CngeCmn2AKICAgICAgICAgIDogYCR7Zm9ybWF0TnVtKHRvdGFsTSl9IOCmruCmv+Cmn+CmvuCmsGA7CgogICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnY3VycmVudFJvb21Ub3RhbEJhZGdlJykudGV4dENvbnRlbnQgPSBg4Kau4KeL4KafOiAke3RvdGFsRGlzcGxheX1gOwoKICAgICAgY29uc3QgaXRlbXMgPSBbCiAgICAgICAgeyBsYWJlbDogYElQUyAoJHtyZXMuaXBzU2l6ZX0gcm0pYCwgdmFsOiByZXMud0lwcywgY29sb3I6ICd0ZXh0LXRlYWwtNzAwJywgYmc6ICdiZy10ZWFsLTUwIGJvcmRlci10ZWFsLTEwMCcgfSwKICAgICAgICB7IGxhYmVsOiAnMS41IHJtJywgdmFsOiByZXMudzFfNSwgY29sb3I6ICd0ZXh0LWVtZXJhbGQtNzAwJywgYmc6ICdiZy1lbWVyYWxkLTUwIGJvcmRlci1lbWVyYWxkLTEwMCcgfSwKICAgICAgICB7IGxhYmVsOiAnMi41IHJtJywgdmFsOiByZXMudzJfNSwgY29sb3I6ICd0ZXh0LWJsdWUtNzAwJywgYmc6ICdiZy1ibHVlLTUwIGJvcmRlci1ibHVlLTEwMCcgfSwKICAgICAgICB7IGxhYmVsOiAnNC4wIHJtJywgdmFsOiByZXMudzRfMCwgY29sb3I6ICd0ZXh0LWFtYmVyLTcwMCcsIGJnOiAnYmctYW1iZXItNTAgYm9yZGVyLWFtYmVyLTEwMCcgfSwKICAgICAgXTsKCiAgICAgIGNvbnN0IGNvbnRhaW5lciA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjdXJyZW50Um9vbVJlc3VsdHMnKTsKICAgICAgY29udGFpbmVyLmlubmVySFRNTCA9IGl0ZW1zCiAgICAgICAgLm1hcCgoaXQpID0+IHsKICAgICAgICAgIGNvbnN0IHByaW1hcnkgPQogICAgICAgICAgICBjdXJyZW50VW5pdCA9PT0gJ2ZlZXQnCiAgICAgICAgICAgICAgPyBgJHtmb3JtYXROdW0obWV0ZXJzVG9GZWV0KGl0LnZhbCkpfSDgpqvgp4Hgpp9gCiAgICAgICAgICAgICAgOiBgJHtmb3JtYXROdW0oaXQudmFsKX0g4Kau4Ka/LmA7CiAgICAgICAgICBjb25zdCBzZWNvbmRhcnkgPQogICAgICAgICAgICBjdXJyZW50VW5pdCA9PT0gJ2ZlZXQnCiAgICAgICAgICAgICAgPyBgJHtmb3JtYXROdW0oaXQudmFsKX0g4Kau4Ka/LmAKICAgICAgICAgICAgICA6IGAke2Zvcm1hdE51bShtZXRlcnNUb0ZlZXQoaXQudmFsKSl9IOCmq+CngeCmn2A7CiAgICAgICAgICByZXR1cm4gYAogICAgICAgICAgICA8ZGl2IGNsYXNzPSJyb3VuZGVkLWxnIGJvcmRlciBwLTIgJHtpdC5iZ30iPgogICAgICAgICAgICAgIDxwIGNsYXNzPSJ0ZXh0LVsxMXB4XSBmb250LXNlbWlib2xkICR7aXQuY29sb3J9Ij4ke2l0LmxhYmVsfTwvcD4KICAgICAgICAgICAgICA8cCBjbGFzcz0idGV4dC1zbSBmb250LWJvbGQgdGV4dC1zbGF0ZS04MDAiPiR7cHJpbWFyeX08L3A+CiAgICAgICAgICAgICAgPHAgY2xhc3M9InRleHQtWzEwcHhdIHRleHQtc2xhdGUtNTAwIj4ke3NlY29uZGFyeX08L3A+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgYDsKICAgICAgICB9KQogICAgICAgIC5qb2luKCcnKTsKICAgIH0KCiAgICAvLyAtLS0gTXVsdGktUm9vbSBNYW5hZ2VtZW50IC0tLQogICAgZnVuY3Rpb24gYWRkUm9vbSgpIHsKICAgICAgY29uc3QgcmVzID0gY29tcHV0ZVdpcmVSZXF1aXJlbWVudHMoKTsKICAgICAgY29uc3QgdG90YWxNID0gcmVzLncxXzUgKyByZXMudzJfNSArIHJlcy53NF8wICsgcmVzLndJcHM7CiAgICAgIGlmICh0b3RhbE0gPD0gMCkgewogICAgICAgIHNob3dUb2FzdCgn4KaF4Kao4KeB4KaX4KeN4Kaw4Ka5IOCmleCmsOCnhyDgpoXgpqjgp43gpqTgpqQg4Ken4Kaf4Ka/IOCmquCnn+Cnh+CmqOCnjeCmnyDgpqzgpr4g4Kam4KeC4Kaw4Kak4KeN4KasIOCmpuCmv+CmqCEnKTsKICAgICAgICByZXR1cm47CiAgICAgIH0KCiAgICAgIGNvbnN0IG5hbWVJbnB1dCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdyb29tTmFtZScpOwogICAgICBjb25zdCByb29tTmFtZSA9IG5hbWVJbnB1dC52YWx1ZS50cmltKCkgfHwgYOCmsOCngeCmriAke3RvQm4oc2F2ZWRSb29tcy5sZW5ndGggKyAxKX1gOwoKICAgICAgY29uc3Qgcm9vbUVudHJ5ID0gewogICAgICAgIGlkOiBEYXRlLm5vdygpLAogICAgICAgIG5hbWU6IHJvb21OYW1lLAogICAgICAgIHcxXzU6IHJlcy53MV81LAogICAgICAgIHcyXzU6IHJlcy53Ml81LAogICAgICAgIHc0XzA6IHJlcy53NF8wLAogICAgICAgIHdJcHM6IHJlcy53SXBzLAogICAgICAgIGlwc1NpemU6IHJlcy5pcHNTaXplLAogICAgICAgIG1ldGE6IHJlcy5tZXRhLAogICAgICB9OwoKICAgICAgc2F2ZWRSb29tcy5wdXNoKHJvb21FbnRyeSk7CiAgICAgIHNhdmVSb29tc1RvU3RvcmFnZSgpOwogICAgICByZW5kZXJTYXZlZFJvb21zKCk7CiAgICAgIHJlbmRlckdyYW5kVG90YWwoKTsKICAgICAgcmVzZXRGb3JtKGZhbHNlKTsKICAgICAgc2hvd1RvYXN0KGAiJHtyb29tTmFtZX0iIOCmr+Cni+CmlyDgppXgprDgpr4g4Ka54Kef4KeH4Kab4KeHIWApOwogICAgfQoKICAgIGZ1bmN0aW9uIGRlbGV0ZVJvb20oaWQpIHsKICAgICAgc2F2ZWRSb29tcyA9IHNhdmVkUm9vbXMuZmlsdGVyKChyKSA9PiByLmlkICE9PSBpZCk7CiAgICAgIHNhdmVSb29tc1RvU3RvcmFnZSgpOwogICAgICByZW5kZXJTYXZlZFJvb21zKCk7CiAgICAgIHJlbmRlckdyYW5kVG90YWwoKTsKICAgICAgc2hvd1RvYXN0KCfgprDgp4Hgpq7gpp/gpr8g4Kau4KeB4Kab4KeHIOCmq+Cnh+CmsuCmviDgprngp5/gp4fgppvgp4fgpaQnKTsKICAgIH0KCiAgICBmdW5jdGlvbiBjbGVhckFsbFJvb21zKCkgewogICAgICBzYXZlZFJvb21zID0gW107CiAgICAgIHNhdmVSb29tc1RvU3RvcmFnZSgpOwogICAgICByZW5kZXJTYXZlZFJvb21zKCk7CiAgICAgIHJlbmRlckdyYW5kVG90YWwoKTsKICAgICAgc2hvd1RvYXN0KCfgprjgpqzgppfgp4HgprLgp4sg4Kaw4KeB4KauIOCmruCngeCmm+CnhyDgpqvgp4fgprLgpr4g4Ka54Kef4KeH4Kab4KeH4KWkJyk7CiAgICB9CgogICAgZnVuY3Rpb24gcmVzZXRGb3JtKG5vdGlmeSA9IHRydWUpIHsKICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Jvb21OYW1lJykudmFsdWUgPSAnJzsKICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3Jvb21BcmVhJykudmFsdWUgPSAnJzsKICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2xpZ2h0Q291bnQnKS52YWx1ZSA9ICcwJzsKICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2ZhbkNvdW50JykudmFsdWUgPSAnMCc7CiAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzb2NrZXRDb3VudCcpLnZhbHVlID0gJzAnOwogICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncG93ZXJTb2NrZXRDb3VudCcpLnZhbHVlID0gJzAnOwogICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnYWNDb3VudCcpLnZhbHVlID0gJzAnOwogICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnaXBzQ291bnQnKS52YWx1ZSA9ICcwJzsKICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2RiRGlzdGFuY2UnKS52YWx1ZSA9ICcwJzsKICAgICAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ21hcmdpblBlcmNlbnQnKS52YWx1ZSA9ICcxMCc7CiAgICAgIGNhbGN1bGF0ZUN1cnJlbnRSb29tKCk7CiAgICAgIGlmIChub3RpZnkpIHNob3dUb2FzdCgn4Kar4Kaw4KeN4KauIOCmsOCmv+CmuOCnh+CmnyDgppXgprDgpr4g4Ka54Kef4KeH4Kab4KeH4KWkJyk7CiAgICB9CgogICAgZnVuY3Rpb24gcmVuZGVyU2F2ZWRSb29tcygpIHsKICAgICAgY29uc3QgbGlzdCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzYXZlZFJvb21zTGlzdCcpOwogICAgICBjb25zdCBjb3VudEVsID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3NhdmVkUm9vbXNDb3VudCcpOwogICAgICBjb25zdCBjbGVhckJ0biA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdjbGVhckFsbEJ0bicpOwoKICAgICAgY291bnRFbC50ZXh0Q29udGVudCA9IHRvQm4oc2F2ZWRSb29tcy5sZW5ndGgpOwogICAgICBpZiAoc2F2ZWRSb29tcy5sZW5ndGggPT09IDApIHsKICAgICAgICBjbGVhckJ0bi5jbGFzc0xpc3QuYWRkKCdoaWRkZW4nKTsKICAgICAgICBsaXN0LmlubmVySFRNTCA9IGAKICAgICAgICAgIDxkaXYgY2xhc3M9InRleHQtY2VudGVyIHB5LTYgdGV4dC1zbGF0ZS00MDAgdGV4dC1zbSBiZy1zbGF0ZS01MCByb3VuZGVkLXhsIGJvcmRlciBib3JkZXItZGFzaGVkIGJvcmRlci1zbGF0ZS0yMDAiPgogICAgICAgICAgICDgpo/gppbgpqjgp4sg4KaV4KeL4Kao4KeLIOCmsOCngeCmriDgpq/gp4vgppcg4KaV4Kaw4Ka+IOCmueCnn+CmqOCmv+ClpCDgpongpqrgprDgp4cg4Kaq4Kef4KeH4Kao4KeN4KafIOCmpuCmv+Cnn+CnhyA8c3Ryb25nPiLgprDgp4Hgpq4g4Ka54Ka/4Ka44KeH4Kas4KeHIOCmr+Cni+CmlyDgppXgprDgp4HgpqgiPC9zdHJvbmc+IOCmrOCmvuCmn+CmqOCnhyDgppXgp43gprLgpr/gppUg4KaV4Kaw4KeB4Kao4KWkCiAgICAgICAgICA8L2Rpdj4KICAgICAgICBgOwogICAgICAgIHJldHVybjsKICAgICAgfQoKICAgICAgY2xlYXJCdG4uY2xhc3NMaXN0LnJlbW92ZSgnaGlkZGVuJyk7CiAgICAgIGxpc3QuaW5uZXJIVE1MID0gc2F2ZWRSb29tcwogICAgICAgIC5tYXAoKHJvb20pID0+IHsKICAgICAgICAgIGNvbnN0IHRvdGFsTSA9IHJvb20udzFfNSArIHJvb20udzJfNSArIHJvb20udzRfMCArIHJvb20ud0lwczsKICAgICAgICAgIGNvbnN0IHBhcnRzID0gW107CiAgICAgICAgICBpZiAocm9vbS5tZXRhLmxpZ2h0cyA+IDApIHBhcnRzLnB1c2goYOCmsuCmvuCmh+CmnzogJHt0b0JuKHJvb20ubWV0YS5saWdodHMpfWApOwogICAgICAgICAgaWYgKHJvb20ubWV0YS5mYW5zID4gMCkgcGFydHMucHVzaChg4Kar4KeN4Kav4Ka+4KaoOiAke3RvQm4ocm9vbS5tZXRhLmZhbnMpfWApOwogICAgICAgICAgaWYgKHJvb20ubWV0YS5zb2NrZXRzID4gMCkgcGFydHMucHVzaChg4Ka44KaV4KeH4KafOiAke3RvQm4ocm9vbS5tZXRhLnNvY2tldHMpfWApOwogICAgICAgICAgaWYgKHJvb20ubWV0YS5wb3dlclNvY2tldHMgPiAwKSBwYXJ0cy5wdXNoKGDgpqrgpr7gppPgp5/gpr7gprA6ICR7dG9Cbihyb29tLm1ldGEucG93ZXJTb2NrZXRzKX1gKTsKICAgICAgICAgIGlmIChyb29tLm1ldGEuYWNzID4gMCkgcGFydHMucHVzaChg4KaP4Ka44Ka/OiAke3RvQm4ocm9vbS5tZXRhLmFjcyl9YCk7CiAgICAgICAgICBpZiAocm9vbS5tZXRhLmlwcyA+IDApIHBhcnRzLnB1c2goYElQUzogJHt0b0JuKHJvb20ubWV0YS5pcHMpfWApOwoKICAgICAgICAgIGNvbnN0IHdpcmVTdW1tYXJ5ID0gW107CiAgICAgICAgICBpZiAocm9vbS53SXBzID4gMCkgd2lyZVN1bW1hcnkucHVzaChgSVBTOiAke2Zvcm1hdE51bShyb29tLndJcHMpfSDgpq7gpr8uYCk7CiAgICAgICAgICBpZiAocm9vbS53MV81ID4gMCkgd2lyZVN1bW1hcnkucHVzaChgMS41cm06ICR7Zm9ybWF0TnVtKHJvb20udzFfNSl9IOCmruCmvy5gKTsKICAgICAgICAgIGlmIChyb29tLncyXzUgPiAwKSB3aXJlU3VtbWFyeS5wdXNoKGAyLjVybTogJHtmb3JtYXROdW0ocm9vbS53Ml81KX0g4Kau4Ka/LmApOwogICAgICAgICAgaWYgKHJvb20udzRfMCA+IDApIHdpcmVTdW1tYXJ5LnB1c2goYDQuMHJtOiAke2Zvcm1hdE51bShyb29tLnc0XzApfSDgpq7gpr8uYCk7CgogICAgICAgICAgcmV0dXJuIGAKICAgICAgICAgICAgPGRpdiBjbGFzcz0icC0zLjUgcm91bmRlZC14bCBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCBiZy1zbGF0ZS01MCBmbGV4IGl0ZW1zLXN0YXJ0IGp1c3RpZnktYmV0d2VlbiBnYXAtMyI+CiAgICAgICAgICAgICAgPGRpdiBjbGFzcz0ic3BhY2UteS0xIj4KICAgICAgICAgICAgICAgIDxkaXYgY2xhc3M9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0yIGZsZXgtd3JhcCI+CiAgICAgICAgICAgICAgICAgIDxoNCBjbGFzcz0iZm9udC1ib2xkIHRleHQtc2xhdGUtODAwIHRleHQtc20iPiR7cm9vbS5uYW1lfTwvaDQ+CiAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzPSJ0ZXh0LVsxMXB4XSBiZy13aGl0ZSBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCB0ZXh0LXNsYXRlLTYwMCBweC0yIHB5LTAuNSByb3VuZGVkLWZ1bGwiPgogICAgICAgICAgICAgICAgICAgIOCmruCni+CmnyAke2Zvcm1hdE51bSh0b3RhbE0pfSDgpq7gpr8uICgke2Zvcm1hdE51bShtZXRlcnNUb0ZlZXQodG90YWxNKSl9IOCmq+CngeCmnykKICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgICA8cCBjbGFzcz0idGV4dC1bMTFweF0gdGV4dC1zbGF0ZS01MDAiPiR7cGFydHMuam9pbignIOKAoiAnKSB8fCAn4Kau4KeH4KaH4KaoIOCmsuCmvuCmh+CmqCd9PC9wPgogICAgICAgICAgICAgICAgPHAgY2xhc3M9InRleHQteHMgZm9udC1tZWRpdW0gdGV4dC1lbWVyYWxkLTcwMCI+JHt3aXJlU3VtbWFyeS5qb2luKCcgfCAnKX08L3A+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICAgICAgdHlwZT0iYnV0dG9uIgogICAgICAgICAgICAgICAgb25jbGljaz0iZGVsZXRlUm9vbSgke3Jvb20uaWR9KSIKICAgICAgICAgICAgICAgIHRpdGxlPSLgpq7gp4Hgppvgp4HgpqgiCiAgICAgICAgICAgICAgICBjbGFzcz0idGV4dC1zbGF0ZS00MDAgaG92ZXI6dGV4dC1yb3NlLTYwMCBwLTEuNSByb3VuZGVkLWxnIGhvdmVyOmJnLXJvc2UtNTAgdHJhbnNpdGlvbiIKICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICA8c3ZnIGNsYXNzPSJ3LTQgaC00IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiB2aWV3Qm94PSIwIDAgMjQgMjQiPgogICAgICAgICAgICAgICAgICA8cGF0aCBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik0xOSA3bC0uODY3IDEyLjE0MkEyIDIgMCAwMTE2LjEzOCAyMUg3Ljg2MmEyIDIgMCAwMS0xLjk5NS0xLjg1OEw1IDdtNSA0djZtNC02djZtMS0xMFY0YTEgMSAwIDAwLTEtMWgtNGExIDEgMCAwMC0xIDF2M000IDdoMTYiIC8+CiAgICAgICAgICAgICAgICA8L3N2Zz4KICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICBgOwogICAgICAgIH0pCiAgICAgICAgLmpvaW4oJycpOwogICAgfQoKICAgIGZ1bmN0aW9uIGdldEdyYW5kVG90YWxzKCkgewogICAgICAvLyBJZiByb29tcyBhcmUgc2F2ZWQsIHN1bSBzYXZlZCByb29tczsgb3RoZXJ3aXNlIHNob3cgY3VycmVudCBsaXZlIGZvcm0gdmFsdWVzIGFzIHByZXZpZXcKICAgICAgaWYgKHNhdmVkUm9vbXMubGVuZ3RoID4gMCkgewogICAgICAgIHJldHVybiBzYXZlZFJvb21zLnJlZHVjZSgKICAgICAgICAgIChhY2MsIHIpID0+IHsKICAgICAgICAgICAgYWNjLncxXzUgKz0gci53MV81OwogICAgICAgICAgICBhY2MudzJfNSArPSByLncyXzU7CiAgICAgICAgICAgIGFjYy53NF8wICs9IHIudzRfMDsKICAgICAgICAgICAgYWNjLndJcHMgKz0gci53SXBzOwogICAgICAgICAgICByZXR1cm4gYWNjOwogICAgICAgICAgfSwKICAgICAgICAgIHsgdzFfNTogMCwgdzJfNTogMCwgdzRfMDogMCwgd0lwczogMCB9CiAgICAgICAgKTsKICAgICAgfQogICAgICByZXR1cm4geyB3MV81OiAwLCB3Ml81OiAwLCB3NF8wOiAwLCB3SXBzOiAwIH07CiAgICB9CgogICAgZnVuY3Rpb24gcmVuZGVyR3JhbmRUb3RhbCgpIHsKICAgICAgY29uc3QgdG90YWxzID0gZ2V0R3JhbmRUb3RhbHMoKTsKICAgICAgY29uc3QgcHJpY2VNb2RlID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3ByaWNlTW9kZScpLnZhbHVlOwoKICAgICAgY29uc3QgcElwcyA9IHBhcnNlRmxvYXQoZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3ByaWNlX2lwcycpLnZhbHVlKSB8fCAwOwogICAgICBjb25zdCBwMV81ID0gcGFyc2VGbG9hdChkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncHJpY2VfMV81JykudmFsdWUpIHx8IDA7CiAgICAgIGNvbnN0IHAyXzUgPSBwYXJzZUZsb2F0KGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdwcmljZV8yXzUnKS52YWx1ZSkgfHwgMDsKICAgICAgY29uc3QgcDRfMCA9IHBhcnNlRmxvYXQoZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3ByaWNlXzRfMCcpLnZhbHVlKSB8fCAwOwoKICAgICAgY29uc3Qgcm93cyA9IFsKICAgICAgICB7IGtleTogJ2lwcycsIGxhYmVsOiAn4KaG4KaH4Kaq4Ka/4KaP4Ka4IOCmpOCmvuCmsCAoMS4wLzEuNSBybSknLCBtOiB0b3RhbHMud0lwcywgcHJpY2U6IHBJcHMsIGFjY2VudDogJ2JvcmRlci1sLXRlYWwtNTAwJywgYmFkZ2U6ICd0ZXh0LXRlYWwtNzAwIGJnLXRlYWwtNTAnIH0sCiAgICAgICAgeyBrZXk6ICcxXzUnLCBsYWJlbDogJzEuNSBybSAo4Kay4Ka+4KaH4KafL+Cmq+CnjeCmr+CmvuCmqCknLCBtOiB0b3RhbHMudzFfNSwgcHJpY2U6IHAxXzUsIGFjY2VudDogJ2JvcmRlci1sLWVtZXJhbGQtNTAwJywgYmFkZ2U6ICd0ZXh0LWVtZXJhbGQtNzAwIGJnLWVtZXJhbGQtNTAnIH0sCiAgICAgICAgeyBrZXk6ICcyXzUnLCBsYWJlbDogJzIuNSBybSAo4Ka44KaV4KeH4KafL+CmruCnh+Cmh+CmqCknLCBtOiB0b3RhbHMudzJfNSwgcHJpY2U6IHAyXzUsIGFjY2VudDogJ2JvcmRlci1sLWJsdWUtNTAwJywgYmFkZ2U6ICd0ZXh0LWJsdWUtNzAwIGJnLWJsdWUtNTAnIH0sCiAgICAgICAgeyBrZXk6ICc0XzAnLCBsYWJlbDogJzQuMCBybSAo4KaP4Ka44Ka/L+CmquCmvuCmk+Cnn+CmvuCmsCknLCBtOiB0b3RhbHMudzRfMCwgcHJpY2U6IHA0XzAsIGFjY2VudDogJ2JvcmRlci1sLWFtYmVyLTUwMCcsIGJhZGdlOiAndGV4dC1hbWJlci03MDAgYmctYW1iZXItNTAnIH0sCiAgICAgIF07CgogICAgICBsZXQgdG90YWxDb3N0ID0gMDsKICAgICAgY29uc3QgZ3JpZCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdncmFuZFRvdGFsR3JpZCcpOwogICAgICBncmlkLmlubmVySFRNTCA9IHJvd3MKICAgICAgICAubWFwKChyKSA9PiB7CiAgICAgICAgICBjb25zdCBmdCA9IG1ldGVyc1RvRmVldChyLm0pOwogICAgICAgICAgY29uc3QgY29pbHMgPSByLm0gLyBjb2lsU2l6ZU1ldGVyczsKICAgICAgICAgIGNvbnN0IGNvc3QgPSBwcmljZU1vZGUgPT09ICdjb2lsJyA/IGNvaWxzICogci5wcmljZSA6IHIubSAqIHIucHJpY2U7CiAgICAgICAgICB0b3RhbENvc3QgKz0gY29zdDsKCiAgICAgICAgICByZXR1cm4gYAogICAgICAgICAgICA8ZGl2IGNsYXNzPSJyb3VuZGVkLXhsIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIGJvcmRlci1sLTQgJHtyLmFjY2VudH0gYmctd2hpdGUgcC0zLjUgZmxleCBmbGV4LWNvbCBqdXN0aWZ5LWJldHdlZW4gZ2FwLTIiPgogICAgICAgICAgICAgIDxkaXYgY2xhc3M9ImZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBnYXAtMiI+CiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzcz0idGV4dC14cyBmb250LWJvbGQgdGV4dC1zbGF0ZS03MDAiPiR7ci5sYWJlbH08L3NwYW4+CiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzcz0idGV4dC1bMTFweF0gZm9udC1zZW1pYm9sZCBweC0yIHB5LTAuNSByb3VuZGVkLWZ1bGwgJHtyLmJhZGdlfSI+CiAgICAgICAgICAgICAgICAgICR7Zm9ybWF0TnVtKGNvaWxzLCAyKX0g4KaV4Kef4KeH4KayCiAgICAgICAgICAgICAgICA8L3NwYW4+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPGRpdiBjbGFzcz0iZmxleCBpdGVtcy1iYXNlbGluZSBqdXN0aWZ5LWJldHdlZW4iPgogICAgICAgICAgICAgICAgPGRpdj4KICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3M9InRleHQtbGcgZm9udC1ib2xkIHRleHQtc2xhdGUtOTAwIj4ke2Zvcm1hdE51bShyLm0pfSDgpq7gpr8uPC9zcGFuPgogICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzcz0idGV4dC14cyB0ZXh0LXNsYXRlLTUwMCBtbC0xIj4oJHtmb3JtYXROdW0oZnQpfSDgpqvgp4Hgpp8pPC9zcGFuPgogICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgICAkewogICAgICAgICAgICAgICAgICByLnByaWNlID4gMAogICAgICAgICAgICAgICAgICAgID8gYDxzcGFuIGNsYXNzPSJ0ZXh0LXhzIGZvbnQtYm9sZCB0ZXh0LXNsYXRlLTcwMCI+4KezICR7Zm9ybWF0TnVtKE1hdGgucm91bmQoY29zdCksIDApfTwvc3Bhbj5gCiAgICAgICAgICAgICAgICAgICAgOiAnJwogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIGA7CiAgICAgICAgfSkKICAgICAgICAuam9pbignJyk7CgogICAgICBjb25zdCBzdW1NID0gdG90YWxzLncxXzUgKyB0b3RhbHMudzJfNSArIHRvdGFscy53NF8wICsgdG90YWxzLndJcHM7CiAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdncmFuZFRvdGFsTGVuZ3RoJykudGV4dENvbnRlbnQgPSBgJHtmb3JtYXROdW0oc3VtTSl9IOCmruCmv+Cmn+CmvuCmsCAoJHtmb3JtYXROdW0obWV0ZXJzVG9GZWV0KHN1bU0pKX0g4Kar4KeB4KafKWA7CiAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdncmFuZFRvdGFsQ29zdCcpLnRleHRDb250ZW50ID0gYOCnsyAke2Zvcm1hdE51bShNYXRoLnJvdW5kKHRvdGFsQ29zdCksIDApfWA7CiAgICB9CgogICAgLy8gLS0tIENvcHkgU3VtbWFyeSB0byBDbGlwYm9hcmQgLS0tCiAgICBmdW5jdGlvbiBjb3B5U3VtbWFyeSgpIHsKICAgICAgY29uc3QgdG90YWxzID0gZ2V0R3JhbmRUb3RhbHMoKTsKICAgICAgY29uc3Qgc3VtTSA9IHRvdGFscy53MV81ICsgdG90YWxzLncyXzUgKyB0b3RhbHMudzRfMCArIHRvdGFscy53SXBzOwogICAgICBpZiAoc3VtTSA8PSAwKSB7CiAgICAgICAgc2hvd1RvYXN0KCfgppXgpqrgpr8g4KaV4Kaw4Ka+4KawIOCmnOCmqOCnjeCmryDgpobgppfgp4cg4KaF4Kao4KeN4Kak4KakIOCmj+CmleCmn+CmvyDgprDgp4Hgpq4g4Kav4KeL4KaXIOCmleCmsOCngeCmqOClpCcpOwogICAgICAgIHJldHVybjsKICAgICAgfQoKICAgICAgY29uc3QgY29pbExhYmVsID0gY29pbFNpemVNZXRlcnMgPT09IDkxLjQ0ID8gJ+Cnr+CnpyDgpq7gpr8uICjgp6fgp6bgp6Yg4KaX4KacKScgOiAn4Ken4Kem4KemIOCmruCmvy4nOwogICAgICBjb25zdCBjb3N0VGV4dCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdncmFuZFRvdGFsQ29zdCcpLnRleHRDb250ZW50OwoKICAgICAgbGV0IHRleHQgPSBg4pqhIOCmpOCmvuCmsOCnh+CmsCDgprngpr/gprjgpr7gpqwgKFdpcmUgQ2FsY3VsYXRvcilcbmA7CiAgICAgIHRleHQgKz0gYOCmleCnn+Cnh+CmsiDgprjgpr7gpofgppw6ICR7Y29pbExhYmVsfVxuYDsKICAgICAgdGV4dCArPSBg4Kau4KeL4KafIOCmsOCngeCmrjogJHt0b0JuKHNhdmVkUm9vbXMubGVuZ3RoKX3gpp/gpr9cbmA7CiAgICAgIHRleHQgKz0gYC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLVxuYDsKICAgICAgdGV4dCArPSBg4oCiIDEuNSBybTogJHtmb3JtYXROdW0odG90YWxzLncxXzUpfSDgpq7gpr/gpp/gpr7gprAgKCR7Zm9ybWF0TnVtKG1ldGVyc1RvRmVldCh0b3RhbHMudzFfNSkpfSDgpqvgp4Hgpp8pIOKAlCAke2Zvcm1hdE51bSh0b3RhbHMudzFfNSAvIGNvaWxTaXplTWV0ZXJzLCAyKX0g4KaV4Kef4KeH4KayXG5gOwogICAgICB0ZXh0ICs9IGDigKIgMi41IHJtOiAke2Zvcm1hdE51bSh0b3RhbHMudzJfNSl9IOCmruCmv+Cmn+CmvuCmsCAoJHtmb3JtYXROdW0obWV0ZXJzVG9GZWV0KHRvdGFscy53Ml81KSl9IOCmq+CngeCmnykg4oCUICR7Zm9ybWF0TnVtKHRvdGFscy53Ml81IC8gY29pbFNpemVNZXRlcnMsIDIpfSDgppXgp5/gp4fgprJcbmA7CiAgICAgIHRleHQgKz0gYOKAoiA0LjAgcm06ICR7Zm9ybWF0TnVtKHRvdGFscy53NF8wKX0g4Kau4Ka/4Kaf4Ka+4KawICgke2Zvcm1hdE51bShtZXRlcnNUb0ZlZXQodG90YWxzLnc0XzApKX0g4Kar4KeB4KafKSDigJQgJHtmb3JtYXROdW0odG90YWxzLnc0XzAgLyBjb2lsU2l6ZU1ldGVycywgMil9IOCmleCnn+Cnh+CmslxuYDsKICAgICAgdGV4dCArPSBg4oCiIElQUyDgpqTgpr7gprA6ICR7Zm9ybWF0TnVtKHRvdGFscy53SXBzKX0g4Kau4Ka/4Kaf4Ka+4KawICgke2Zvcm1hdE51bShtZXRlcnNUb0ZlZXQodG90YWxzLndJcHMpKX0g4Kar4KeB4KafKSDigJQgJHtmb3JtYXROdW0odG90YWxzLndJcHMgLyBjb2lsU2l6ZU1ldGVycywgMil9IOCmleCnn+Cnh+CmslxuYDsKICAgICAgdGV4dCArPSBgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tXG5gOwogICAgICB0ZXh0ICs9IGDgprjgprDgp43gpqzgpq7gp4vgpp8g4Kak4Ka+4KawOiAke2Zvcm1hdE51bShzdW1NKX0g4Kau4Ka/4Kaf4Ka+4KawICgke2Zvcm1hdE51bShtZXRlcnNUb0ZlZXQoc3VtTSkpfSDgpqvgp4Hgpp8pXG5gOwogICAgICBpZiAoY29zdFRleHQgIT09ICfgp7Mg4KemJykgewogICAgICAgIHRleHQgKz0gYOCmhuCmqOCngeCmruCmvuCmqOCmv+CmlSDgpq7gp4vgpp8g4KaW4Kaw4KaaOiAke2Nvc3RUZXh0fVxuYDsKICAgICAgfQoKICAgICAgLy8gVXNlIGRvY3VtZW50LmV4ZWNDb21tYW5kKCdjb3B5JykgZm9yIGlmcmFtZSBjb21wYXRpYmlsaXR5CiAgICAgIGNvbnN0IHRhID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgndGV4dGFyZWEnKTsKICAgICAgdGEudmFsdWUgPSB0ZXh0OwogICAgICB0YS5zdHlsZS5wb3NpdGlvbiA9ICdmaXhlZCc7CiAgICAgIHRhLnN0eWxlLm9wYWNpdHkgPSAnMCc7CiAgICAgIGRvY3VtZW50LmJvZHkuYXBwZW5kQ2hpbGQodGEpOwogICAgICB0YS5zZWxlY3QoKTsKICAgICAgdHJ5IHsKICAgICAgICBkb2N1bWVudC5leGVjQ29tbWFuZCgnY29weScpOwogICAgICAgIHNob3dUb2FzdCgn4Ka54Ka/4Ka44Ka+4KasIOCmuOCmq+CmsuCmreCmvuCmrOCnhyDgppXgpqrgpr8g4Ka54Kef4KeH4Kab4KeHIScpOwogICAgICB9IGNhdGNoIChlKSB7CiAgICAgICAgc2hvd1RvYXN0KCfgppXgpqrgpr8g4KaV4Kaw4Ka+IOCmr+CmvuCnn+CmqOCmvywg4KaG4Kas4Ka+4KawIOCmmuCnh+Cmt+CnjeCmn+CmviDgppXgprDgp4HgpqjgpaQnKTsKICAgICAgfQogICAgICBkb2N1bWVudC5ib2R5LnJlbW92ZUNoaWxkKHRhKTsKICAgIH0KCiAgICAvLyAtLS0gbG9jYWxTdG9yYWdlIFBlcnNpc3RlbmNlIC0tLQogICAgZnVuY3Rpb24gc2F2ZVJvb21zVG9TdG9yYWdlKCkgewogICAgICB0cnkgewogICAgICAgIGxvY2FsU3RvcmFnZS5zZXRJdGVtKFNUT1JBR0VfS0VZLCBKU09OLnN0cmluZ2lmeShzYXZlZFJvb21zKSk7CiAgICAgIH0gY2F0Y2ggKGUpIHsKICAgICAgICAvLyBJZ25vcmUgc3RvcmFnZSBlcnJvcnMKICAgICAgfQogICAgfQoKICAgIGZ1bmN0aW9uIHNhdmVQcmljZXNBbmRSZW5kZXIoKSB7CiAgICAgIGNvbnN0IHByaWNlcyA9IHsKICAgICAgICBtb2RlOiBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncHJpY2VNb2RlJykudmFsdWUsCiAgICAgICAgaXBzOiBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncHJpY2VfaXBzJykudmFsdWUsCiAgICAgICAgcDFfNTogZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3ByaWNlXzFfNScpLnZhbHVlLAogICAgICAgIHAyXzU6IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdwcmljZV8yXzUnKS52YWx1ZSwKICAgICAgICBwNF8wOiBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncHJpY2VfNF8wJykudmFsdWUsCiAgICAgIH07CiAgICAgIHRyeSB7CiAgICAgICAgbG9jYWxTdG9yYWdlLnNldEl0ZW0oUFJJQ0VfS0VZLCBKU09OLnN0cmluZ2lmeShwcmljZXMpKTsKICAgICAgfSBjYXRjaCAoZSkge30KICAgICAgcmVuZGVyR3JhbmRUb3RhbCgpOwogICAgfQoKICAgIGZ1bmN0aW9uIGxvYWRGcm9tU3RvcmFnZSgpIHsKICAgICAgdHJ5IHsKICAgICAgICBjb25zdCByYXcgPSBsb2NhbFN0b3JhZ2UuZ2V0SXRlbShTVE9SQUdFX0tFWSk7CiAgICAgICAgaWYgKHJhdykgc2F2ZWRSb29tcyA9IEpTT04ucGFyc2UocmF3KSB8fCBbXTsKICAgICAgfSBjYXRjaCAoZSkgewogICAgICAgIHNhdmVkUm9vbXMgPSBbXTsKICAgICAgfQoKICAgICAgdHJ5IHsKICAgICAgICBjb25zdCByYXdQID0gbG9jYWxTdG9yYWdlLmdldEl0ZW0oUFJJQ0VfS0VZKTsKICAgICAgICBpZiAocmF3UCkgewogICAgICAgICAgY29uc3QgcCA9IEpTT04ucGFyc2UocmF3UCk7CiAgICAgICAgICBpZiAocC5tb2RlKSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncHJpY2VNb2RlJykudmFsdWUgPSBwLm1vZGU7CiAgICAgICAgICBpZiAocC5pcHMpIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdwcmljZV9pcHMnKS52YWx1ZSA9IHAuaXBzOwogICAgICAgICAgaWYgKHAucDFfNSkgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3ByaWNlXzFfNScpLnZhbHVlID0gcC5wMV81OwogICAgICAgICAgaWYgKHAucDJfNSkgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3ByaWNlXzJfNScpLnZhbHVlID0gcC5wMl81OwogICAgICAgICAgaWYgKHAucDRfMCkgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ3ByaWNlXzRfMCcpLnZhbHVlID0gcC5wNF8wOwogICAgICAgIH0KICAgICAgfSBjYXRjaCAoZSkge30KICAgIH0KCiAgICAvLyAtLS0gSW5pdCAtLS0KICAgIHdpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdET01Db250ZW50TG9hZGVkJywgKCkgPT4gewogICAgICBsb2FkRnJvbVN0b3JhZ2UoKTsKICAgICAgY2FsY3VsYXRlQ3VycmVudFJvb20oKTsKICAgICAgcmVuZGVyU2F2ZWRSb29tcygpOwogICAgICByZW5kZXJHcmFuZFRvdGFsKCk7CiAgICB9KTsKICA8L3NjcmlwdD4KPC9ib2R5Pgo8L2h0bWw+";
+      var box = document.getElementById('wire-app');
+      var frame = document.getElementById('wire-frame');
+      function show(on) { box.classList.toggle('hidden', !on); document.body.style.overflow = on ? 'hidden' : ''; }
+      document.getElementById('wire-open').addEventListener('click', function () {
+        if (!frame.srcdoc) frame.srcdoc = new TextDecoder().decode(Uint8Array.from(atob(data), function (c) { return c.charCodeAt(0); }));
+        show(true);
+      });
+      document.getElementById('wire-close').addEventListener('click', function () {
+        if (history.state && history.state.wire) history.back(); else show(false);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var box = document.getElementById('tab-box');
+      var dash = document.getElementById('unit-dash');
+      function tab() { var b = box.querySelector('button.text-white'); return b ? b.dataset.tab : 'input'; }
+      var wire = document.getElementById('wire-app');
+      var quote = document.getElementById('quote-dash');
+      function now() { return { tab: tab(), dash: !dash.classList.contains('hidden'), wire: !wire.classList.contains('hidden'), quote: !quote.classList.contains('hidden') }; }
+      var current = now();
+      try { history.replaceState(current, ''); } catch (e) {}
+      // every new screen (tab or dashboard) becomes one history entry
+      var watch = new MutationObserver(function () {
+        var next = now();
+        if (next.tab === current.tab && next.dash === current.dash && next.wire === current.wire && next.quote === current.quote) return;
+        current = next;
+        try { history.pushState(next, ''); } catch (e) {}
+      });
+      watch.observe(box, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      watch.observe(dash, { attributes: true, attributeFilter: ['class'] });
+      watch.observe(wire, { attributes: true, attributeFilter: ['class'] });
+      watch.observe(quote, { attributes: true, attributeFilter: ['class'] });
+      window.addEventListener('popstate', function (e) {
+        if (!e.state) return;
+        current = e.state;
+        if (tab() !== current.tab) document.getElementById('tab-btn-' + current.tab).click();
+        dash.classList.toggle('hidden', !current.dash);
+        wire.classList.toggle('hidden', !current.wire);
+        quote.classList.toggle('hidden', !current.quote);
+        document.body.classList.toggle('quoting', !!current.quote);
+        document.body.style.overflow = current.dash || current.wire || current.quote ? 'hidden' : '';
+      });
+    })();
+  </script>
+<style>#points-summary[open] #points-arrow,#materials-list[open] .drop-arrow,#breaker-list[open] .drop-arrow{display:inline-block;transform:rotate(180deg)}</style>
+<script>
+(function(){var list=[].slice.call(document.querySelectorAll('#points-summary,#materials-list,#breaker-list')),was;
+addEventListener('beforeprint',function(){was=list.map(function(d){var o=d.open;d.open=true;return o;});});
+addEventListener('afterprint',function(){list.forEach(function(d,i){d.open=was[i];});});})();
+</script>
+<script>
+(function(){var h=document.getElementById('home-link');
+function home(){document.getElementById('tab-btn-input').click();window.scrollTo({top:0,behavior:'smooth'});}
+h.addEventListener('click',home);
+h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();home();}});})();
+</script>
+<style>
+@media screen{
+#materials-list{background:#0F766E!important;border-color:#0F766E!important}
+#materials-list summary,#materials-list summary span,#materials-list summary+div>div>p{color:#fff!important}
+#materials-list summary+div{border-color:rgba(255,255,255,.3)!important}
+#mat-accessories>*{border-color:rgba(255,255,255,.25)!important}
+#mat-accessories>div>span:first-child,#mat-accessories>p{color:#fff!important;font-weight:700;font-size:.875rem}
+#mat-accessories>div>span:last-child{color:#FDE047!important;font-size:.875rem}
+#sw-extra{color:#fff!important}
+}
+</style>
+<style>
+#goods-card{font-weight:700}
+#goods-card input[type=number],#goods-card input[inputmode]{font-weight:700}
+#goods-card input[data-kind=use]+span{font-weight:700!important;font-size:calc(.9rem * var(--goods-zoom,1));line-height:1.35}
+#goods-card input[data-kind=use]+span b{font-weight:800!important;font-size:calc(1rem * var(--goods-zoom,1))}
+</style>
+<script>
+(function(){var z=1,root=document.documentElement;
+try{z=parseFloat(localStorage.getItem('mou-goods-zoom'))||1;}catch(e){}
+root.style.setProperty('--goods-zoom',z);
+document.addEventListener('click',function(e){var b=e.target.closest('[data-zoom]');if(!b)return;
+z=Math.min(1.6,Math.max(0.8,Math.round((z+0.1*b.dataset.zoom)*10)/10));
+root.style.setProperty('--goods-zoom',z);
+try{localStorage.setItem('mou-goods-zoom',z);}catch(err){}});})();
+</script>
+<script>
+// Android app back button (called from MainActivity). Returns false when already on the home screen.
+window.mouBack = function () {
+  var open = ['quote-dash','wire-app','unit-dash'].map(function (id) { return document.getElementById(id); })
+    .filter(function (x) { return x && !x.classList.contains('hidden'); })[0];
+  if (open) {
+    open.classList.add('hidden');
+    document.body.classList.remove('quoting');
+    document.body.style.overflow = '';
+    return true;
+  }
+  var tab = document.querySelector('#tab-box button.text-white');
+  if (tab && tab.dataset.tab !== 'input') { document.getElementById('tab-btn-input').click(); return true; }
+  return false;
+};
+</script>
+<script>
+// Google sign-in (web). The Android app needs its own native setup, so the button stays hidden there.
+(function () {
+  if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return;
+  var cfg = {
+    apiKey: "AIzaSyBMoYVXEdhYEbPSgc3Ywh96DFmv-0b-Wok",
+    authDomain: "mou-trade-app.firebaseapp.com",
+    projectId: "mou-trade-app",
+    storageBucket: "mou-trade-app.firebasestorage.app",
+    messagingSenderId: "49893003052",
+    appId: "1:49893003052:web:57749abc68444f4d2ce689"
+  };
+  var gate = document.getElementById('login-gate');
+  var msg = document.getElementById('login-msg');
+  var login = document.getElementById('login-btn');
+  function load(name, next) {
+    var x = document.createElement('script');
+    x.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-' + name + '-compat.js';
+    x.onload = next;
+    x.onerror = function () { msg.textContent = 'ইন্টারনেট সংযোগ দেখে পেজটি আবার খুলুন।'; };
+    document.head.appendChild(x);
+  }
+  load('app', function () { load('auth', function () {
+    firebase.initializeApp(cfg);
+    var auth = firebase.auth();
+    var home = document.getElementById('home-link');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'no-print shrink-0 ml-auto rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold text-[#0F2942]';
+    home.parentNode.insertBefore(btn, home.nextSibling);
+    auth.onAuthStateChanged(function (u) {
+      gate.style.display = u ? 'none' : 'flex';
+      msg.textContent = 'অ্যাপ ব্যবহার করতে লগইন করুন।';
+      login.hidden = !!u;
+      btn.textContent = u ? (u.displayName || u.email || 'আমি').split(' ')[0] + ' • লগআউট' : 'Google লগইন';
+    });
+    function signIn() {
+      auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) {
+        if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') alert('লগইন হয়নি: ' + e.code);
+      });
+    }
+    login.addEventListener('click', signIn);
+    btn.addEventListener('click', function () { if (confirm('লগআউট করবেন?')) auth.signOut(); });
+  }); });
+})();
+</script>
+</body>
+</html>
