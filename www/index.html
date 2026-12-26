@@ -877,7 +877,7 @@
         var totalKW = totalWatts / 1000;
         var totalAmps = calcCurrent(totalWatts, state.phase);
         var mainWire = getMainWire(totalAmps, state.distance);
-        wireSet[mainWire.size] = true;
+        if (!document.body.classList.contains('no-brk')) wireSet[mainWire.size] = true;
 
         var mainBreaker = getMainBreaker(totalAmps, state.phase);
         var rccb = getRccb(totalAmps);
@@ -1182,7 +1182,7 @@
           });
         });
         var used = Object.keys(wire).length > 0;
-        if (used) add(d.mainWire.size, state.distance * (state.phase === 'three' ? 5 : 3));
+        if (used && !document.body.classList.contains('no-brk')) add(d.mainWire.size, state.distance * (state.phase === 'three' ? 5 : 3));
         goodsNames = [];
         function item(name, qty, unit) {
           goodsNames.push({ name: name, unit: unit });
@@ -1383,6 +1383,10 @@
           var from = lines.indexOf('🛡️ *সার্কিট ব্রেকার (DB):*');
           var count = 3 + Object.keys(d.mcbs).filter(function (k) { return d.mcbs[k] > 0; }).length;
           lines.splice(from, count);
+        }
+
+        if (document.body.classList.contains('no-brk')) {
+          lines = lines.filter(function (l) { return l.indexOf('DB') === -1; });
         }
 
         lines.push('');
