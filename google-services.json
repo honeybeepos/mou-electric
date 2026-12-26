@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "49893003052",
+    "project_id": "mou-trade-app",
+    "storage_bucket": "mou-trade-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:49893003052:android:4bfc8162ce1943672ce689",
+        "android_client_info": {
+          "package_name": "com.mou.electric"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "49893003052-fc3579porq43cnld0ruqbopnj0k2uvi6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mou.electric",
+            "certificate_hash": "b2fafdb275c9ad44360cd65b6622d6265d596455"
+          }
+        },
+        {
+          "client_id": "49893003052-6iqqt6o68r384msa2h6ocqt66lpokfhb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYEZF0RZZYLrKeYn_KJ4f-LniHWo3_6y0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "49893003052-6iqqt6o68r384msa2h6ocqt66lpokfhb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
