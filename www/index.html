@@ -152,6 +152,15 @@
   </style>
 </head>
 <body class="min-h-screen flex justify-center bg-[#F4F6F9]">
+<div id="login-gate" class="no-print" style="position:fixed;inset:0;z-index:2000;background:#0F2942;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center">
+  <div style="font-size:26px;font-weight:800">⚡ MOU Electric</div>
+  <p id="login-msg" style="font-size:15px">অপেক্ষা করুন…</p>
+  <button type="button" id="login-btn" hidden style="background:#fff;color:#0F2942;border:0;border-radius:12px;padding:12px 24px;font-size:16px;font-weight:700">Google দিয়ে লগইন করুন</button>
+</div>
+<script>
+// the Android app has no Google sign-in yet, so it is not locked
+if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) document.getElementById('login-gate').remove();
+</script>
 
   <!-- Main Mobile-First Wrapper -->
   <div class="app-container w-full max-w-[480px] min-h-screen flex flex-col relative pb-32">
@@ -1878,10 +1887,14 @@ window.mouBack = function () {
     messagingSenderId: "49893003052",
     appId: "1:49893003052:web:57749abc68444f4d2ce689"
   };
+  var gate = document.getElementById('login-gate');
+  var msg = document.getElementById('login-msg');
+  var login = document.getElementById('login-btn');
   function load(name, next) {
     var x = document.createElement('script');
     x.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-' + name + '-compat.js';
     x.onload = next;
+    x.onerror = function () { msg.textContent = 'ইন্টারনেট সংযোগ দেখে পেজটি আবার খুলুন।'; };
     document.head.appendChild(x);
   }
   load('app', function () { load('auth', function () {
@@ -1893,14 +1906,18 @@ window.mouBack = function () {
     btn.className = 'no-print shrink-0 ml-auto rounded-lg border border-slate-300 px-2 py-1 text-xs font-bold text-[#0F2942]';
     home.parentNode.insertBefore(btn, home.nextSibling);
     auth.onAuthStateChanged(function (u) {
+      gate.style.display = u ? 'none' : 'flex';
+      msg.textContent = 'অ্যাপ ব্যবহার করতে লগইন করুন।';
+      login.hidden = !!u;
       btn.textContent = u ? (u.displayName || u.email || 'আমি').split(' ')[0] + ' • লগআউট' : 'Google লগইন';
     });
-    btn.addEventListener('click', function () {
-      if (auth.currentUser) { if (confirm('লগআউট করবেন?')) auth.signOut(); return; }
+    function signIn() {
       auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) {
         if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') alert('লগইন হয়নি: ' + e.code);
       });
-    });
+    }
+    login.addEventListener('click', signIn);
+    btn.addEventListener('click', function () { if (confirm('লগআউট করবেন?')) auth.signOut(); });
   }); });
 })();
 </script>
