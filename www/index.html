@@ -1967,5 +1967,15 @@ window.mouBack = function () {
 #goods-all>summary:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 2px 0 #1e3a8a,0 4px 8px rgba(0,0,0,.3)}
 #goods-all[open]>summary{margin-bottom:14px}
 </style>
+<style>
+@media screen{
+#materials-list,#points-summary{border:0!important;border-radius:14px;margin-bottom:6px}
+#materials-list{background:linear-gradient(180deg,#14b8a6,#0f766e 70%)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 6px 0 #134e4a,0 10px 16px rgba(0,0,0,.3)!important}
+#points-summary{background:linear-gradient(180deg,#a78bfa,#7c3aed 55%,#6d28d9)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 6px 0 #4c1d95,0 10px 16px rgba(0,0,0,.3)!important}
+#points-summary>summary>span:first-child,#points-arrow{color:#fff!important}
+#points-summary>summary,#materials-list>summary{text-shadow:0 2px 2px rgba(0,0,0,.3)}
+#materials-list:not([open]):active,#points-summary:not([open]):active{transform:translateY(3px)}
+}
+</style>
 </body>
 </html>
