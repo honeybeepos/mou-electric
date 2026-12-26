@@ -157,10 +157,7 @@
   <p id="login-msg" style="font-size:15px">অপেক্ষা করুন…</p>
   <button type="button" id="login-btn" hidden style="background:#fff;color:#0F2942;border:0;border-radius:12px;padding:12px 24px;font-size:16px;font-weight:700">Google দিয়ে লগইন করুন</button>
 </div>
-<script>
-// the Android app has no Google sign-in yet, so it is not locked
-if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) document.getElementById('login-gate').remove();
-</script>
+
 
   <!-- Main Mobile-First Wrapper -->
   <div class="app-container w-full max-w-[480px] min-h-screen flex flex-col relative pb-32">
@@ -1876,9 +1873,9 @@ window.mouBack = function () {
 };
 </script>
 <script>
-// Google sign-in (web). The Android app needs its own native setup, so the button stays hidden there.
+// Google sign-in: popup on the web, the phone's account chooser in the Android app.
 (function () {
-  if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return;
+  var native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   var cfg = {
     apiKey: "AIzaSyBMoYVXEdhYEbPSgc3Ywh96DFmv-0b-Wok",
     authDomain: "mou-trade-app.firebaseapp.com",
@@ -1894,7 +1891,11 @@ window.mouBack = function () {
     var x = document.createElement('script');
     x.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-' + name + '-compat.js';
     x.onload = next;
-    x.onerror = function () { msg.textContent = 'ইন্টারনেট সংযোগ দেখে পেজটি আবার খুলুন।'; };
+    x.onerror = function () {
+      // already signed in on this phone before: keep the app usable offline
+      try { if (localStorage.getItem('mou-signed-in')) { gate.style.display = 'none'; return; } } catch (e) {}
+      msg.textContent = 'ইন্টারনেট সংযোগ দেখে আবার খুলুন।';
+    };
     document.head.appendChild(x);
   }
   load('app', function () { load('auth', function () {
@@ -1924,16 +1925,27 @@ window.mouBack = function () {
     window.addEventListener('scroll', function () { menu.hidden = true; });
     home.parentNode.insertBefore(btn, home.nextSibling);
     auth.onAuthStateChanged(function (u) {
+      try { if (u) localStorage.setItem('mou-signed-in', '1'); else localStorage.removeItem('mou-signed-in'); } catch (e) {}
+      btn.hidden = !u;
       gate.style.display = u ? 'none' : 'flex';
       msg.textContent = 'অ্যাপ ব্যবহার করতে লগইন করুন।';
       login.hidden = !!u;
       who.textContent = u ? (u.displayName || u.email || 'আমি') : '';
       menu.hidden = true;
     });
+    function failed(e) {
+      var code = String((e && (e.code || e.message)) || e);
+      if (/popup-closed|cancelled|canceled|12501/i.test(code)) return;
+      alert('লগইন হয়নি: ' + code);
+    }
     function signIn() {
-      auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) {
-        if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') alert('লগইন হয়নি: ' + e.code);
-      });
+      if (native) {
+        window.Capacitor.Plugins.FirebaseAuthentication.signInWithGoogle().then(function (r) {
+          return auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(r.credential.idToken));
+        }).catch(failed);
+        return;
+      }
+      auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(failed);
     }
     login.addEventListener('click', signIn);
     btn.addEventListener('click', function () {
@@ -1942,7 +1954,10 @@ window.mouBack = function () {
       menu.style.right = Math.max(8, window.innerWidth - r.right - 60) + 'px';
       menu.hidden = !menu.hidden;
     });
-    out.addEventListener('click', function () { auth.signOut(); });
+    out.addEventListener('click', function () {
+      if (native) window.Capacitor.Plugins.FirebaseAuthentication.signOut();
+      auth.signOut();
+    });
   }); });
 })();
 </script>
