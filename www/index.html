@@ -474,19 +474,22 @@
           <div class="space-y-4 mt-3 border-t border-slate-100 pt-3">
 
           <div>
-            <p class="text-xs font-bold text-[#0F2942] mb-1.5">হোল্ডার, সুইচ ও সকেট</p>
+            <p class="text-xs font-bold text-[#0F2942] mb-1.5">টিক দেওয়া মাল</p>
             <div id="mat-accessories" class="divide-y divide-slate-100 text-xs"></div>
-            <div class="no-print flex items-center justify-between gap-2 py-2 text-xs font-semibold"><select id="adj-item" aria-label="কোনটা কমাবেন বা বাড়াবেন" class="rounded-lg border border-slate-200 bg-white px-2 py-2 font-bold text-[#0F2942]"><option value="">বেছে নিন…</option><option value="switches">সুইচ</option><option value="stdSockets">সকেট</option></select><span class="flex items-center gap-3"><button type="button" id="sw-dec" aria-label="কমান" class="w-9 h-9 rounded-lg bg-[#F59E0B] text-black text-lg font-bold">−</button><b id="sw-extra">0</b><button type="button" id="sw-inc" aria-label="বাড়ান" class="w-9 h-9 rounded-lg bg-[#F59E0B] text-black text-lg font-bold">+</button></span></div>
+            <div class="no-print flex items-center justify-between gap-2 py-2 text-xs font-semibold"><select id="adj-item" aria-label="কোনটা কমাবেন বা বাড়াবেন" class="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2 py-2 font-bold text-[#0F2942]"><option value="">বেছে নিন…</option><option value="switches">সুইচ</option><option value="stdSockets">সকেট</option></select><span class="flex items-center gap-3"><button type="button" id="sw-dec" aria-label="কমান" class="w-9 h-9 rounded-lg bg-[#F59E0B] text-black text-lg font-bold">−</button><b id="sw-extra">0</b><button type="button" id="sw-inc" aria-label="বাড়ান" class="w-9 h-9 rounded-lg bg-[#F59E0B] text-black text-lg font-bold">+</button></span></div>
           </div>
           </div>
         </details>
 
         <!-- Breakers and wires: always visible -->
-        <div class="app-card p-4 space-y-4">
-          <div>
-            <p class="text-xs font-bold text-[#0F2942] mb-1.5">সার্কিট ব্রেকার (DB বোর্ড)</p>
-            <div id="mat-breakers" class="divide-y divide-slate-100 text-xs"></div>
-          </div>
+        <details id="breaker-list" class="brk-part app-card p-4">
+          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-bold text-[#0F2942]">
+            <span>সার্কিট ব্রেকার (DB বোর্ড)</span><span class="drop-arrow text-xs" aria-hidden="true">▼</span>
+          </summary>
+          <div class="mt-3"><div id="mat-breakers" class="divide-y divide-slate-100 text-xs"></div></div>
+        </details>
+
+        <div class="app-card p-4">
 
           <div>
             <p class="text-xs font-bold text-[#0F2942] mb-1.5">প্রয়োজনীয় তারের সাইজ (ছোট থেকে বড়)</p>
@@ -1092,19 +1095,10 @@
         document.getElementById('bill-grand-total').textContent = bGrand.toLocaleString() + ' ৳';
 
         // Tab 3 Accessories
-        var accRows = [
-          ['লাইট হোল্ডার', d.counts.holders + ' টি'],
-          ['ফ্যান পয়েন্ট', d.counts.fans + ' টি'],
-          ['সাধারণ সুইচ', d.counts.switches + ' টি'],
-          ['সাধারণ সকেট (2/3-পিন)', d.counts.stdSockets + ' টি'],
-          ['পাওয়ার সকেট (ফ্রিজ/টিভি)', d.counts.powerSockets + ' টি'],
-          ['হেভি পয়েন্ট (AC/গিজার/পাম্প)', d.counts.heavy + ' টি'],
-          ['IPS পয়েন্ট', d.counts.ips + ' টি']
-        ];
-        document.getElementById('mat-accessories').innerHTML = accRows.map(function (row) {
-          var zero = parseInt(row[1], 10) === 0;
-          return '<div class="py-1.5 flex justify-between"><span class="' + (zero ? 'text-rose-600' : 'text-slate-600') + '">' + row[0] + '</span><span class="font-bold ' + (zero ? 'text-rose-600' : 'text-[#0F2942]') + '">' + row[1] + '</span></div>';
-        }).join('');
+        var picked = goodsList().filter(function (x) { return x.qty > 0 && !(goods.off && goods.off[x.name]); });
+        document.getElementById('mat-accessories').innerHTML = picked.map(function (x) {
+          return '<div class="py-1.5 flex justify-between gap-2"><span class="text-slate-600">' + x.name + '</span><span class="font-bold text-[#0F2942] shrink-0">' + x.qty + ' ' + x.unit + '</span></div>';
+        }).join('') || '<p class="py-1.5 text-slate-500">কোনো মালে টিক দেওয়া নেই।</p>';
 
         // Tab 3 Breakers
         var brkRows = [
@@ -1164,7 +1158,13 @@
       try { goods = Object.assign(goods, JSON.parse(localStorage.getItem(GOODS_KEY)) || {}); } catch (e) {}
 
       // estimate for concealed wiring; every length is in feet
+      var goodsNames = [];
       function goodsList() {
+        [['সুইচ', 'সাধারণ সুইচ'], ['সকেট', 'সাধারণ সকেট']].forEach(function (p) {
+          [goods.price, goods.off].forEach(function (o) {
+            if (o && p[0] in o) { if (!(p[1] in o)) o[p[1]] = o[p[0]]; delete o[p[0]]; }
+          });
+        });
         var d = computeAll(), wire = {}, pipe = state.distance, items = [];
         var extra = 1 + goods.waste / 100;
         function add(size, ft) { wire[size] = (wire[size] || 0) + ft; }
@@ -1183,7 +1183,12 @@
         });
         var used = Object.keys(wire).length > 0;
         if (used) add(d.mainWire.size, state.distance * (state.phase === 'three' ? 5 : 3));
-        function item(name, qty, unit) { if (qty > 0 || name === 'সুইচ' || name === 'সকেট') items.push({ name: name, qty: qty, unit: unit }); }
+        goodsNames = [];
+        function item(name, qty, unit) {
+          goodsNames.push({ name: name, unit: unit });
+          var q = Math.max(0, qty + ((goods.adj || {})[name] || 0));
+          if (q > 0 || qty > 0 || name === 'সাধারণ সুইচ' || name === 'সাধারণ সকেট') items.push({ name: name, qty: q, unit: unit, base: qty });
+        }
         Object.keys(wire).sort(function (a, b) { return parseFloat(a) - parseFloat(b); }).forEach(function (k) {
           item('তার ' + k, Math.ceil(wire[k] * extra / 3), 'গজ');
         });
@@ -1200,8 +1205,18 @@
         item('টেপ', rooms, 'টি');
         item('আর্থিং সেট (রড, ক্ল্যাম্প, তার)', 1, 'সেট');
         item('লাইট হোল্ডার', lights, 'টি');
-        item('সুইচ', c.switches, 'টি');
-        item('সকেট', sockets, 'টি');
+        item('সাধারণ সুইচ', c.switches, 'টি');
+        item('সাধারণ সকেট', c.stdSockets, 'টি');
+        item('পাওয়ার সকেট (ফ্রিজ/টিভি)', c.powerSockets, 'টি');
+        item('20A সকেট (AC/গিজার/পাম্প)', c.heavy, 'টি');
+        item('20A সুইচ (AC/গিজার/পাম্প)', c.heavy, 'টি');
+        item('ফ্যান রেগুলেটর', fans, 'টি');
+        item('ফ্যান হুক', fans, 'টি');
+        item('সিলিং রোজ', fans, 'টি');
+        item('পাইপ বেন্ড', rooms * 4, 'টি');
+        item('পাইপ সকেট (জোড়া দেওয়ার)', Math.ceil(pipe * extra / 10), 'টি');
+        item('পাইপ ক্লিপ', rooms, 'প্যাকেট');
+        item('স্ক্রু ও রয়েল প্লাগ', rooms, 'প্যাকেট');
         if (!document.body.classList.contains('no-brk')) {
           item('DB বক্স', 1, 'টি');
           item('মেইন ব্রেকার ' + d.mainBreaker, 1, 'টি');
@@ -1245,11 +1260,18 @@
         var box = document.getElementById('goods-card');
         function isOpen(id) { var el = document.getElementById(id); return el && el.open ? ' open' : ''; }
         var openAll = isOpen('goods-all'), openDim = isOpen('goods-dim');
-        var picked = document.getElementById('adj-item').value;
+        var sel = document.getElementById('adj-item');
+        var picked = sel.value;
         var shown = document.getElementById('sw-extra');
-        var count = picked ? computeAll().counts[picked] : null;
-        shown.textContent = picked ? count : '–';
-        shown.className = count === 0 ? 'text-rose-600' : '';
+        var all = goodsList();
+        sel.innerHTML = '<option value="">বেছে নিন…</option>' + goodsNames.map(function (x) {
+          return '<option value="' + escapeAttr(x.name) + '">' + escapeAttr(x.name) + '</option>';
+        }).join('');
+        sel.value = picked;
+        var found = all.filter(function (x) { return x.name === sel.value; })[0];
+        var count = found && !(goods.off && goods.off[found.name]) ? found.qty : 0;
+        shown.textContent = sel.value ? count : '–';
+        shown.className = sel.value && count === 0 ? 'text-rose-600' : '';
         function num(kind, key, val, ph) {
           return '<input type="number" inputmode="decimal" min="0" data-kind="' + kind + '" data-key="' + key + '" value="' + (val || '') + '" placeholder="' + ph + '" class="w-20 rounded-lg border border-slate-200 px-2 py-1 text-right font-bold text-[#0F2942]">';
         }
@@ -1273,15 +1295,16 @@
       }
 
       function changeCount(step) {
-        var item = document.getElementById('adj-item').value;
-        if (!item) { showToast('আগে সুইচ বা সকেট বেছে নিন'); return; }
-        var key = item === 'switches' ? 'extraSw' : 'extraSock';
-        var now = computeAll().counts[item];
-        var next = Math.max(0, now + step);
-        var old = goods[key] || 0;
-        goods[key] = 0;
-        var base = computeAll().counts[item];
-        goods[key] = next === now ? old : next - base;
+        var name = document.getElementById('adj-item').value;
+        if (!name) { showToast('আগে একটি মাল বেছে নিন'); return; }
+        var found = goodsList().filter(function (x) { return x.name === name; })[0];
+        var base = found ? found.base : 0;
+        goods.adj = goods.adj || {};
+        goods.off = goods.off || {};
+        // an unticked item is not in the list: the first + only puts it there
+        var back = step > 0 && goods.off[name] && found && found.qty > 0;
+        if (!back) goods.adj[name] = Math.max(0, (found ? found.qty : 0) + step) - base;
+        if (step > 0) goods.off[name] = false;
         try { localStorage.setItem(GOODS_KEY, JSON.stringify(goods)); } catch (err) {}
         updateCalculationsUI();
       }
@@ -1290,7 +1313,7 @@
         if (b) changeCount(b.id === 'sw-inc' ? 1 : -1);
       });
       document.addEventListener('change', function (e) { if (e.target.id === 'adj-item') updateCalculationsUI(); });
-      document.addEventListener('goods-refresh', function () { setTimeout(renderGoods, 0); });
+      document.addEventListener('goods-refresh', function () { setTimeout(updateCalculationsUI, 0); });
       document.addEventListener('change', function (e) {
         var el = e.target, kind = el.dataset && el.dataset.kind;
         if (!kind) return;
@@ -1580,7 +1603,7 @@
           renderRooms();
           updateCalculationsUI();
           resetModal.classList.add('hidden');
-          goods.extraSw = 0; goods.extraSock = 0; goods.dim = {};
+          goods.extraSw = 0; goods.extraSock = 0; goods.adj = {}; goods.dim = {};
           try { localStorage.setItem(GOODS_KEY, JSON.stringify(goods)); } catch (err) {}
           updateCalculationsUI();
           switchTab('input');
@@ -1777,9 +1800,9 @@
       });
     })();
   </script>
-<style>#points-summary[open] #points-arrow,#materials-list[open] .drop-arrow{display:inline-block;transform:rotate(180deg)}</style>
+<style>#points-summary[open] #points-arrow,#materials-list[open] .drop-arrow,#breaker-list[open] .drop-arrow{display:inline-block;transform:rotate(180deg)}</style>
 <script>
-(function(){var list=[].slice.call(document.querySelectorAll('#points-summary,#materials-list')),was;
+(function(){var list=[].slice.call(document.querySelectorAll('#points-summary,#materials-list,#breaker-list')),was;
 addEventListener('beforeprint',function(){was=list.map(function(d){var o=d.open;d.open=true;return o;});});
 addEventListener('afterprint',function(){list.forEach(function(d,i){d.open=was[i];});});})();
 </script>
