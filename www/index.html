@@ -159,7 +159,7 @@
     <!-- ==================== HEADER & TABS ==================== -->
     <header class="relative z-30 bg-[#F4F6F9]/95 backdrop-blur-md pt-3 pb-2 px-3 border-b border-slate-200/80 no-print">
       <div class="flex items-center justify-between mb-2.5">
-        <div class="flex items-center gap-2.5 min-w-0">
+        <div id="home-link" role="button" tabindex="0" aria-label="হোমে যান" class="flex items-center gap-2.5 min-w-0 cursor-pointer">
           <div class="w-10 h-10 rounded-xl bg-[#0F2942] text-[#F59E0B] flex items-center justify-center shadow-sm shrink-0">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
@@ -391,12 +391,12 @@
         </div>
 
         <!-- Points Summary -->
-        <div class="app-card p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-[#0F2942]">মোট পয়েন্ট হিসাব</h3>
-            <span class="bg-[#10B981] text-white text-xs font-bold px-3 py-1 rounded-full">মোট: <span id="est-grand-points">0</span> টি</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-center">
+        <details id="points-summary" class="app-card p-4">
+          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="text-sm font-bold text-[#0F2942]">মোট পয়েন্ট হিসাব</span>
+            <span class="flex items-center gap-2"><span class="bg-[#10B981] text-white text-xs font-bold px-3 py-1 rounded-full">মোট: <span id="est-grand-points">0</span> টি</span><span id="points-arrow" aria-hidden="true" class="text-xs text-[#0F2942]">▼</span></span>
+          </summary>
+          <div class="grid grid-cols-2 gap-2 text-center mt-3">
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
               <p class="text-[11px] text-slate-500 font-medium">সাধারণ পয়েন্ট</p>
               <p class="text-lg font-bold text-[#0F2942]" id="est-pts-normal">0</p>
@@ -418,7 +418,7 @@
               <p class="text-[10px] text-indigo-700/80">আলাদা IPS লাইন</p>
             </div>
           </div>
-        </div>
+        </details>
 
         <!-- Optional Labor Bill -->
         <div class="app-card p-4 space-y-3">
@@ -467,15 +467,22 @@
         </div>
 
         <!-- Materials List -->
-        <div class="app-card p-4 space-y-4">
-          <h3 class="text-sm font-bold text-[#0F2942] border-b border-slate-100 pb-2">সম্পূর্ণ মালামালের তালিকা</h3>
+        <details id="materials-list" class="app-card p-4">
+          <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-bold text-[#0F2942]">
+            <span>সম্পূর্ণ মালামালের তালিকা</span><span class="drop-arrow text-xs" aria-hidden="true">▼</span>
+          </summary>
+          <div class="space-y-4 mt-3 border-t border-slate-100 pt-3">
 
           <div>
             <p class="text-xs font-bold text-[#0F2942] mb-1.5">হোল্ডার, সুইচ ও সকেট</p>
             <div id="mat-accessories" class="divide-y divide-slate-100 text-xs"></div>
             <div class="no-print flex items-center justify-between gap-2 py-2 text-xs font-semibold"><select id="adj-item" aria-label="কোনটা কমাবেন বা বাড়াবেন" class="rounded-lg border border-slate-200 bg-white px-2 py-2 font-bold text-[#0F2942]"><option value="">বেছে নিন…</option><option value="switches">সুইচ</option><option value="stdSockets">সকেট</option></select><span class="flex items-center gap-3"><button type="button" id="sw-dec" aria-label="কমান" class="w-9 h-9 rounded-lg bg-[#F59E0B] text-black text-lg font-bold">−</button><b id="sw-extra">0</b><button type="button" id="sw-inc" aria-label="বাড়ান" class="w-9 h-9 rounded-lg bg-[#F59E0B] text-black text-lg font-bold">+</button></span></div>
           </div>
+          </div>
+        </details>
 
+        <!-- Breakers and wires: always visible -->
+        <div class="app-card p-4 space-y-4">
           <div>
             <p class="text-xs font-bold text-[#0F2942] mb-1.5">সার্কিট ব্রেকার (DB বোর্ড)</p>
             <div id="mat-breakers" class="divide-y divide-slate-100 text-xs"></div>
@@ -1255,6 +1262,7 @@
         box.innerHTML = '<details id="goods-all"' + openAll + '><summary class="cursor-pointer text-sm font-bold text-[#0F2942]">মালের পরিমাণ ও দাম ▼</summary><div class="space-y-2 pt-2">' +
           '<label class="flex items-center gap-2 py-1 font-bold"><input type="checkbox" data-kind="socksw" class="w-5 h-5"' + (goods.sockSw ? ' checked' : '') + '> সাধারণ সকেটে সুইচ লাগবে</label>' +
           '<p>যে মাল কাস্টমারকে পাঠাবেন, সেটায় টিক রাখুন।</p>' +
+          '<div class="grid grid-cols-2 gap-2 no-print"><button type="button" data-tick="1" class="py-2 rounded-lg bg-[#10B981] text-white font-bold">✓ সব টিক দিন</button><button type="button" data-tick="0" class="py-2 rounded-lg border border-slate-300 font-bold text-[#0F2942]">✗ সব টিক তুলুন</button></div>' +
           '<details id="goods-dim"' + openDim + '><summary class="cursor-pointer py-1 font-bold text-emerald-700">📐 রুমের মাপ দিন ▼</summary>' + rooms +
           '<label class="flex justify-between items-center pt-2">কাটছাঁট বাড়তি (%)' + num('waste', '', goods.waste, '15') + '</label></details>' +
           items.map(function (x) {
@@ -1296,6 +1304,16 @@
         if (el.type === 'checkbox') { el.blur(); updateCalculationsUI(); return; }
         // wait for the next tap to land before redrawing the card
         setTimeout(function () { if (!document.getElementById('goods-card').contains(document.activeElement) || document.activeElement.tagName !== 'INPUT') renderGoods(); }, 150);
+      });
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-tick]');
+        if (!btn) return;
+        goods.off = goods.off || {};
+        goodsList().forEach(function (x) { goods.off[x.name] = btn.dataset.tick === '0'; });
+        try { localStorage.setItem(GOODS_KEY, JSON.stringify(goods)); } catch (err) {}
+        btn.blur();
+        updateCalculationsUI();
       });
 
       function switchTab(tab) {
@@ -1423,7 +1441,7 @@
 
         // Floating bar CTA
         document.getElementById('btn-go-calc').addEventListener('click', function () {
-          switchTab('calc');
+          switchTab('estimate');
         });
 
         // Phase toggles
@@ -1759,5 +1777,17 @@
       });
     })();
   </script>
+<style>#points-summary[open] #points-arrow,#materials-list[open] .drop-arrow{display:inline-block;transform:rotate(180deg)}</style>
+<script>
+(function(){var list=[].slice.call(document.querySelectorAll('#points-summary,#materials-list')),was;
+addEventListener('beforeprint',function(){was=list.map(function(d){var o=d.open;d.open=true;return o;});});
+addEventListener('afterprint',function(){list.forEach(function(d,i){d.open=was[i];});});})();
+</script>
+<script>
+(function(){var h=document.getElementById('home-link');
+function home(){document.getElementById('tab-btn-input').click();window.scrollTo({top:0,behavior:'smooth'});}
+h.addEventListener('click',home);
+h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();home();}});})();
+</script>
 </body>
 </html>
