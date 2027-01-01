@@ -1,0 +1,49 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>মিটার থেকে DB মেইন লাইন</title>
+<style>
+body{margin:0;background:#0f1c26;color:#e8f2f8;font:15px system-ui,sans-serif}main{max-width:480px;margin:auto;padding:10px}
+.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}label{font-size:12px;color:#9db8c8}
+input,button,.c{width:100%;box-sizing:border-box;background:#234b5c;color:#fff;border:1px solid #35637a;border-radius:10px;padding:9px;font:inherit;text-align:center}
+.c b{display:block;color:#62c2f5}svg{width:100%;margin-top:8px;background:#172a37;border-radius:16px}
+text{fill:#fff;font-size:14px;font-weight:700;text-anchor:middle}.d{fill:#17303f}
+.w{fill:none;stroke-width:6;stroke-dasharray:100;animation:draw 1.5s ease both}.f{fill:none;stroke:#ffe9a8;stroke-width:3;stroke-dasharray:10 16;animation:flow .8s linear infinite,show .1s 2.6s both}
+.b{animation:show .6s both}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes flow{to{stroke-dashoffset:-26}}@keyframes show{from{opacity:0}to{opacity:1}}
+</style></head><body><main>
+<div class="g"><label>লোড (ওয়াট)<input id="w" type="number" value="3000"></label><label>দূরত্ব (ফুট)<input id="m" type="number" value="30"></label><label>&nbsp;<button id="r">▶ আবার আঁকো</button></label></div>
+<div class="g" style="margin-top:8px"><div class="c">কারেন্ট<b id="a"></b></div><div class="c">মেইন MCB<b id="mc"></b></div><div class="c">মেইন তার<b id="s"></b></div></div>
+<svg id="v" viewBox="0 0 360 640" role="img" aria-label="মিটার থেকে DB সিঙ্গেল ফেজ সংযোগ">
+<g stroke="#ef4b43"><path class="w" pathLength="100" d="M150 95V155"/><path class="w" pathLength="100" style="animation-delay:.5s" d="M150 220V275"/><path class="w" pathLength="100" style="animation-delay:1s" d="M150 340V395"/></g>
+<g stroke="#3b82f6"><path class="w" pathLength="100" d="M210 95V155"/><path class="w" pathLength="100" style="animation-delay:.5s" d="M210 220V275"/><path class="w" pathLength="100" style="animation-delay:1s" d="M210 340V395"/></g>
+<path class="w" pathLength="100" stroke="#4ade80" style="animation-delay:1.5s" d="M60 500H25V590"/>
+<path class="f" d="M150 95V155M150 220V275M150 340V395"/><path class="f" d="M210 155V95M210 275V220M210 395V340"/>
+<g class="b"><rect x="90" y="15" width="180" height="82" rx="12" fill="#e5edf3"/><text class="d" x="180" y="45">এনার্জি মিটার</text><text class="d" x="180" y="75">220V · kWh</text></g>
+<g class="b" style="animation-delay:.5s"><rect x="100" y="152" width="160" height="70" rx="10" fill="#3151b5"/><text x="180" y="182">মেইন MCB (DP)</text><text id="t1" x="180" y="207"></text></g>
+<g class="b" style="animation-delay:1s"><rect x="100" y="272" width="160" height="70" rx="10" fill="#b45309"/><text x="180" y="302">RCCB 30mA</text><text id="t2" x="180" y="327"></text></g>
+<g class="b" style="animation-delay:1.5s"><rect x="60" y="392" width="270" height="140" rx="14" fill="#e5edf3"/><text class="d" x="195" y="420">DB বোর্ড</text>
+<g fill="#234b5c"><rect x="75" y="440" width="75" height="70" rx="8"/><rect x="158" y="440" width="75" height="70" rx="8"/><rect x="241" y="440" width="75" height="70" rx="8"/></g>
+<text x="112" y="468">লাইট</text><text x="112" y="495">6–10A</text><text x="195" y="468">সকেট</text><text x="195" y="495">16A</text><text x="278" y="468">এসি</text><text x="278" y="495">20A</text></g>
+<g class="b" style="animation-delay:2.2s" stroke="#4ade80" stroke-width="4"><path d="M5 590H45M12 600H38M19 610H31"/></g>
+<text x="75" y="605">আর্থ রড</text>
+<text x="80" y="130" fill="#fff">ফেজ (L)</text><text x="288" y="130">নিউট্রাল (N)</text><text id="t3" x="195" y="570"></text>
+</svg>
+<p style="font-size:12px;color:#9db8c8">আনুমানিক হিসাব (কপার তার)। মেইন লাইনে কাজ অবশ্যই লাইসেন্সধারী ইলেকট্রিশিয়ান দিয়ে করান।</p>
+</main><script>
+const $=i=>document.getElementById(i),T=[[20,4],[32,6],[40,10],[63,16]],Z=[4,6,10,16,25],n=x=>x.toLocaleString('bn-BD');
+function calc(){const a=Math.max(0,+$('w').value||0)/(220*.9),t=T.find(x=>a<=x[0]);
+$('a').textContent=n(Math.ceil(a))+'A';
+if(!t){$('mc').textContent=$('s').textContent='ইঞ্জিনিয়ার';$('t1').textContent=$('t2').textContent='—';$('t3').textContent='লোড বেশি: থ্রি ফেজ বিবেচনা করুন';return}
+const s=+$('m').value>50?Z[Z.indexOf(t[1])+1]:t[1];
+$('mc').textContent=$('t1').textContent=n(t[0])+'A';$('s').textContent=n(s)+' mm²';$('t2').textContent=n(t[0]<=40?40:63)+'A';
+$('t3').textContent='মেইন তার: ২ × '+n(s)+' mm² + আর্থ'}
+$('w').oninput=$('m').oninput=calc;$('r').onclick=()=>{const v=$('v');v.replaceWith(v.cloneNode(true));calc()};calc();
+</script><script>
+if(window.parent!==window){
+ document.querySelectorAll('.g').forEach(e=>e.style.display='none');
+ document.body.style.background='transparent';document.querySelector('main').style.padding='0';
+ let last=['—','—','—'];
+ const put=()=>{$('t1').textContent=last[0];$('t2').textContent=last[1];$('t3').textContent='মেইন তার: '+last[2]+' + আর্থ'};
+ window.setVals=(a,b,c)=>{last=[a,b,c];put()};
+ document.addEventListener('click',e=>{const v=e.target.closest('svg');if(v){v.replaceWith(v.cloneNode(true));put()}});
+ parent.syncMeter&&parent.syncMeter();
+}
+</script></body></html>
