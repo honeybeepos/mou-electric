@@ -235,11 +235,8 @@
         <details id="setup-card" class="app-card p-4">
           <summary class="flex items-center justify-between cursor-pointer list-none">
             <h2 class="text-sm font-bold text-[#0F2942] flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-              </svg>
-              প্রজেক্ট সেটআপ
+              
+              <button type="button" id="solar-open" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#F59E0B] text-[#0F2942]">☀️ সোলার</button>
             </h2>
             <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">অটো-সেভ</span>
             <span class="brk-wrap"><span class="brk-name">DVR</span><input type="checkbox" role="switch" id="brk-switch" checked aria-label="DB ও সার্কিট ব্রেকার হিসাব" /></span>
@@ -1988,5 +1985,21 @@ header button:active,#tab-input button:active,#live-bottom-bar button:active{tra
 #live-bottom-bar{box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 5px 0 #06121f,0 10px 20px rgba(0,0,0,.4)!important}
 }
 </style>
+<div id="solar-view" style="display:none;position:fixed;inset:0;z-index:99999;flex-direction:column;background:#0F2942;padding-top:env(safe-area-inset-top,0px)">
+  <button type="button" id="solar-close" style="padding:12px;color:#fff;font-weight:700;text-align:left">← ফিরে যান</button>
+  <iframe id="solar-frame" title="সোলার ক্যালকুলেটর" style="flex:1;width:100%;border:0;background:#fff"></iframe>
+</div>
+<script>
+(function(){
+  var view=document.getElementById('solar-view'),frame=document.getElementById('solar-frame');
+  document.getElementById('solar-open').addEventListener('click',function(e){
+    e.preventDefault();e.stopPropagation();
+    if(!frame.getAttribute('src'))frame.src='solar.html';
+    view.style.display='flex';history.pushState({solar:1},'');
+  });
+  document.getElementById('solar-close').addEventListener('click',function(){history.back();});
+  window.addEventListener('popstate',function(e){view.style.display=e.state&&e.state.solar?'flex':'none';});
+})();
+</script>
 </body>
 </html>

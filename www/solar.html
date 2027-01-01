@@ -1,0 +1,2975 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সোলার ক্যালকুলেটর</title>
+<meta name="claude:search" content="বাংলা সোলার সিস্টেম সাইজিং ক্যালকুলেটর। যন্ত্রের ওয়াট, সংখ্যা ও ঘণ্টা দিলে প্যানেল, ব্যাটারি, ইনভার্টার ও চার্জ কন্ট্রোলারের আনুমানিক সাইজ এবং ব্যাটারি-ইনভার্টার ছাড়া সরাসরি DC সিস্টেমের গাইড দেখায়।">
+<style>
+:root{color-scheme:light;--bg:#eef3f8;--card:#fff;--ink:#10243a;--mute:#566a80;--line:#cbd8e5;--panel:#123a63;--sun:#f2b21b;--warn-bg:#fff8e6;--warn-line:#e6b800;--ok-bg:#eef7f1;--ok-line:#2e7d4f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1825;--card:#14273b;--ink:#e8f0f8;--mute:#9db1c6;--line:#2b435c;--panel:#1c4d80;--warn-bg:#2a2414;--warn-line:#b89214;--ok-bg:#14261c;--ok-line:#3b9a63}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1825;--card:#14273b;--ink:#e8f0f8;--mute:#9db1c6;--line:#2b435c;--panel:#1c4d80;--warn-bg:#2a2414;--warn-line:#b89214;--ok-bg:#14261c;--ok-line:#3b9a63}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Siliguri",system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:12px 10px}
+h1{margin:4px 0 12px;font-size:1.6rem;border-bottom:4px solid var(--sun);padding-bottom:6px}
+h2{font-size:1.08rem;margin:18px 0 8px}
+h3{font-size:.98rem;margin:12px 0 6px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;width:100%;min-width:0}
+button{cursor:pointer}
+label{font-size:.85rem;color:var(--mute);display:block}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr 40px;gap:6px;border-bottom:1px solid var(--line);padding:8px 0;align-items:end}
+.row .n{grid-column:1/-1}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+nav button[aria-pressed=true]{background:var(--sun);color:#10243a;border-color:var(--sun);font-weight:700}
+nav button.wide{grid-column:1/-1}
+#out,#out2,#out5{background:var(--panel);color:#fff;border-radius:10px;padding:6px 14px;margin-top:16px}
+#out div,#out2 div,#out5 div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff33}
+#out div:last-child,#out2 div:last-child,#out5 div:last-child{border:0}
+#out b,#out2 b,#out5 b{color:var(--sun);text-align:right}
+p{color:var(--mute);font-size:.88rem;margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+.card.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+.card.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 9px;font-size:.86rem;font-weight:600}
+.flow .arrow{background:none;border:0;padding:0;color:var(--mute);font-weight:700}
+ul,ol{margin:6px 0;padding-left:20px;font-size:.9rem}
+li{margin-bottom:5px}
+.chk{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+.chk:last-child{border:0}
+.chk input{width:auto;margin-top:4px;flex-shrink:0}
+
+.diag-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+.diag-ctrl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.diag-ctrl button{padding:7px 10px;font-size:.86rem;font-weight:600;background:var(--panel);color:#fff;border-color:var(--panel)}
+.diag-ctrl button.sec{background:var(--card);color:var(--ink);border-color:var(--line)}
+.diag-svg{width:100%;height:auto;display:block;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.wire-draw{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 1.2s ease-in-out}
+.wire-draw.drawn{stroke-dashoffset:0}
+.flow-pos,.flow-neg{fill:none;stroke-dasharray:8 10;opacity:0;transition:opacity .4s}
+.flow-on .flow-pos,.flow-on .flow-neg{opacity:1}
+.flow-pos{animation:dashMove 1.1s linear infinite}
+.flow-neg{animation:dashMove 1.1s linear infinite}
+.flow-paused .flow-pos,.flow-paused .flow-neg,.flow-paused .fan-spin,.flow-paused .sun-pulse{animation-play-state:paused}
+@keyframes dashMove{to{stroke-dashoffset:-36}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.55;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
+.fan-spin{transform-origin:438px 202px;animation:spin 2.2s linear infinite}
+.sun-pulse{transform-origin:52px 34px;animation:pulse 2.4s ease-in-out infinite}
+.step-cap{font-size:.84rem;color:var(--mute);margin-top:8px;text-align:center;min-height:1.4em}
+
+.sun-pulse-bat{transform-origin:52px 34px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes chargeFill{0%{height:14px;y:186px;fill:#ef4444}35%{height:36px;y:164px;fill:#f2b21b}75%,100%{height:62px;y:138px;fill:#22c55e}}
+.bat-fill{animation:chargeFill 3.5s ease-in-out infinite}
+.flow-paused .bat-fill,.flow-paused .sun-pulse-bat{animation-play-state:paused}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 12px}
+.seg button{padding:8px;font-weight:700;font-size:.9rem;background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--panel);color:#fff;border-color:var(--panel)}
+.ord-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 40px;gap:6px;border-bottom:1px solid var(--line);padding:7px 0;align-items:end}
+.ord-row .n{grid-column:1/-1}
+.est-item{display:grid;grid-template-columns:1fr 72px 86px;gap:6px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.88rem}
+.est-item:last-child{border:0}
+.est-item input{padding:5px 6px;font-size:.85rem;text-align:right}
+.est-head{display:grid;grid-template-columns:1fr 72px 86px;gap:6px;font-size:.8rem;color:var(--mute);font-weight:700;padding-bottom:6px;border-bottom:1.5px solid var(--line)}
+.btn-wa{background:#16a34a;color:#fff;border-color:#16a34a;font-weight:700;padding:10px;margin-top:10px}
+.btn-copy{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:700;padding:10px;margin-top:8px}
+.wa-prev{width:100%;min-height:170px;margin-top:10px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.85rem;line-height:1.5;resize:vertical}
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.preset-row button{width:auto;padding:5px 10px;font-size:.82rem;background:var(--bg);border-color:var(--line)}
+.total-bar{background:var(--panel);color:#fff;border-radius:8px;padding:10px 14px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.total-bar b{color:var(--sun);font-size:1.1rem}
+
+/* --- 3D Distinct Color-Coded Cards for #s6 (Customer Order & WhatsApp) --- */
+#s6 .c3d{
+  border-radius:14px;
+  padding:14px;
+  margin-top:14px;
+  border:1px solid var(--c3d-bdr, var(--line));
+  border-bottom:4px solid var(--c3d-bot, var(--line));
+  border-left:5px solid var(--c3d-acc, var(--panel));
+  background:var(--c3d-bg, var(--card));
+  box-shadow:0 8px 18px -8px rgba(10,25,45,.28), inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) #s6 .c3d{
+    box-shadow:0 10px 22px -8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+}
+:root[data-theme=dark] #s6 .c3d{
+  box-shadow:0 10px 22px -8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+}
+#s6 .c3d-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0 0 10px;
+  font-size:1rem;
+  font-weight:700;
+  color:var(--ink);
+}
+#s6 .c3d-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:.74rem;
+  font-weight:700;
+  color:#fff;
+  background:var(--c3d-acc, var(--panel));
+  box-shadow:0 2px 5px rgba(0,0,0,.18);
+  flex-shrink:0;
+}
+
+/* Color 1: Customer Info — Blue */
+#s6 .c-cust{--c3d-bg:#edf5ff;--c3d-bdr:#b7d4f5;--c3d-bot:#79aae0;--c3d-acc:#2563eb}
+/* Color 2: System Mode & Settings — Amber/Gold */
+#s6 .c-mode{--c3d-bg:#fff8e8;--c3d-bdr:#ecd48e;--c3d-bot:#cfa83e;--c3d-acc:#b45309}
+/* Color 3: Appliances / Load Input — Purple/Indigo */
+#s6 .c-load{--c3d-bg:#f4f0ff;--c3d-bdr:#d0c2f5;--c3d-bot:#9f84df;--c3d-acc:#6d28d9}
+/* Color 4: Summary Result — Deep Navy/Teal 3D */
+#s6 .c-sum{
+  --c3d-bg:linear-gradient(145deg,#194a7a,#0f2f4f);
+  --c3d-bdr:#2f689f;
+  --c3d-bot:#081c30;
+  --c3d-acc:#f2b21b;
+  color:#fff;
+}
+/* Color 5: Auto Fitting & Materials List — Teal/Cyan */
+#s6 .c-list{--c3d-bg:#ecfaf8;--c3d-bdr:#a6ddd4;--c3d-bot:#4ea89b;--c3d-acc:#0f766e}
+/* Color 6: WhatsApp Estimate — Green */
+#s6 .c-wa{--c3d-bg:#eefbf3;--c3d-bdr:#a6e2be;--c3d-bot:#47a86f;--c3d-acc:#15803d}
+
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) #s6 .c-cust{--c3d-bg:#142840;--c3d-bdr:#294c75;--c3d-bot:#0d1c2e;--c3d-acc:#3b82f6}
+  :root:not([data-theme=light]) #s6 .c-mode{--c3d-bg:#2a2313;--c3d-bdr:#635022;--c3d-bot:#171208;--c3d-acc:#d97706}
+  :root:not([data-theme=light]) #s6 .c-load{--c3d-bg:#211b36;--c3d-bdr:#493b75;--c3d-bot:#120e1f;--c3d-acc:#8b5cf6}
+  :root:not([data-theme=light]) #s6 .c-list{--c3d-bg:#112a29;--c3d-bdr:#265b58;--c3d-bot:#091716;--c3d-acc:#14b8a6}
+  :root:not([data-theme=light]) #s6 .c-wa{--c3d-bg:#122b1d;--c3d-bdr:#275c3e;--c3d-bot:#0a1911;--c3d-acc:#22c55e}
+}
+:root[data-theme=dark] #s6 .c-cust{--c3d-bg:#142840;--c3d-bdr:#294c75;--c3d-bot:#0d1c2e;--c3d-acc:#3b82f6}
+:root[data-theme=dark] #s6 .c-mode{--c3d-bg:#2a2313;--c3d-bdr:#635022;--c3d-bot:#171208;--c3d-acc:#d97706}
+:root[data-theme=dark] #s6 .c-load{--c3d-bg:#211b36;--c3d-bdr:#493b75;--c3d-bot:#120e1f;--c3d-acc:#8b5cf6}
+:root[data-theme=dark] #s6 .c-list{--c3d-bg:#112a29;--c3d-bdr:#265b58;--c3d-bot:#091716;--c3d-acc:#14b8a6}
+:root[data-theme=dark] #s6 .c-wa{--c3d-bg:#122b1d;--c3d-bdr:#275c3e;--c3d-bot:#0a1911;--c3d-acc:#22c55e}
+
+/* Tactile 3D buttons & inputs inside #s6 */
+#s6 .seg button,
+#s6 .preset-row button,
+#s6 #oAdd,
+#s6 .btn-wa,
+#s6 .btn-copy{
+  border-radius:10px;
+  border-bottom-width:4px;
+  box-shadow:0 4px 10px -4px rgba(0,0,0,.22);
+  transition:transform .1s ease, box-shadow .1s ease, border-bottom-width .1s ease;
+}
+#s6 .seg button:active,
+#s6 .preset-row button:active,
+#s6 #oAdd:active,
+#s6 .btn-wa:active,
+#s6 .btn-copy:active{
+  transform:translateY(2px);
+  border-bottom-width:2px;
+  box-shadow:0 1px 4px rgba(0,0,0,.18);
+}
+#s6 .seg button[aria-pressed=true]{
+  background:linear-gradient(180deg,#215b91,#123a63);
+  border-color:#0c2742;
+  border-bottom-color:#07192b;
+  color:#fff;
+}
+#s6 .btn-wa{
+  background:linear-gradient(180deg,#22c55e,#16a34a);
+  border-color:#15803d;
+  border-bottom-color:#0f5a2b;
+  color:#fff;
+}
+#s6 .btn-copy{
+  background:var(--card);
+  border-color:var(--line);
+  border-bottom-color:#8fa3b8;
+}
+#s6 #oAdd{
+  background:linear-gradient(180deg,#7c3aed,#6d28d9);
+  border-color:#5b21b6;
+  border-bottom-color:#411587;
+  color:#fff;
+  font-weight:700;
+}
+#s6 .ord-row{
+  background:var(--card);
+  border:1px solid var(--c3d-bdr, var(--line));
+  border-bottom:3px solid var(--c3d-bot, var(--line));
+  border-radius:10px;
+  padding:9px;
+  margin-bottom:8px;
+  box-shadow:0 3px 8px -4px rgba(0,0,0,.16);
+}
+#s6 .est-item{
+  background:var(--card);
+  border:1px solid var(--c3d-bdr, var(--line));
+  border-bottom:2px solid var(--c3d-bdr, var(--line));
+  border-radius:8px;
+  padding:7px 8px;
+  margin-bottom:6px;
+}
+#s6 .est-item:last-child{border-bottom:2px solid var(--c3d-bdr, var(--line))}
+#s6 .total-bar{
+  background:linear-gradient(145deg,#0f766e,#115e59);
+  border:1px solid #14b8a6;
+  border-bottom:4px solid #0b3f3c;
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.28);
+}
+#s6 .wa-prev{
+  background:var(--card);
+  border:1.5px solid var(--c3d-bdr, var(--line));
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.08);
+}
+#s6 input, #s6 select{
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.08);
+  border-radius:8px;
+}
+#s6 .ord-row button[aria-label="মুছুন"]{
+  background:#fee2e2;
+  color:#b91c1c;
+  border-color:#fca5a5;
+  border-bottom:3px solid #dc2626;
+  font-weight:700;
+  border-radius:8px;
+  height:40px;
+  padding:0;
+}
+
+/* --- Top Header & Corner Menu Icon --- */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:4px solid var(--sun);
+  padding-bottom:8px;
+  margin-bottom:12px;
+  position:relative;
+}
+.topbar h1{
+  margin:0;
+  font-size:1.45rem;
+  border:0;
+  padding:0;
+  line-height:1.25;
+}
+.active-sub{
+  font-size:.82rem;
+  color:var(--mute);
+  margin-top:2px;
+}
+.menu-btn{
+  width:46px;
+  height:42px;
+  flex-shrink:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.35rem;
+  font-weight:700;
+  background:var(--panel);
+  color:#fff;
+  border:1px solid #2b5a8a;
+  border-bottom:3px solid #0b243d;
+  border-radius:10px;
+  padding:0;
+  box-shadow:0 4px 10px -4px rgba(0,0,0,.28);
+  transition:transform .1s ease, box-shadow .1s ease;
+}
+.menu-btn:active{
+  transform:translateY(2px);
+  border-bottom-width:1px;
+}
+.menu-drawer{
+  position:absolute;
+  top:calc(100% + 6px);
+  right:0;
+  width:min(320px, 100%);
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-bottom:4px solid var(--panel);
+  border-radius:12px;
+  padding:8px;
+  box-shadow:0 14px 28px -8px rgba(0,0,0,.38);
+  z-index:50;
+}
+.menu-drawer[hidden]{display:none}
+.menu-drawer nav{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin:0;
+}
+.menu-drawer nav button{
+  text-align:left;
+  padding:10px 12px;
+  font-size:.92rem;
+  border-radius:8px;
+  border:1px solid var(--line);
+  border-bottom:2px solid var(--line);
+}
+.menu-drawer nav button[aria-pressed=true]{
+  background:var(--sun);
+  color:#10243a;
+  border-color:#d49a12;
+  border-bottom-color:#b37f08;
+  font-weight:700;
+}
+
+/* --- Clean Home Page (#s0) --- */
+.home-hero{
+  background:var(--panel);
+  color:#fff;
+  border-radius:14px;
+  padding:18px 16px;
+  margin-bottom:14px;
+  border-bottom:4px solid var(--sun);
+  box-shadow:0 6px 16px -6px rgba(10,25,45,.28);
+}
+.home-hero h2{
+  margin:0 0 6px;
+  font-size:1.2rem;
+  color:#fff;
+}
+.home-hero p{
+  margin:0;
+  color:#dbe7f3;
+  font-size:.9rem;
+  line-height:1.5;
+}
+.home-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.home-card{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  text-align:left;
+  gap:4px;
+  background:var(--card);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-bottom:4px solid var(--line);
+  border-radius:12px;
+  padding:14px 12px;
+  box-shadow:0 4px 10px -5px rgba(0,0,0,.18);
+  transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.home-card:active{
+  transform:translateY(2px);
+  border-bottom-width:2px;
+}
+.home-card.wide{
+  grid-column:1 / -1;
+}
+.home-card.primary{
+  background:var(--ok-bg);
+  border-color:var(--ok-line);
+  border-bottom-color:var(--ok-line);
+}
+.home-card .hc-title{
+  font-size:.98rem;
+  font-weight:700;
+  color:var(--ink);
+}
+.home-card .hc-sub{
+  font-size:.8rem;
+  color:var(--mute);
+  line-height:1.35;
+}
+.home-card.accent{
+  border-left:5px solid var(--sun);
+}
+
+/* --- Collapsible Dropdown for Card 4 (Materials List) --- */
+#s6 .c-list .c3d-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  width:100%;
+  background:transparent;
+  border:0;
+  padding:0;
+  margin:0;
+  color:var(--ink);
+  font:inherit;
+  font-size:1rem;
+  font-weight:700;
+  text-align:left;
+  cursor:pointer;
+  box-shadow:none;
+}
+#s6 .c-list .c3d-toggle-left{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+#s6 .c-list .c3d-caret{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  background:var(--c3d-acc, #0f766e);
+  color:#fff;
+  font-size:.9rem;
+  flex-shrink:0;
+  transition:transform .2s ease;
+}
+#s6 .c-list .c3d-toggle[aria-expanded="true"] .c3d-caret{
+  transform:rotate(180deg);
+}
+#s6 .c-list-body{
+  margin-top:10px;
+}
+#s6 .c-list-body[hidden]{
+  display:none;
+}
+
+/* --- Extra Themes --- */
+:root[data-theme=green]{
+  color-scheme:light;
+  --bg:#edf6f1;--card:#ffffff;--ink:#0f291e;--mute:#4b6b5c;--line:#bdd8c9;
+  --panel:#134e3a;--sun:#eab308;--warn-bg:#fef9e7;--warn-line:#d4a017;--ok-bg:#e3f5ec;--ok-line:#1f7a4c;
+}
+:root[data-theme=warm]{
+  color-scheme:light;
+  --bg:#f7f1e6;--card:#fffdf8;--ink:#2c1f14;--mute:#6e5a47;--line:#dfd0b8;
+  --panel:#5c3d22;--sun:#d98a16;--warn-bg:#fff4d6;--warn-line:#c88719;--ok-bg:#eef4e6;--ok-line:#4b7a38;
+}
+:root[data-theme=ocean]{
+  color-scheme:dark;
+  --bg:#091d26;--card:#102c38;--ink:#e5f4f8;--mute:#8fb4c2;--line:#1f4b5c;
+  --panel:#0f4c5c;--sun:#38bdf8;--warn-bg:#2a2515;--warn-line:#c2941a;--ok-bg:#112e29;--ok-line:#2dd4bf;
+}
+/* Ensure #s6 3D cards follow ocean dark theme nicely */
+:root[data-theme=ocean] #s6 .c-cust{--c3d-bg:#123142;--c3d-bdr:#265b73;--c3d-bot:#0a1d26;--c3d-acc:#38bdf8}
+:root[data-theme=ocean] #s6 .c-mode{--c3d-bg:#282315;--c3d-bdr:#635022;--c3d-bot:#171208;--c3d-acc:#eab308}
+:root[data-theme=ocean] #s6 .c-load{--c3d-bg:#1e223d;--c3d-bdr:#464e82;--c3d-bot:#101224;--c3d-acc:#818cf8}
+:root[data-theme=ocean] #s6 .c-list{--c3d-bg:#0d2e2e;--c3d-bdr:#1f6161;--c3d-bot:#071a1a;--c3d-acc:#2dd4bf}
+:root[data-theme=ocean] #s6 .c-wa{--c3d-bg:#0f2e20;--c3d-bdr:#236143;--c3d-bot:#081a12;--c3d-acc:#34d399}
+:root[data-theme=ocean] #s6 .c-sum{--c3d-bg:linear-gradient(145deg,#135263,#0a2f3b);--c3d-bdr:#25788e;--c3d-bot:#061a21;--c3d-acc:#38bdf8}
+
+/* --- Theme Picker inside Menu Drawer --- */
+.menu-theme{
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed var(--line);
+}
+.menu-theme-title{
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--mute);
+  margin:0 0 6px 2px;
+}
+.theme-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+}
+.theme-chip{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:7px 4px;
+  font-size:.78rem;
+  font-weight:600;
+  border-radius:8px;
+  border:1.5px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+  cursor:pointer;
+}
+.theme-chip[aria-pressed="true"]{
+  border-color:var(--sun);
+  background:var(--panel);
+  color:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+.theme-dot{
+  width:11px;
+  height:11px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,.25);
+  flex-shrink:0;
+}
+
+/* --- Dynamic Auto Draw Animation Card inside #s6 --- */
+#s6 .c-diag{--c3d-bg:#eef4ff;--c3d-bdr:#b4c9f5;--c3d-bot:#6d8fd8;--c3d-acc:#1d4ed8}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) #s6 .c-diag{--c3d-bg:#13233d;--c3d-bdr:#2a4878;--c3d-bot:#0b1526;--c3d-acc:#60a5fa}
+}
+:root[data-theme=dark] #s6 .c-diag{--c3d-bg:#13233d;--c3d-bdr:#2a4878;--c3d-bot:#0b1526;--c3d-acc:#60a5fa}
+:root[data-theme=ocean] #s6 .c-diag{--c3d-bg:#0d2838;--c3d-bdr:#1f5875;--c3d-bot:#06161f;--c3d-acc:#38bdf8}
+#s6 .o-diag-svg{width:100%;height:auto;display:block;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+#s6 .o-diag-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+#s6 .o-diag-pill{font-size:.76rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--card);border:1px solid var(--c3d-bdr,var(--line));color:var(--ink)}
+#s6 .o-diag-svg .o-wire{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset .75s ease-in-out}
+#s6 .o-diag-svg .o-wire.drawn{stroke-dashoffset:0}
+#s6 .o-diag-svg .o-flow{fill:none;stroke-dasharray:8 10;opacity:0;transition:opacity .35s}
+#s6 .o-diag-svg.flow-on .o-flow{opacity:1}
+#s6 .o-diag-svg .o-flow{animation:dashMove 1.1s linear infinite}
+#s6 .o-diag-svg.flow-paused .o-flow,#s6 .o-diag-svg.flow-paused .o-spin{animation-play-state:paused}
+#s6 .o-diag-svg .o-spin{transform-origin:center;transform-box:fill-box;animation:spin 2.4s linear infinite}
+#s6 .c-diag .diag-ctrl button{border-radius:10px;border-bottom-width:4px}
+#s6 .c-diag .diag-ctrl button:active{transform:translateY(2px);border-bottom-width:2px}
+
+/* --- Zoomable Diagram Card & Fullscreen Modal --- */
+#s6 .c-diag-wrap{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  border:1.5px solid var(--c3d-bdr,var(--line));
+  background:var(--bg);
+}
+#s6 .o-diag-tap{
+  position:relative;
+  display:block;
+  cursor:zoom-in;
+}
+#s6 .o-diag-zoom-hint{
+  position:absolute;
+  top:8px;
+  right:8px;
+  background:rgba(16,36,58,.82);
+  color:#fff;
+  font-size:.74rem;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:999px;
+  pointer-events:none;
+  border:1px solid rgba(255,255,255,.22);
+}
+#s6 .diag-ctrl-3{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:6px;
+  margin-top:10px;
+}
+#s6 .diag-ctrl-3 button{
+  padding:7px 6px;
+  font-size:.82rem;
+  font-weight:700;
+  border-radius:10px;
+  border-bottom-width:4px;
+}
+#s6 .diag-ctrl-3 button:active{transform:translateY(2px);border-bottom-width:2px}
+#s6 .btn-zoom-open{
+  background:linear-gradient(180deg,#2563eb,#1d4ed8);
+  color:#fff;
+  border-color:#1e40af;
+  border-bottom-color:#172554;
+}
+
+/* Fullscreen Zoom Modal */
+.zoom-modal{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:rgba(6,14,24,.94);
+  display:flex;
+  flex-direction:column;
+  padding:env(safe-area-inset-top,10px) 10px env(safe-area-inset-bottom,10px);
+}
+.zoom-modal[hidden]{display:none}
+.zoom-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 4px 10px;
+  color:#fff;
+}
+.zoom-bar-title{
+  font-size:.95rem;
+  font-weight:700;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.zoom-close{
+  width:auto;
+  min-width:42px;
+  padding:6px 12px;
+  font-size:.95rem;
+  font-weight:700;
+  border-radius:8px;
+  background:#ef4444;
+  color:#fff;
+  border:1px solid #dc2626;
+}
+.zoom-stage{
+  flex:1;
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+  background:var(--bg);
+  border:1.5px solid var(--line);
+  touch-action:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.zoom-inner{
+  width:100%;
+  max-width:760px;
+  transform-origin:center center;
+  will-change:transform;
+  user-select:none;
+}
+.zoom-inner svg{
+  width:100%;
+  height:auto;
+  display:block;
+}
+.zoom-controls{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1fr;
+  gap:8px;
+  padding-top:10px;
+}
+.zoom-controls button{
+  padding:10px 6px;
+  font-size:.9rem;
+  font-weight:700;
+  border-radius:10px;
+  background:var(--card);
+  color:var(--ink);
+  border:1.5px solid var(--line);
+  border-bottom:3px solid var(--panel);
+}
+.zoom-controls button:active{transform:translateY(1px)}
+.zoom-level-badge{
+  position:absolute;
+  bottom:8px;
+  left:8px;
+  background:rgba(16,36,58,.82);
+  color:#fff;
+  font-size:.76rem;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:999px;
+  pointer-events:none;
+}
+.zoom-modal .o-wire{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:0}
+.zoom-modal .o-flow{fill:none;stroke-dasharray:8 10;opacity:1;animation:dashMove 1.1s linear infinite}
+.zoom-modal .o-spin{transform-origin:center;transform-box:fill-box;animation:spin 2.4s linear infinite}
+
+/* --- Home Page Live 3D Diagram View (matches Zoom View) --- */
+.home-diag-card{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:var(--bg);
+}
+/* --- Home Quick Auto-Calculator Bar --- */
+.home-quick-box{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-bottom:3px solid var(--panel);
+  border-radius:12px;
+  padding:10px;
+  box-shadow:0 4px 12px -6px rgba(0,0,0,.22);
+}
+.home-quick-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+}
+.home-quick-grid label{
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--mute);
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.home-quick-grid input,
+.home-quick-grid select{
+  padding:7px 6px;
+  font-size:.95rem;
+  font-weight:700;
+  text-align:center;
+  border-radius:8px;
+  border:1.5px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+}
+.home-quick-res{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed var(--line);
+}
+.hq-pill{
+  background:var(--panel);
+  color:#fff;
+  border-radius:8px;
+  padding:6px 4px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
+.hq-pill span{
+  font-size:.66rem;
+  color:#cbd8e5;
+  line-height:1.2;
+}
+.hq-pill b{
+  font-size:.8rem;
+  color:var(--sun);
+  line-height:1.25;
+}
+.home-diag-stage{
+  position:relative;
+  height:min(52vh, 360px);
+  min-height:275px;
+  overflow:hidden;
+  border-radius:14px;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  touch-action:none;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding-top:10px;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.22);
+}
+.diag-tap-part{
+  cursor:pointer;
+  transition:filter .15s ease;
+}
+.diag-tap-part:hover{
+  filter:brightness(1.12);
+}
+.part-hint{
+  font-size:.76rem;
+  color:var(--mute);
+  text-align:center;
+  margin:-2px 0 0;
+}
+/* Quick Interactive Popup Modal for Solar / Battery / Load */
+.part-modal{
+  position:fixed;
+  inset:0;
+  z-index:220;
+  background:rgba(5,12,22,.68);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.part-modal[hidden]{display:none}
+.part-modal-card{
+  width:100%;
+  max-width:340px;
+  background:var(--card);
+  color:var(--ink);
+  border:1.5px solid var(--line);
+  border-bottom:4px solid var(--sun);
+  border-radius:14px;
+  padding:16px;
+  box-shadow:0 18px 36px -10px rgba(0,0,0,.55);
+}
+.part-modal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:12px;
+}
+.part-modal-head h3{
+  margin:0;
+  font-size:1.05rem;
+  color:var(--ink);
+}
+.part-modal-close{
+  width:34px;
+  height:34px;
+  padding:0;
+  border-radius:8px;
+  background:var(--bg);
+  color:var(--ink);
+  border:1px solid var(--line);
+  font-weight:700;
+  font-size:1rem;
+  flex-shrink:0;
+}
+.part-fields{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.part-fields label{
+  font-size:.86rem;
+  font-weight:700;
+  color:var(--mute);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.part-fields input,
+.part-fields select{
+  padding:10px;
+  font-size:1rem;
+  font-weight:700;
+  border-radius:8px;
+  border:1.5px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+}
+.part-info-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:4px;
+}
+.part-info-pill{
+  background:var(--panel);
+  color:#fff;
+  border-radius:8px;
+  padding:8px 6px;
+  text-align:center;
+}
+.part-info-pill span{
+  display:block;
+  font-size:.7rem;
+  color:#cbd8e5;
+}
+.part-info-pill b{
+  display:block;
+  font-size:.9rem;
+  color:var(--sun);
+  margin-top:2px;
+}
+.part-done-btn{
+  margin-top:14px;
+  padding:10px;
+  font-weight:700;
+  font-size:.95rem;
+  background:var(--sun);
+  color:#10243a;
+  border:1px solid #d49a12;
+  border-bottom:3px solid #a67808;
+  border-radius:10px;
+}
+.home-diag-inner{
+  width:104%;
+  max-width:780px;
+  transform-origin:center top;
+  will-change:transform;
+  user-select:none;
+}
+.home-diag-inner svg{
+  width:100%;
+  height:auto;
+  display:block;
+}
+.home-diag-stage .o-wire{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:0}
+.home-diag-stage .o-flow{fill:none;stroke-dasharray:8 10;opacity:1;animation:dashMove 1.1s linear infinite}
+.home-diag-stage .o-spin{transform-origin:center;transform-box:fill-box;animation:spin 2.4s linear infinite}
+.home-diag-controls{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1fr;
+  gap:8px;
+}
+.home-diag-controls button{
+  padding:10px 6px;
+  font-size:.9rem;
+  font-weight:700;
+  border-radius:10px;
+  background:var(--card);
+  color:var(--ink);
+  border:1.5px solid var(--line);
+  border-bottom:3px solid var(--panel);
+}
+.home-diag-controls button:active{transform:translateY(1px)}
+
+
+/* --- Compact Topbar with Quick Inputs at Very Top (v21) --- */
+main{padding:8px 10px 10px}
+.topbar-compact{
+  display:flex;
+  align-items:flex-end;
+  gap:6px;
+  padding-bottom:8px;
+  margin-bottom:8px;
+  border-bottom:3px solid var(--sun);
+}
+.top-quick-grid{
+  flex:1;
+  min-width:0;
+  display:grid;
+  grid-template-columns:1.05fr 1fr 1fr;
+  gap:5px;
+}
+.top-quick-grid label{
+  font-size:.7rem;
+  font-weight:700;
+  color:var(--mute);
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  line-height:1.15;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.top-quick-grid input,
+.top-quick-grid select{
+  padding:6px 4px;
+  font-size:.92rem;
+  font-weight:700;
+  text-align:center;
+  border-radius:8px;
+  border:1.5px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  height:36px;
+}
+.topbar-compact .menu-btn{
+  width:40px;
+  height:36px;
+  font-size:1.2rem;
+  border-radius:8px;
+}
+.compact-res{
+  margin-top:0 !important;
+  padding-top:0 !important;
+  border-top:0 !important;
+  gap:5px !important;
+}
+.compact-res .hq-pill{
+  padding:5px 3px;
+  border-radius:8px;
+}
+.compact-res .hq-pill span{
+  font-size:.63rem;
+}
+.compact-res .hq-pill b{
+  font-size:.76rem;
+}
+.home-diag-card{
+  gap:8px;
+}
+.home-diag-stage{
+  height:min(68vh, 520px);
+  min-height:380px;
+  align-items:center;
+  padding-top:4px;
+}
+
+
+/* --- v22: Full-Fill Portrait Draw Animation Stage --- */
+.home-diag-stage{
+  height:min(70vh, 560px) !important;
+  min-height:420px !important;
+  padding:4px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+.home-diag-inner{
+  width:100% !important;
+  height:100% !important;
+  max-width:460px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  transform-origin:center center !important;
+}
+.home-diag-inner svg{
+  width:100% !important;
+  height:100% !important;
+  display:block !important;
+}
+
+</style>
+</head>
+<body>
+<main>
+<header class="topbar topbar-compact">
+  <div class="top-quick-grid">
+    <label>ব্যাটারি ভোল্ট
+      <select id="hqVolt">
+        <option value="12" selected>12V</option>
+        <option value="24">24V</option>
+        <option value="48">48V</option>
+      </select>
+    </label>
+    <label>অ্যাম্পিয়ার (Ah)
+      <input id="hqAh" type="number" value="200" min="10" step="10" inputmode="numeric">
+    </label>
+    <label>লোড (ওয়াট)
+      <input id="hqLoad" type="number" value="255" min="5" step="5" inputmode="numeric">
+    </label>
+  </div>
+  <span id="activeLabel" hidden>হোম</span>
+  <button id="menuBtn" class="menu-btn" type="button" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="menuDrawer">☰</button>
+  <div id="menuDrawer" class="menu-drawer" hidden>
+    <nav>
+      <button data-s="s0" aria-pressed="true">হোম</button>
+      <button data-s="s1" aria-pressed="false">লোড হিসাব</button>
+      <button data-s="s2" aria-pressed="false">ব্যাটারি হিসাব</button>
+      <button data-s="s3" aria-pressed="false">প্যানেল ও কন্ট্রোলার</button>
+      <button data-s="s4" aria-pressed="false">DC সিস্টেম</button>
+      <button data-s="s5" aria-pressed="false">শুধু সোলার DC (ব্যাটারি ও ইনভার্টার ছাড়া)</button>
+      <button data-s="s6" aria-pressed="false">কাস্টমার অর্ডার ও WhatsApp এস্টিমেট</button>
+    </nav>
+    <div class="menu-theme">
+      <div class="menu-theme-title">থিম পছন্দ করুন</div>
+      <div class="theme-grid" role="group" aria-label="থিম নির্বাচন">
+        <button type="button" class="theme-chip" data-theme="light" aria-pressed="false"><span class="theme-dot" style="background:#eef3f8"></span>হালকা</button>
+        <button type="button" class="theme-chip" data-theme="dark" aria-pressed="false"><span class="theme-dot" style="background:#0c1825"></span>ডার্ক</button>
+        <button type="button" class="theme-chip" data-theme="green" aria-pressed="false"><span class="theme-dot" style="background:#134e3a"></span>সবুজ</button>
+        <button type="button" class="theme-chip" data-theme="warm" aria-pressed="false"><span class="theme-dot" style="background:#d98a16"></span>ওয়ার্ম</button>
+        <button type="button" class="theme-chip" data-theme="ocean" aria-pressed="false"><span class="theme-dot" style="background:#0f4c5c"></span>ওশান</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="s0">
+<div class="home-diag-card">
+  <div class="home-quick-res compact-res" id="hqRes" aria-live="polite">
+    <div class="hq-pill"><span>প্যানেল</span><b id="hqPanelOut">—</b></div>
+    <div class="hq-pill"><span>কন্ট্রোলার</span><b id="hqCtrlOut">—</b></div>
+    <div class="hq-pill"><span>লোড MCB</span><b id="hqMcbOut">—</b></div>
+    <div class="hq-pill"><span>ব্যাকআপ</span><b id="hqBakOut">—</b></div>
+  </div>
+  <div id="homeZoomStage" class="home-diag-stage" aria-label="সোলার কানেকশন ডায়াগ্রাম">
+    <div id="homeZoomInner" class="home-diag-inner">
+      <svg id="homeDiagSvg" viewBox="0 0 380 510" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D সোলার কানেকশন ডায়াগ্রাম"></svg>
+    </div>
+    <span id="homeZoomBadge" class="zoom-level-badge">১০০%</span>
+  </div>
+  <p class="part-hint">সোলার, ব্যাটারি বা লোডের ওপর ট্যাপ করলে আলাদা অপশন খুলবে।</p>
+  <div class="home-diag-controls">
+    <button id="homeZoomOut" type="button">− ছোট</button>
+    <button id="homeZoomIn" type="button">+ বড়</button>
+    <button id="homeZoomReset" type="button">রিসেট</button>
+    <button id="homeDiagReplay" type="button" style="background:var(--sun);color:#10243a;border-color:var(--sun)">↻ আঁকুন</button>
+  </div>
+</div>
+</section>
+
+<section id="s1" hidden>
+<h2>আপনার যন্ত্রপাতি</h2>
+<div id="rows"></div>
+<button id="add" style="margin-top:8px">+ আরেকটি যন্ত্র যোগ করুন</button>
+<h2>সিস্টেম সেটিং</h2>
+<div class="set">
+<label>দিনে কড়া রোদ (ঘণ্টা)<input id="sun" type="number" value="4.5" min="1" step="0.5"></label>
+<label>ব্যাটারি থেকে চলবে (%)<input id="bk" type="number" value="100" min="0" max="100"></label>
+<label>সিস্টেম ভোল্ট<select id="v"><option>12</option><option selected>24</option><option>48</option></select></label>
+<label>ব্যাটারির ধরন<select id="t"><option value="0.5">টিউবুলার</option><option value="0.8">লিথিয়াম</option></select></label>
+<label>প্রতিটি প্যানেল (ওয়াট)<input id="pw" type="number" value="330" min="10"></label>
+</div>
+<div id="out" aria-live="polite"></div>
+<p>এটি আনুমানিক হিসাব। ধরা হয়েছে প্যানেল সিস্টেমের দক্ষতা ৭৫% ও ইনভার্টারের ৮৫%। ফ্রিজ বা মোটরের চালু হওয়ার সময় ২–৩ গুণ বেশি শক্তি লাগে, তাই ইনভার্টার বড় নিন। কেনা ও লাগানোর আগে অভিজ্ঞ টেকনিশিয়ানকে দেখান।</p>
+</section>
+
+<section id="s2" hidden>
+<h2>ব্যাটারি অনুযায়ী কত সোলার লাগবে</h2>
+<div class="set">
+<label>ব্যাটারি ভোল্ট<select id="bv"><option>12</option><option>24</option><option>48</option></select></label>
+<label>ব্যাটারি অ্যাম্পিয়ার (Ah)<input id="ba" type="number" value="200" min="1"></label>
+<label>ব্যাটারির ধরন<select id="bt"><option value="0.5">টিউবুলার</option><option value="0.8">লিথিয়াম</option></select></label>
+<label>দিনে কড়া রোদ (ঘণ্টা)<input id="bs" type="number" value="4.5" min="1" step="0.5"></label>
+<label>চার্জিং অ্যাম্পিয়ার (A)<input id="ca" type="number" value="20" min="1"></label>
+</div>
+<div id="out2" aria-live="polite"></div>
+<p id="how"></p>
+<div class="diag-box">
+  <h3 style="margin-top:0">সোলার দিয়ে ব্যাটারি চার্জিং ডায়াগ্রাম (Draw Animation)</h3>
+  <svg id="batSvg" class="diag-svg flow-on" viewBox="0 0 500 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="সোলার প্যানেল থেকে চার্জ কন্ট্রোলারের মাধ্যমে ব্যাটারি চার্জিং অ্যানিমেশন">
+    <!-- Sun -->
+    <g class="sun-pulse-bat">
+      <circle cx="52" cy="34" r="14" fill="#f2b21b"/>
+      <g stroke="#f2b21b" stroke-width="2.5" stroke-linecap="round">
+        <line x1="52" y1="10" x2="52" y2="16"/>
+        <line x1="52" y1="52" x2="52" y2="58"/>
+        <line x1="28" y1="34" x2="34" y2="34"/>
+        <line x1="70" y1="34" x2="76" y2="34"/>
+        <line x1="35" y1="17" x2="40" y2="22"/>
+        <line x1="64" y1="46" x2="69" y2="51"/>
+        <line x1="69" y1="17" x2="64" y2="22"/>
+        <line x1="40" y1="46" x2="35" y2="51"/>
+      </g>
+    </g>
+
+    <!-- 1. Solar Panel -->
+    <g>
+      <rect x="20" y="76" width="96" height="122" rx="6" fill="#123a63" stroke="#2b435c" stroke-width="2"/>
+      <g stroke="#7db2e8" stroke-width="1">
+        <line x1="52" y1="76" x2="52" y2="198"/>
+        <line x1="84" y1="76" x2="84" y2="198"/>
+        <line x1="20" y1="106" x2="116" y2="106"/>
+        <line x1="20" y1="137" x2="116" y2="137"/>
+        <line x1="20" y1="168" x2="116" y2="168"/>
+      </g>
+      <text x="68" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">সোলার প্যানেল</text>
+      <text x="122" y="110" font-size="11" font-weight="700" fill="#d93025">+</text>
+      <text x="122" y="176" font-size="12" font-weight="700" fill="#1a73e8">−</text>
+    </g>
+
+    <!-- 2. PV DC Fuse / MCB -->
+    <g>
+      <rect x="140" y="88" width="48" height="38" rx="5" fill="#fff8e6" stroke="#d99a00" stroke-width="2"/>
+      <line x1="147" y1="107" x2="181" y2="107" stroke="#d93025" stroke-width="2.5"/>
+      <circle cx="152" cy="107" r="3" fill="#d99a00"/>
+      <circle cx="176" cy="107" r="3" fill="#d99a00"/>
+      <text x="164" y="79" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">DC MCB</text>
+    </g>
+
+    <!-- 3. Charge Controller (MPPT / PWM) -->
+    <g>
+      <rect x="210" y="78" width="106" height="120" rx="8" fill="#1c4d80" stroke="#f2b21b" stroke-width="2.5"/>
+      <rect x="233" y="96" width="60" height="28" rx="4" fill="#0f2942" stroke="#7db2e8" stroke-width="1"/>
+      <text x="263" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4ade80">CHG ON</text>
+      <text x="263" y="144" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">চার্জ কন্ট্রোলার</text>
+      <text x="263" y="160" text-anchor="middle" font-size="9" fill="#f2b21b">(MPPT / PWM)</text>
+      <text x="215" y="111" font-size="8" fill="#ffb4ab">PV+</text>
+      <text x="215" y="177" font-size="8" fill="#a8d1ff">PV−</text>
+      <text x="311" y="111" text-anchor="end" font-size="8" fill="#ffb4ab">BAT+</text>
+      <text x="311" y="177" text-anchor="end" font-size="8" fill="#a8d1ff">BAT−</text>
+    </g>
+
+    <!-- 4. Battery DC Fuse / Breaker -->
+    <g>
+      <rect x="336" y="88" width="46" height="38" rx="5" fill="#fff8e6" stroke="#d99a00" stroke-width="2"/>
+      <line x1="343" y1="107" x2="375" y2="107" stroke="#d93025" stroke-width="2.5"/>
+      <circle cx="348" cy="107" r="3" fill="#d99a00"/>
+      <circle cx="370" cy="107" r="3" fill="#d99a00"/>
+      <text x="359" y="79" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">ফিউজ</text>
+    </g>
+
+    <!-- 5. Battery with animated charge level -->
+    <g>
+      <!-- Terminals -->
+      <rect x="415" y="112" width="16" height="10" rx="2" fill="#d93025"/>
+      <rect x="449" y="112" width="16" height="10" rx="2" fill="#1a73e8"/>
+      <!-- Body -->
+      <rect x="402" y="122" width="76" height="84" rx="7" fill="#1e293b" stroke="#475569" stroke-width="2.5"/>
+      <!-- Inner level container -->
+      <rect x="412" y="136" width="56" height="64" rx="3" fill="#0f172a"/>
+      <!-- Animated charge bar -->
+      <rect class="bat-fill" x="414" y="138" width="52" height="60" rx="2" fill="#22c55e"/>
+      <text x="423" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#d93025">+</text>
+      <text x="457" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#1a73e8">−</text>
+      <text x="440" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">ব্যাটারি</text>
+    </g>
+
+    <!-- Base Wires (Drawn sequentially) -->
+    <!-- Battery first (safe practice) -->
+    <path id="bw1" class="wire-draw drawn" stroke="#d93025" stroke-width="3.5" d="M 316 107 L 336 107"/>
+    <path id="bw2" class="wire-draw drawn" stroke="#d93025" stroke-width="3.5" d="M 382 107 L 423 107 L 423 112"/>
+    <path id="bw3" class="wire-draw drawn" stroke="#1a73e8" stroke-width="3.5" d="M 316 173 L 392 173 L 392 242 L 486 242 L 486 117 L 465 117"/>
+    <!-- Solar panel to controller -->
+    <path id="bw4" class="wire-draw drawn" stroke="#d93025" stroke-width="3.5" d="M 116 107 L 140 107"/>
+    <path id="bw5" class="wire-draw drawn" stroke="#d93025" stroke-width="3.5" d="M 188 107 L 210 107"/>
+    <path id="bw6" class="wire-draw drawn" stroke="#1a73e8" stroke-width="3.5" d="M 210 173 L 116 173"/>
+
+    <!-- Animated Current Flow Overlay -->
+    <path class="flow-pos" stroke="#ffe082" stroke-width="2" d="M 116 107 L 210 107"/>
+    <path class="flow-pos" stroke="#ffe082" stroke-width="2" d="M 316 107 L 423 107 L 423 112"/>
+    <path class="flow-neg" stroke="#90caf9" stroke-width="2" d="M 465 117 L 486 117 L 486 242 L 392 242 L 392 173 L 316 173"/>
+    <path class="flow-neg" stroke="#90caf9" stroke-width="2" d="M 210 173 L 116 173"/>
+
+    <!-- Legend -->
+    <line x1="22" y1="264" x2="46" y2="264" stroke="#d93025" stroke-width="3.5"/>
+    <text x="52" y="268" font-size="10.5" fill="currentColor">পজিটিভ (+)</text>
+    <line x1="126" y1="264" x2="150" y2="264" stroke="#1a73e8" stroke-width="3.5"/>
+    <text x="156" y="268" font-size="10.5" fill="currentColor">নেগেটিভ (−)</text>
+  </svg>
+  <div id="batStepCap" class="step-cap">নিরাপদ নিয়ম: আগে ব্যাটারি চার্জ কন্ট্রোলারে লাগান, পরে সোলার প্যানেল।</div>
+  <div class="diag-ctrl">
+    <button id="replayBatDraw" type="button">↻ পুনরায় আঁকুন (Draw)</button>
+    <button id="toggleBatFlow" type="button" class="sec">⏸ অ্যানিমেশন থামান</button>
+  </div>
+</div>
+</section>
+
+<section id="s3" hidden>
+<h2>সোলার প্যানেল</h2>
+<p><b>মনো:</b> দক্ষতা বেশি, কম জায়গায় বেশি বিদ্যুৎ, দাম সাধারণত বেশি।<br><b>পলি:</b> দক্ষতা কিছুটা কম, দাম সাধারণত কম।<br>প্যানেল দক্ষিণমুখী করে, ছায়াহীন জায়গায় প্রায় ২৩° কাত করে বসান এবং নিয়মিত পরিষ্কার করুন।</p>
+<h2>চার্জ কন্ট্রোলার</h2>
+<p>কন্ট্রোলার ব্যাটারিকে অতিরিক্ত চার্জ হওয়া থেকে বাঁচায়।<br><b>PWM:</b> সস্তা, ছোট সিস্টেমের জন্য। প্যানেলের ভোল্ট ব্যাটারির সাথে মিলতে হয়।<br><b>MPPT:</b> দাম বেশি, তবে বেশি বিদ্যুৎ তোলে এবং বেশি ভোল্টের প্যানেল ব্যবহার করা যায়।<br>কেনার আগে কন্ট্রোলারের অ্যাম্পিয়ার, ব্যাটারি ভোল্ট ও সর্বোচ্চ ইনপুট ভোল্ট মিলিয়ে নিন।</p>
+</section>
+
+<section id="s4" hidden>
+<h2>ইনভার্টার ছাড়া DC সিস্টেম (ব্যাটারি ছাড়া)</h2>
+<p><b>সোলার প্যানেল → ফিউজ → DC-DC ভোল্টেজ রেগুলেটর → সুইচ → DC যন্ত্র</b></p>
+<div id="out4"></div>
+<h2>ব্যবহারের নিয়ম</h2>
+<p>১. সব যন্ত্র DC হতে হবে এবং ভোল্ট সিস্টেমের সাথে মিলতে হবে। ১২V যন্ত্র সরাসরি ২৪ V-এ দেবেন না।<br>২. প্যানেল সরাসরি যন্ত্রে দেবেন না। ১২V প্যানেলের ভোল্ট ২০V-এর বেশি হতে পারে, তাই রেগুলেটর দিন।<br>৩. রেগুলেটরের ইনপুট ভোল্ট প্যানেলের সর্বোচ্চ (Voc) ভোল্টের চেয়ে বেশি হতে হবে।<br>৪. + ও − উল্টা করবেন না। প্যানেলের + তারে ফিউজ দিন।<br>৫. রাতে চলবে না, মেঘ বা ছায়ায় কমবে বা বন্ধ হবে।</p>
+</section>
+
+<section id="s5" hidden>
+<h2>সরাসরি DC সোলার হিসাব (ব্যাটারি ও ইনভার্টার ছাড়া)</h2>
+<p>দিনের বেলা সরাসরি সোলার প্যানেল দিয়ে DC ফ্যান, DC LED লাইট, DC পাম্প বা মোবাইল চার্জার চালানোর জন্য আলাদা হিসাব ও পূর্ণাঙ্গ গাইড।</p>
+
+<div class="set">
+  <label>DC যন্ত্রের ভোল্ট<select id="dv">
+    <option value="5">5V (USB / রাউটার / চার্জার)</option>
+    <option value="12" selected>12V (ফ্যান / LED লাইট / পাম্প)</option>
+    <option value="24">24V (বড় ফ্যান / পাম্প)</option>
+    <option value="48">48V (হাই-পাওয়ার DC)</option>
+  </select></label>
+  <label>মোট লোড (ওয়াট)<input id="dw" type="number" value="40" min="1"></label>
+  <label>প্যানেলের Voc (সর্বোচ্চ ভোল্ট)<input id="dvoc" type="number" value="22" min="6"></label>
+  <label>তারের দৈর্ঘ্য (এক দিকে, মিটার)<input id="dlen" type="number" value="5" min="1"></label>
+</div>
+<div id="out5" aria-live="polite"></div>
+
+<div class="card">
+  <h3>১. যা যা লাগবে (প্রয়োজনীয় যন্ত্রাংশ)</h3>
+  <ul>
+    <li><b>সোলার প্যানেল:</b> মোট DC লোডের চেয়ে অন্তত ৩০%–৪০% বেশি ওয়াটের প্যানেল (মেঘ/গরমে ভোল্ট ও ওয়াট কিছুটা কমে)।</li>
+    <li><b>DC-DC Buck কনভার্টার / ভোল্টেজ রেগুলেটর:</b> প্যানেলের ভোল্ট (যেমন ১৮V–২২V) কমিয়ে স্থির ৫V / ১২V / ২৪V করে দেয়। এর ইনপুট ভোল্ট অবশ্যই প্যানেলের <b>Voc</b>-এর চেয়ে বেশি হতে হবে।</li>
+    <li><b>DC ফিউজ বা DC MCB (ব্রেকার):</b> প্যানেল থেকে আসা পজিটিভ (+) তারে লাগাতে হয়। (AC ব্রেকার DC-তে ব্যবহার করবেন না)।</li>
+    <li><b>ব্লকিং ডায়োড (ঐচ্ছিক তবে ভালো):</b> যেমন Schottky diode (10A–20A), যাতে উল্টা কারেন্ট প্যানেলে ফিরে না যায় বা ভুল কানেকশনে যন্ত্র নষ্ট না হয়।</li>
+    <li><b>DC সুইচ ও উপযুক্ত তার:</b> অ্যাম্পিয়ার অনুযায়ী মোটা কপার তার (সরু তার গরম হয়ে গলে যেতে পারে)।</li>
+    <li><b>MC4 কানেক্টর ও জংশন বক্স:</b> প্যানেলের তার বৃষ্টির পানি ও শর্ট-সার্কিট থেকে সুরক্ষিত রাখার জন্য।</li>
+  </ul>
+</div>
+
+<div class="diag-box">
+  <h3 style="margin-top:0">অ্যানিমেটেড কানেকশন ডায়াগ্রাম (Draw Animation)</h3>
+  <svg id="dcSvg" class="diag-svg flow-on" viewBox="0 0 500 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ব্যাটারি ছাড়া সরাসরি সোলার DC কানেকশন অ্যানিমেশন">
+    <!-- Sun -->
+    <g class="sun-pulse">
+      <circle cx="52" cy="34" r="14" fill="#f2b21b"/>
+      <g stroke="#f2b21b" stroke-width="2.5" stroke-linecap="round">
+        <line x1="52" y1="10" x2="52" y2="16"/>
+        <line x1="52" y1="52" x2="52" y2="58"/>
+        <line x1="28" y1="34" x2="34" y2="34"/>
+        <line x1="70" y1="34" x2="76" y2="34"/>
+        <line x1="35" y1="17" x2="40" y2="22"/>
+        <line x1="64" y1="46" x2="69" y2="51"/>
+        <line x1="69" y1="17" x2="64" y2="22"/>
+        <line x1="40" y1="46" x2="35" y2="51"/>
+      </g>
+    </g>
+
+    <!-- 1. Solar Panel -->
+    <g>
+      <rect x="20" y="76" width="96" height="122" rx="6" fill="#123a63" stroke="#2b435c" stroke-width="2"/>
+      <g stroke="#7db2e8" stroke-width="1">
+        <line x1="52" y1="76" x2="52" y2="198"/>
+        <line x1="84" y1="76" x2="84" y2="198"/>
+        <line x1="20" y1="106" x2="116" y2="106"/>
+        <line x1="20" y1="137" x2="116" y2="137"/>
+        <line x1="20" y1="168" x2="116" y2="168"/>
+      </g>
+      <text x="68" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">সোলার প্যানেল</text>
+      <text x="122" y="110" font-size="11" font-weight="700" fill="#d93025">+</text>
+      <text x="122" y="176" font-size="12" font-weight="700" fill="#1a73e8">−</text>
+    </g>
+
+    <!-- 2. MC4 Connector -->
+    <g>
+      <rect x="142" y="99" width="28" height="16" rx="3" fill="#475569"/>
+      <rect x="142" y="165" width="28" height="16" rx="3" fill="#475569"/>
+      <text x="156" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">MC4</text>
+    </g>
+
+    <!-- 3. DC Fuse / MCB (on Positive wire) -->
+    <g>
+      <rect x="192" y="88" width="52" height="38" rx="5" fill="#fff8e6" stroke="#d99a00" stroke-width="2"/>
+      <line x1="200" y1="107" x2="236" y2="107" stroke="#d93025" stroke-width="2.5"/>
+      <circle cx="206" cy="107" r="3" fill="#d99a00"/>
+      <circle cx="230" cy="107" r="3" fill="#d99a00"/>
+      <text x="218" y="79" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">DC ফিউজ/MCB</text>
+    </g>
+
+    <!-- 4. DC-DC Regulator (Buck Converter) -->
+    <g>
+      <rect x="270" y="86" width="90" height="106" rx="7" fill="#1c4d80" stroke="#f2b21b" stroke-width="2"/>
+      <text x="315" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">DC-DC</text>
+      <text x="315" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f2b21b">রেগুলেটর</text>
+      <text x="315" y="154" text-anchor="middle" font-size="8.5" fill="#cbd8e5">(Buck)</text>
+      <text x="275" y="111" font-size="8" fill="#ffb4ab">IN+</text>
+      <text x="275" y="177" font-size="8" fill="#a8d1ff">IN−</text>
+      <text x="355" y="111" text-anchor="end" font-size="8" fill="#ffb4ab">OUT+</text>
+      <text x="355" y="177" text-anchor="end" font-size="8" fill="#a8d1ff">OUT−</text>
+    </g>
+
+    <!-- 5. DC Switch -->
+    <g>
+      <rect x="378" y="92" width="32" height="30" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+      <line x1="384" y1="112" x2="404" y2="100" stroke="#d93025" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="394" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">সুইচ</text>
+    </g>
+
+    <!-- 6. DC Device (Fan + LED indicator) -->
+    <g>
+      <rect x="412" y="160" width="66" height="90" rx="8" fill="#eef7f1" stroke="#2e7d4f" stroke-width="2"/>
+      <g class="fan-spin">
+        <ellipse cx="438" cy="190" rx="5" ry="11" fill="#2e7d4f"/>
+        <ellipse cx="438" cy="214" rx="5" ry="11" fill="#2e7d4f"/>
+        <ellipse cx="426" cy="202" rx="11" ry="5" fill="#2e7d4f"/>
+        <ellipse cx="450" cy="202" rx="11" ry="5" fill="#2e7d4f"/>
+      </g>
+      <circle cx="438" cy="202" r="4" fill="#10243a"/>
+      <circle cx="464" cy="176" r="6" fill="#f2b21b" stroke="#b89214" stroke-width="1"/>
+      <text x="445" y="268" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">DC যন্ত্র</text>
+    </g>
+
+    <!-- Drawn Base Wires -->
+    <!-- Positive (+) red wire segments -->
+    <path id="wp1" class="wire-draw drawn" stroke="#d93025" stroke-width="3.5" d="M 116 107 L 142 107"/>
+    <path id="wp2" class="wire-draw drawn" stroke="#d93025" stroke-width="3.5" d="M 170 107 L 192 107"/>
+    <path id="wp3" class="wire-draw drawn" stroke="#d93025" stroke-width="3.5" d="M 244 107 L 270 107"/>
+    <path id="wp4" class="wire-draw drawn" stroke="#d93025" stroke-width="3.5" d="M 360 107 L 378 107"/>
+    <path id="wp5" class="wire-draw drawn" stroke="#d93025" stroke-width="3.5" d="M 410 107 L 445 107 L 445 160"/>
+
+    <!-- Negative (−) blue/dark wire segments -->
+    <path id="wn1" class="wire-draw drawn" stroke="#1a73e8" stroke-width="3.5" d="M 412 222 L 385 222 L 385 173 L 360 173"/>
+    <path id="wn2" class="wire-draw drawn" stroke="#1a73e8" stroke-width="3.5" d="M 270 173 L 170 173"/>
+    <path id="wn3" class="wire-draw drawn" stroke="#1a73e8" stroke-width="3.5" d="M 142 173 L 116 173"/>
+
+    <!-- Animated Current Flow Overlay -->
+    <path class="flow-pos" stroke="#ffe082" stroke-width="2" d="M 116 107 L 270 107"/>
+    <path class="flow-pos" stroke="#ffe082" stroke-width="2" d="M 360 107 L 445 107 L 445 160"/>
+    <path class="flow-neg" stroke="#90caf9" stroke-width="2" d="M 412 222 L 385 222 L 385 173 L 360 173"/>
+    <path class="flow-neg" stroke="#90caf9" stroke-width="2" d="M 270 173 L 116 173"/>
+
+    <!-- Legend -->
+    <line x1="22" y1="264" x2="46" y2="264" stroke="#d93025" stroke-width="3.5"/>
+    <text x="52" y="268" font-size="10.5" fill="currentColor">পজিটিভ (+)</text>
+    <line x1="126" y1="264" x2="150" y2="264" stroke="#1a73e8" stroke-width="3.5"/>
+    <text x="156" y="268" font-size="10.5" fill="currentColor">নেগেটিভ (−)</text>
+  </svg>
+  <div id="stepCap" class="step-cap">লাল তার (+) এবং নীল তার (−) দিয়ে সরাসরি DC কারেন্ট প্রবাহ দেখানো হচ্ছে।</div>
+  <div class="diag-ctrl">
+    <button id="replayDraw" type="button">↻ পুনরায় আঁকুন (Draw)</button>
+    <button id="toggleFlow" type="button" class="sec">⏸ অ্যানিমেশন থামান</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3>২. কীভাবে সংযোগ করবেন (ধাপে ধাপে)</h3>
+  <div class="flow">
+    <span>সোলার প্যানেল</span><span class="arrow">→</span>
+    <span>MC4 কানেক্টর</span><span class="arrow">→</span>
+    <span>DC ফিউজ / MCB (+)</span><span class="arrow">→</span>
+    <span>DC-DC রেগুলেটর</span><span class="arrow">→</span>
+    <span>DC সুইচ</span><span class="arrow">→</span>
+    <span>DC যন্ত্র</span>
+  </div>
+  <ol>
+    <li><b>আগে প্যানেল ঢেকে রাখুন:</b> সংযোগ দেওয়ার সময় প্যানেল কাপড় দিয়ে ঢেকে রাখুন বা ছায়ায় রাখুন, যাতে কাজ করার সময় স্পার্ক না হয়।</li>
+    <li><b>রেগুলেটর সেট করুন:</b> যন্ত্র লাগানোর আগেই মাল্টিমিটার দিয়ে রেগুলেটরের আউটপুট ভোল্ট ঠিক (যেমন ১২.০V বা ৫.০V) আছে কি না পরীক্ষা করুন।</li>
+    <li><b>পজিটিভ (+) ও নেগেটিভ (−) মেলান:</b> প্যানেলের (+) তার ফিউজ/MCB হয়ে রেগুলেটরের <b>IN+</b> এ এবং (−) তার <b>IN−</b> এ দিন।</li>
+    <li><b>আউটপুট সংযোগ:</b> রেগুলেটরের <b>OUT+</b> তার DC সুইচ হয়ে যন্ত্রের (+) এ এবং <b>OUT−</b> তার যন্ত্রের (−) এ লাগান।</li>
+    <li><b>পরীক্ষা:</b> সব কানেকশন টাইট আছে নিশ্চিত করে প্যানেল রোদে দিন এবং সুইচ অন করুন।</li>
+  </ol>
+</div>
+
+<div class="card warn">
+  <h3>৩. নিরাপত্তার জন্য যা যা লাগবে</h3>
+  <div class="chk"><input type="checkbox"><span><b>সঠিক DC ফিউজ/MCB:</b> প্যানেলের (+) তারে লোডের অ্যাম্পিয়ারের ১.২৫–১.৫ গুণ মানের DC ফিউজ ব্যবহার করুন।</span></div>
+  <div class="chk"><input type="checkbox"><span><b>সঠিক ভোল্টেজ সুরক্ষা:</b> কখনোই প্যানেল সরাসরি ১২V বা ৫V যন্ত্রে লাগাবেন না (১২V প্যানেলের ওপেন ভোল্ট ১৮V–২২V হয়, এতে যন্ত্র পুড়ে যাবে)।</span></div>
+  <div class="chk"><input type="checkbox"><span><b>রিভার্স পোলারিটি সতর্কতা:</b> (+) ও (−) উল্টো লাগালে রেগুলেটর ও DC যন্ত্র সাথে সাথে নষ্ট হতে পারে। লাল তার (+) ও কালো তার (−) হিসেবে আলাদা রাখুন।</span></div>
+  <div class="chk"><input type="checkbox"><span><b>DC SPD (সার্জ প্রোটেকশন):</b> বড় বা ছাদে বসানো প্যানেলের জন্য বজ্রপাত/হাই-ভোল্টেজ থেকে বাঁচাতে DC SPD ও আর্থিং (Earthing) দিন।</span></div>
+  <div class="chk"><input type="checkbox"><span><b>পানির সুরক্ষা ও ঠান্ডা রাখা:</b> রেগুলেটর ও ফিউজ বৃষ্টি/আর্দ্রতা থেকে দূরে শুষ্ক জায়গায় রাখুন। রেগুলেটরের গায়ে বাতাস চলাচলের ব্যবস্থা রাখুন।</span></div>
+  <div class="chk"><input type="checkbox"><span><b>মোটর/ফ্যানের জন্য সতর্কতা:</b> মেঘ জমলে বা ছায়া পড়লে ভোল্ট কমে মোটর বারবার অন-অফ হতে পারে, তাই রেগুলেটরটি লোডের চেয়ে অন্তত ২৫%–৩০% বেশি অ্যাম্পিয়ারের নিন।</span></div>
+</div>
+
+<div class="card ok">
+  <h3>গুরুত্বপূর্ণ সীমাবদ্ধতা</h3>
+  <p style="margin:0">ব্যাটারি ছাড়া শুধু সোলারে <b>রাতে কোনো যন্ত্র চলবে না</b> এবং মেঘলা আকাশে বা সন্ধ্যায় আলো/গতি কমে যাবে বা বন্ধ হয়ে যাবে। তাই শুধু দিনের বেলার ফ্যান, লাইট, চার্জার বা পাম্পের জন্যই এটি উপযুক্ত।</p>
+</div>
+</section>
+<section id="s6" hidden>
+<h2>কাস্টমার অর্ডার ও ফুল ফিটিং এস্টিমেট</h2>
+<p>সহজে খুঁজে পাওয়ার জন্য প্রতিটি অংশ আলাদা রঙের 3D কার্ডে সাজানো হয়েছে।</p>
+
+<!-- Card 1: Customer Info (Blue) -->
+<div class="c3d c-cust">
+  <div class="c3d-head"><span class="c3d-badge">১</span><span>কাস্টমারের তথ্য</span></div>
+  <div class="set">
+    <label>কাস্টমারের নাম<input id="cName" type="text" placeholder="যেমন: রহিম উদ্দিন"></label>
+    <label>WhatsApp নম্বর<input id="cPhone" type="tel" placeholder="যেমন: 88017xxxxxxxx"></label>
+  </div>
+  <label style="margin-top:8px">ঠিকানা / এলাকা (ঐচ্ছিক)<input id="cAddr" type="text" placeholder="এলাকার নাম"></label>
+</div>
+
+<!-- Card 2: System Mode & Settings (Amber) -->
+<div class="c3d c-mode">
+  <div class="c3d-head"><span class="c3d-badge">২</span><span>সিস্টেমের ধরন ও সেটিং</span></div>
+  <div class="seg" role="group" aria-label="সিস্টেমের ধরন">
+    <button type="button" id="modeDC" aria-pressed="true">সব DC সিস্টেম</button>
+    <button type="button" id="modeAC" aria-pressed="false">AC সিস্টেম (ইনভার্টার সহ)</button>
+  </div>
+  <div class="set" id="dcOpts">
+    <label>ব্যাটারি লাগবে?<select id="dcBat">
+      <option value="no">না (ব্যাটারি ছাড়া শুধু দিনে)</option>
+      <option value="yes" selected>হ্যাঁ (ব্যাটারি সহ রাতেও চলবে)</option>
+    </select></label>
+    <label>সিস্টেম ভোল্ট<select id="oVolt">
+      <option value="12" selected>12V</option>
+      <option value="24">24V</option>
+      <option value="48">48V</option>
+    </select></label>
+    <label>দিনে কড়া রোদ (ঘণ্টা)<input id="oSun" type="number" value="4.5" min="1" step="0.5"></label>
+    <label>প্রতিটি প্যানেল (ওয়াট)<input id="oPW" type="number" value="330" min="10"></label>
+  </div>
+</div>
+
+<!-- Card 3: Appliances / Loads (Purple) -->
+<div class="c3d c-load">
+  <div class="c3d-head"><span class="c3d-badge">৩</span><span>কাস্টমার কী কী চালাবেন?</span></div>
+  <div class="preset-row" id="oPresets"></div>
+  <div id="oRows"></div>
+  <button type="button" id="oAdd" style="margin-top:4px">+ আরেকটি যন্ত্র যোগ করুন</button>
+</div>
+
+<!-- Card 4: Summary Result (Deep Navy 3D) -->
+<div id="oSum" class="c3d c-sum" aria-live="polite"></div>
+
+<!-- Card 5: Auto Fitting & Materials List (Teal) -->
+<div class="c3d c-list">
+  <button type="button" id="oListToggle" class="c3d-toggle" aria-expanded="false" aria-controls="oListBody">
+    <span class="c3d-toggle-left">
+      <span class="c3d-badge">৪</span>
+      <span>স্বয়ংক্রিয় ফুল ফিটিং ও মালামাল লিস্ট</span>
+    </span>
+    <span class="c3d-caret" aria-hidden="true">▾</span>
+  </button>
+  <div id="oListBody" class="c-list-body" hidden>
+    <p style="margin-top:0">পরিমাণ নিজে থেকেই হিসাব হয়েছে। পাশে দাম (৳) বসিয়ে দিন।</p>
+    <div class="est-head"><span>মালামালের নাম</span><span style="text-align:center">পরিমাণ</span><span style="text-align:right">দাম (৳)</span></div>
+    <div id="oList" style="margin-top:6px"></div>
+  </div>
+  <div class="total-bar"><span>মোট আনুমানিক খরচ</span><b id="oGrand">০ ৳</b></div>
+</div>
+
+<!-- Separate Zoomable Diagram Card -->
+<div class="c3d c-diag">
+  <div class="c3d-head"><span class="c3d-badge">৫</span><span>স্বয়ংক্রিয় কানেকশন ডায়াগ্রাম</span></div>
+  <p style="margin-top:0">ডায়াগ্রামে ট্যাপ করুন বা <b>“জুম করে দেখুন”</b> বাটনে চাপ দিয়ে বড় করে ও জুম করে দেখুন।</p>
+  <div id="oDiagMeta" class="o-diag-meta"></div>
+  <div class="c-diag-wrap">
+    <div id="oDiagTap" class="o-diag-tap" role="button" tabindex="0" aria-label="ডায়াগ্রাম জুম করে দেখুন">
+      <svg id="oDiagSvg" class="o-diag-svg" style="border:0;border-radius:0" viewBox="0 0 520 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="মালামালের লিস্ট অনুযায়ী স্বয়ংক্রিয় সোলার কানেকশন ডায়াগ্রাম"></svg>
+      <span class="o-diag-zoom-hint">🔍 জুম করুন</span>
+    </div>
+  </div>
+  <div id="oStepCap" class="step-cap">মালামাল অনুযায়ী ডায়াগ্রাম প্রস্তুত হচ্ছে...</div>
+  <div class="diag-ctrl-3">
+    <button id="oOpenZoom" type="button" class="btn-zoom-open">🔍 জুম করে দেখুন</button>
+    <button id="oReplayDraw" type="button">↻ পুনরায় আঁকুন</button>
+    <button id="oToggleFlow" type="button" class="sec">⏸ থামান</button>
+  </div>
+</div>
+
+<!-- Card 6: WhatsApp Estimate (Green) -->
+<div class="c3d c-wa">
+  <div class="c3d-head"><span class="c3d-badge">৬</span><span>WhatsApp এস্টিমেট মেসেজ</span></div>
+  <textarea id="waText" class="wa-prev" readonly aria-label="WhatsApp মেসেজ প্রিভিউ"></textarea>
+  <button type="button" class="btn-wa" id="btnSendWA">WhatsApp-এ পাঠান</button>
+  <button type="button" class="btn-copy" id="btnCopyWA">মেসেজ কপি করুন</button>
+</div>
+</section>
+</main>
+
+<!-- Fullscreen Zoom Modal for Diagram -->
+<div id="diagZoomModal" class="zoom-modal" hidden role="dialog" aria-modal="true" aria-label="ডায়াগ্রাম জুম ভিউ">
+  <div class="zoom-bar">
+    <span class="zoom-bar-title">সোলার কানেকশন ডায়াগ্রাম (জুম ভিউ)</span>
+    <button id="zoomCloseBtn" type="button" class="zoom-close" aria-label="বন্ধ করুন">✕ বন্ধ</button>
+  </div>
+  <div id="zoomStage" class="zoom-stage">
+    <div id="zoomInner" class="zoom-inner">
+      <svg id="zoomSvg" viewBox="0 0 520 310" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <span id="zoomBadge" class="zoom-level-badge">১০০%</span>
+  </div>
+  <div class="zoom-controls">
+    <button id="zoomOutBtn" type="button">− ছোট</button>
+    <button id="zoomInBtn" type="button">+ বড়</button>
+    <button id="zoomResetBtn" type="button">রিসেট</button>
+    <button id="zoomDoneBtn" type="button" style="background:var(--sun);color:#10243a;border-color:var(--sun)">ঠিক আছে</button>
+  </div>
+</div>
+
+<!-- Interactive Popup for Solar / Battery / Load -->
+<div id="partModal" class="part-modal" hidden role="dialog" aria-modal="true" aria-labelledby="partModalTitle">
+  <div class="part-modal-card">
+    <div class="part-modal-head">
+      <h3 id="partModalTitle">সেটিং</h3>
+      <button id="partModalClose" type="button" class="part-modal-close" aria-label="বন্ধ করুন">✕</button>
+    </div>
+    <div id="partModalBody" class="part-fields"></div>
+    <button id="partModalDone" type="button" class="part-done-btn">ঠিক আছে</button>
+  </div>
+</div>
+<script>
+const $=i=>document.getElementById(i),bn=n=>Math.ceil(n).toLocaleString('bn-BD');
+function add(name='',w='',q=1,h=1){
+ const d=document.createElement('div');d.className='row';
+ d.innerHTML='<input class="n" aria-label="যন্ত্রের নাম" placeholder="যন্ত্রের নাম"><label>ওয়াট<input type="number" min="0"></label><label>সংখ্যা<input type="number" min="0"></label><label>ঘণ্টা/দিন<input type="number" min="0" max="24"></label><button aria-label="মুছুন">×</button>';
+ d.querySelectorAll('input').forEach((e,i)=>e.value=[name,w,q,h][i]);
+ d.querySelector('button').onclick=()=>{d.remove();calc()};
+ $('rows').append(d);
+}
+function calc(){
+ let load=0,wh=0;
+ document.querySelectorAll('.row').forEach(r=>{
+  const [,w,q,h]=[...r.querySelectorAll('input')].map(e=>Math.max(0,+e.value||0));
+  load+=w*q;wh+=w*q*Math.min(h,24);
+ });
+ const sun=+$('sun').value||4.5,v=+$('v').value,pw=+$('pw').value||330;
+ const bk=Math.min(100,Math.max(0,+$('bk').value||0))/100;
+ const need=wh/(sun*0.75),count=Math.ceil(need/pw);
+ const ah=wh*bk/(v*+$('t').value*0.85);
+ const res=[['মোট লোড',bn(load)+' ওয়াট'],['দৈনিক খরচ',(wh/1000).toLocaleString('bn-BD',{maximumFractionDigits:2})+' ইউনিট'],
+ ['সোলার প্যানেল',bn(count)+' টি ('+bn(count*pw)+' ওয়াট)'],['ব্যাটারি ব্যাংক',bn(ah)+' Ah @ '+bn(v)+'V'],
+ ['ইনভার্টার',bn(load*1.25/0.8)+' VA বা বেশি'],['চার্জ কন্ট্রোলার',bn(count*pw*1.25/v)+' A বা বেশি']];
+ $('out4').innerHTML='<p>“লোড হিসাব”-এর যন্ত্র ও সিস্টেম ভোল্ট অনুযায়ী:<br>মোট কারেন্ট: <b>'+bn(load/v)+' A</b> ('+bn(v)+'V)<br>সোলার প্যানেল: <b>অন্তত '+bn(load/0.7)+' ওয়াট</b><br>রেগুলেটর: <b>'+bn(v)+'V আউটপুট, '+bn(load*1.25/v)+' A বা বেশি</b></p>';
+ $('out').innerHTML=res.map(([a,b])=>'<div><span>'+a+'</span><b>'+b+'</b></div>').join('');
+}
+function bat(){
+ const v=+$('bv').value,a=Math.max(0,+$('ba').value||0),d=+$('bt').value,s=+$('bs').value||4.5;
+ const wh=v*a*d,w=wh/(s*0.75);
+ const c=Math.max(0,+$('ca').value||0),m=c?Math.round(a*d/(c*0.85)*60):0;
+ const time=c?Math.floor(m/60).toLocaleString('bn-BD')+' ঘণ্টা '+(m%60).toLocaleString('bn-BD')+' মিনিট (প্রায়)':'অ্যাম্পিয়ার দিন';
+ $('out2').innerHTML=[['চার্জ হতে সময়',time],['সোলার প্যানেল',bn(w)+' ওয়াট বা বেশি'],['চার্জিং কারেন্ট',bn(w*0.75/v)+' A (প্রায়)'],['চার্জ কন্ট্রোলার',bn(w*1.25/v)+' A বা বেশি']].map(([x,y])=>'<div><span>'+x+'</span><b>'+y+'</b></div>').join('');
+ $('how').textContent='হিসাব: '+bn(v)+'V × '+bn(a)+'Ah × '+bn(d*100)+'% = '+bn(wh)+' Wh। এরপর '+bn(wh)+' ÷ ('+s.toLocaleString('bn-BD')+' ঘণ্টা × ০.৭৫) = '+bn(w)+' ওয়াট।'+(c?' চার্জ সময়: ('+bn(a)+'Ah × '+bn(d*100)+'%) ÷ ('+c.toLocaleString('bn-BD')+'A × ০.৮৫) = '+time+'। টিউবুলার ব্যাটারিতে সাধারণত Ah-এর প্রায় ১০% কারেন্টে চার্জ দেওয়া হয়; শেষ ধাপে সময় কিছুটা বেশি লাগতে পারে।':'');
+}
+function directDC(){
+ const v=+$('dv').value||12, w=Math.max(1,+$('dw').value||0), voc=Math.max(v+2,+$('dvoc').value||22), len=Math.max(1,+$('dlen').value||5);
+ const amps=w/v;
+ const panelW=w/0.7;
+ const regA=amps*1.3;
+ const fuseA=amps*1.25;
+ const minRegIn=voc*1.2;
+ // Simple DC copper wire gauge suggestion (approx <= 3% drop)
+ const area=(2*len*amps*0.0175)/(v*0.03);
+ let wire='1.5 mm²';
+ if(area>1.5 && area<=2.5) wire='2.5 mm²';
+ else if(area>2.5 && area<=4) wire='4 mm²';
+ else if(area>4 && area<=6) wire='6 mm²';
+ else if(area>6 && area<=10) wire='10 mm²';
+ else if(area>10) wire='16 mm² বা তার বেশি';
+
+ const rows=[
+  ['যন্ত্রের কারেন্ট',amps.toFixed(1).replace('.',',')+' A ('+bn(v)+'V)'],
+  ['প্রস্তাবিত সোলার প্যানেল',bn(panelW)+' ওয়াট বা বেশি'],
+  ['DC-DC রেগুলেটর (ইনপুট)',bn(minRegIn)+'V বা বেশি (সর্বোচ্চ সহ্যক্ষমতা)'],
+  ['DC-DC রেগুলেটর (আউটপুট)',bn(v)+'V, অন্তত '+bn(regA)+' A'],
+  ['DC ফিউজ / DC MCB',bn(fuseA)+' A (পজিটিভ তারে)'],
+  ['প্রস্তাবিত কপার তার',wire+' (আনুমানিক)']
+ ];
+ $('out5').innerHTML=rows.map(([a,b])=>'<div><span>'+a+'</span><b>'+b+'</b></div>').join('');
+}
+const menuBtn=$('menuBtn'),menuDrawer=$('menuDrawer'),activeLabel=$('activeLabel');
+function closeMenu(){menuDrawer.hidden=true;menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}
+menuBtn.onclick=(e)=>{
+  e.stopPropagation();
+  const open=menuDrawer.hidden;
+  menuDrawer.hidden=!open;
+  menuBtn.setAttribute('aria-expanded',String(open));
+  menuBtn.textContent=open?'✕':'☰';
+};
+document.addEventListener('click',(e)=>{
+  if(!menuDrawer.hidden && !menuDrawer.contains(e.target) && e.target!==menuBtn) closeMenu();
+});
+function goSection(secId){
+  const btn=document.querySelector(`nav button[data-s="${secId}"]`);
+  document.querySelectorAll('nav button').forEach(x=>{
+    const active=x.dataset.s===secId;
+    x.setAttribute('aria-pressed',active);
+    $(x.dataset.s).hidden=!active;
+  });
+  if(activeLabel && btn) activeLabel.textContent=btn.textContent;
+  if(secId==='s0') setTimeout(()=>syncHomeDiagram(false),60);
+  if(secId==='s5') setTimeout(playDrawAnimation,120);
+  if(secId==='s2') setTimeout(playBatAnimation,120);
+  if(secId==='s6') setTimeout(()=>updateAutoOrderDiagram(true),120);
+  closeMenu();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>goSection(b.dataset.s));
+document.querySelectorAll('[data-go]').forEach(card=>card.onclick=()=>goSection(card.dataset.go));
+document.addEventListener('input',bat);bat();
+document.addEventListener('input',directDC);directDC();
+add('ফ্যান',60,2,8);add('LED বাতি',10,4,6);add('টিভি',80,1,4);
+$('add').onclick=()=>{add();calc()};
+document.addEventListener('input',calc);
+calc();
+
+const svg=$('dcSvg'),cap=$('stepCap'),toggleBtn=$('toggleFlow'),replayBtn=$('replayDraw');
+const drawSteps=[
+  {id:'wp1',text:'১. সোলার প্যানেলের (+) তার MC4 কানেক্টরে লাগান'},
+  {id:'wp2',text:'২. MC4 থেকে (+) তার DC ফিউজ / DC MCB-তে দিন'},
+  {id:'wp3',text:'৩. ফিউজ থেকে (+) তার রেগুলেটরের IN+ এ লাগান'},
+  {id:'wp4',text:'৪. রেগুলেটরের OUT+ থেকে DC সুইচে দিন'},
+  {id:'wp5',text:'৫. সুইচ থেকে (+) তার DC যন্ত্রে সংযোগ করুন'},
+  {id:'wn1',text:'৬. DC যন্ত্রের (−) তার রেগুলেটরের OUT− এ দিন'},
+  {id:'wn2',text:'৭. রেগুলেটরের IN− থেকে (−) তার MC4-এ আনুন'},
+  {id:'wn3',text:'৮. MC4 থেকে (−) তার সোলার প্যানেলে লাগিয়ে সার্কিট সম্পন্ন করুন'}
+];
+let drawTimers=[];
+function playDrawAnimation(){
+  drawTimers.forEach(clearTimeout);
+  drawTimers=[];
+  svg.classList.remove('flow-on','flow-paused');
+  toggleBtn.textContent='⏸ অ্যানিমেশন থামান';
+  drawSteps.forEach(s=>{
+    const el=$(s.id);
+    if(el){el.style.transition='none';el.classList.remove('drawn');el.getBoundingClientRect();el.style.transition='stroke-dashoffset 0.7s ease-in-out';}
+  });
+  cap.textContent='কানেকশন আঁকা শুরু হচ্ছে...';
+  drawSteps.forEach((s,idx)=>{
+    drawTimers.push(setTimeout(()=>{
+      const el=$(s.id);
+      if(el) el.classList.add('drawn');
+      cap.textContent=s.text;
+    },250+idx*750));
+  });
+  drawTimers.push(setTimeout(()=>{
+    svg.classList.add('flow-on');
+    cap.textContent='সম্পন্ন! এখন লাল (+) ও নীল (−) তারে কারেন্ট প্রবাহ চলছে।';
+  },250+drawSteps.length*750+300));
+}
+if(replayBtn){
+  replayBtn.onclick=playDrawAnimation;
+  toggleBtn.onclick=()=>{
+    const paused=svg.classList.toggle('flow-paused');
+    toggleBtn.textContent=paused?'▶ অ্যানিমেশন চালু':'⏸ অ্যানিমেশন থামান';
+  };
+}
+document.querySelector('nav button[data-s="s5"]').addEventListener('click',()=>{
+  setTimeout(playDrawAnimation,120);
+});
+
+const bSvg=$('batSvg'),bCap=$('batStepCap'),bToggle=$('toggleBatFlow'),bReplay=$('replayBatDraw');
+const batDrawSteps=[
+  {id:'bw1',text:'১. আগে কন্ট্রোলারের BAT+ থেকে ফিউজের ইনপুটে (+) তার লাগান'},
+  {id:'bw2',text:'২. ফিউজ থেকে (+) তার ব্যাটারির পজিটিভ (+) টার্মিনালে দিন'},
+  {id:'bw3',text:'৩. কন্ট্রোলারের BAT− থেকে (−) তার ব্যাটারির নেগেটিভ (−) টার্মিনালে দিন'},
+  {id:'bw4',text:'৪. এবার সোলার প্যানেলের (+) তার DC MCB-তে লাগান'},
+  {id:'bw5',text:'৫. DC MCB থেকে (+) তার কন্ট্রোলারের PV+ এ দিন'},
+  {id:'bw6',text:'৬. কন্ট্রোলারের PV− থেকে (−) তার সোলার প্যানেলে লাগিয়ে চার্জিং শুরু করুন'}
+];
+let batTimers=[];
+function playBatAnimation(){
+  batTimers.forEach(clearTimeout);
+  batTimers=[];
+  bSvg.classList.remove('flow-on','flow-paused');
+  bToggle.textContent='⏸ অ্যানিমেশন থামান';
+  batDrawSteps.forEach(s=>{
+    const el=$(s.id);
+    if(el){el.style.transition='none';el.classList.remove('drawn');el.getBoundingClientRect();el.style.transition='stroke-dashoffset 0.75s ease-in-out';}
+  });
+  bCap.textContent='নিরাপদ ক্রম অনুযায়ী কানেকশন আঁকা শুরু হচ্ছে...';
+  batDrawSteps.forEach((s,idx)=>{
+    batTimers.push(setTimeout(()=>{
+      const el=$(s.id);
+      if(el) el.classList.add('drawn');
+      bCap.textContent=s.text;
+    },250+idx*800));
+  });
+  batTimers.push(setTimeout(()=>{
+    bSvg.classList.add('flow-on');
+    bCap.textContent='সম্পন্ন! সোলার প্যানেল থেকে চার্জ কন্ট্রোলার হয়ে ব্যাটারি চার্জ হচ্ছে।';
+  },250+batDrawSteps.length*800+300));
+}
+if(bReplay){
+  bReplay.onclick=playBatAnimation;
+  bToggle.onclick=()=>{
+    const paused=bSvg.classList.toggle('flow-paused');
+    bToggle.textContent=paused?'▶ অ্যানিমেশন চালু':'⏸ অ্যানিমেশন থামান';
+  };
+}
+document.querySelector('nav button[data-s="s2"]').addEventListener('click',()=>{
+  setTimeout(playBatAnimation,120);
+});
+
+// --- Customer Order & WhatsApp Estimate (s6) ---
+let oMode='dc';
+let oPrices={};
+const oDCDefaults=[
+  ['DC LED লাইট',15,10,6],
+  ['DC ফ্যান',20,5,8],
+  ['মোবাইল চার্জার',5,1,3]
+];
+const oACDefaults=[
+  ['AC ফ্যান',60,2,8],
+  ['AC LED বাতি',12,4,6],
+  ['টিভি / রাউটার',80,1,5]
+];
+const oDCPresets=[
+  ['DC LED লাইট',15,1,6],
+  ['DC ফ্যান',20,1,8],
+  ['মোবাইল চার্জার',5,1,3],
+  ['DC রাউটার',12,1,24],
+  ['DC পাম্প',150,1,2]
+];
+const oACPresets=[
+  ['AC ফ্যান',60,1,8],
+  ['AC LED বাতি',12,1,6],
+  ['টিভি',80,1,4],
+  ['ফ্রিজ',150,1,12],
+  ['রাউটার',15,1,24],
+  ['পানির পাম্প (০.৫ HP)',375,1,1]
+];
+
+function renderOPresets(){
+  const list=oMode==='dc'?oDCPresets:oACPresets;
+  $('oPresets').innerHTML=list.map((p,i)=>`<button type="button" data-p="${i}">+ ${p[0]} (${p[1]}W)</button>`).join('');
+  $('oPresets').querySelectorAll('button').forEach(b=>{
+    b.onclick=()=>{
+      const p=list[+b.dataset.p];
+      addORow(p[0],p[1],p[2],p[3]);
+      calcOrder();
+    };
+  });
+}
+
+function addORow(name='',w='',q=1,h=4){
+  const d=document.createElement('div');
+  d.className='ord-row';
+  d.innerHTML='<input class="n" aria-label="যন্ত্রের নাম" placeholder="যন্ত্রের নাম (যেমন: লাইট / ফ্যান)">'
+    +'<label>ওয়াট<input type="number" min="0"></label>'
+    +'<label>সংখ্যা<input type="number" min="0"></label>'
+    +'<label>ঘণ্টা/দিন<input type="number" min="0" max="24"></label>'
+    +'<button type="button" aria-label="মুছুন">×</button>';
+  d.querySelectorAll('input').forEach((e,i)=>e.value=[name,w,q,h][i]);
+  d.querySelector('button').onclick=()=>{d.remove();calcOrder()};
+  d.querySelectorAll('input').forEach(e=>e.addEventListener('input',calcOrder));
+  $('oRows').append(d);
+}
+
+function setOMode(m){
+  oMode=m;
+  $('modeDC').setAttribute('aria-pressed',m==='dc');
+  $('modeAC').setAttribute('aria-pressed',m==='ac');
+  $('dcBat').closest('label').style.display=m==='dc'?'block':'none';
+  if(m==='ac' && +$('oVolt').value===12) $('oVolt').value='24';
+  $('oRows').innerHTML='';
+  (m==='dc'?oDCDefaults:oACDefaults).forEach(r=>addORow(...r));
+  renderOPresets();
+  calcOrder();
+}
+
+function buildOrderItems(){
+  let load=0,wh=0,itemsDesc=[];
+  document.querySelectorAll('#oRows .ord-row').forEach(r=>{
+    const vals=[...r.querySelectorAll('input')];
+    const name=(vals[0].value||'যন্ত্র').trim();
+    const w=Math.max(0,+vals[1].value||0);
+    const q=Math.max(0,+vals[2].value||0);
+    const h=Math.min(24,Math.max(0,+vals[3].value||0));
+    if(w>0 && q>0){
+      load+=w*q;
+      wh+=w*q*h;
+      itemsDesc.push({name,w,q,h,tot:w*q});
+    }
+  });
+  const v=+$('oVolt').value||12;
+  const sun=Math.max(1,+$('oSun').value||4.5);
+  const pw=Math.max(10,+$('oPW').value||330);
+  const useBat=oMode==='ac' || $('dcBat').value==='yes';
+
+  let panelCount=0,totalPW=0,batAh=0,ctrlA=0,invVA=0,regA=0,dcFuseA=0,wireMm='2.5 mm²';
+  const mat=[];
+
+  if(oMode==='dc' && !useBat){
+    // Direct DC without battery
+    const needW=Math.ceil(load/0.7);
+    panelCount=Math.max(1,Math.ceil(needW/pw));
+    totalPW=panelCount*pw;
+    regA=Math.ceil((load/v)*1.3);
+    dcFuseA=Math.ceil((load/v)*1.25);
+    wireMm=(load/v)>15?'6 mm²':(load/v)>8?'4 mm²':'2.5 mm²';
+    mat.push(
+      {k:'panel',name:`সোলার প্যানেল (${pw}W)`,qty:`${bn(panelCount)} টি`},
+      {k:'reg',name:`DC-DC Buck রেগুলেটর (${v}V আউটপুট)`,qty:`১ টি (${bn(regA)}A+)`},
+      {k:'mcb',name:`DC MCB / ফিউজ (${bn(dcFuseA)}A)`,qty:`১ টি`},
+      {k:'mc4',name:`MC4 কানেক্টর জোড়া`,qty:`${bn(Math.max(1,panelCount))} জোড়া`},
+      {k:'wire',name:`কপার তার (${wireMm})`,qty:`১০–১৫ মিটার`},
+      {k:'sw',name:`DC সুইচ ও জংশন বক্স`,qty:`১ সেট`},
+      {k:'spd',name:`DC SPD ও আর্থিং (নিরাপত্তা)`,qty:`১ সেট`},
+      {k:'stand',name:`প্যানেল স্ট্যান্ড ও নাট-বোল্ট`,qty:`${bn(panelCount)} সেট`},
+      {k:'fit',name:`ফিটিং ও লেবার চার্জ`,qty:`১ কাজ`}
+    );
+  } else if(oMode==='dc' && useBat){
+    // DC with battery (no inverter)
+    const needW=wh/(sun*0.75);
+    panelCount=Math.max(1,Math.ceil(needW/pw));
+    totalPW=panelCount*pw;
+    batAh=Math.ceil(wh/(v*0.5*0.9));
+    ctrlA=Math.max(10,Math.ceil((totalPW*1.25)/v));
+    dcFuseA=Math.max(10,Math.ceil((load/v)*1.3));
+    wireMm=(load/v)>20?'6 mm²':(load/v)>10?'4 mm²':'2.5 mm²';
+    mat.push(
+      {k:'panel',name:`সোলার প্যানেল (${pw}W)`,qty:`${bn(panelCount)} টি`},
+      {k:'ctrl',name:`চার্জ কন্ট্রোলার (MPPT/PWM, ${v}V)`,qty:`১ টি (${bn(ctrlA)}A+)`},
+      {k:'bat',name:`সোলার ব্যাটারি (${v}V, ${bn(batAh)}Ah)`,qty:`১ সেট`},
+      {k:'mcb_pv',name:`PV সাইড DC MCB (${bn(ctrlA)}A)`,qty:`১ টি`},
+      {k:'mcb_ld',name:`লোড সাইড DC ফিউজ/MCB (${bn(dcFuseA)}A)`,qty:`১ টি`},
+      {k:'mc4',name:`MC4 কানেক্টর জোড়া`,qty:`${bn(Math.max(1,panelCount))} জোড়া`},
+      {k:'wire',name:`কপার তার (${wireMm}) ও ব্যাটারি ক্যাবল`,qty:`১৫ মিটার`},
+      {k:'sw',name:`DC ডিস্ট্রিবিউশন বক্স ও সুইচ`,qty:`১ সেট`},
+      {k:'spd',name:`DC SPD ও আর্থিং সেট`,qty:`১ সেট`},
+      {k:'stand',name:`প্যানেল স্ট্যান্ড ও ক্ল্যাম্প`,qty:`${bn(panelCount)} সেট`},
+      {k:'fit',name:`ফিটিং ও লেবার চার্জ`,qty:`১ কাজ`}
+    );
+  } else {
+    // Full AC system with inverter & battery
+    const needW=wh/(sun*0.75);
+    panelCount=Math.max(1,Math.ceil(needW/pw));
+    totalPW=panelCount*pw;
+    invVA=Math.ceil((load*1.25)/0.8);
+    batAh=Math.ceil(wh/(v*0.5*0.85));
+    ctrlA=Math.max(20,Math.ceil((totalPW*1.25)/v));
+    const batMcb=Math.max(20,Math.ceil((invVA/v)*1.25));
+    wireMm=invVA>1500?'6 mm²':'4 mm²';
+    mat.push(
+      {k:'panel',name:`সোলার প্যানেল (${pw}W)`,qty:`${bn(panelCount)} টি`},
+      {k:'inv',name:`সোলার ইনভার্টার (${v}V, Pure Sine Wave)`,qty:`১ টি (${bn(invVA)} VA+)`},
+      {k:'ctrl',name:`চার্জ কন্ট্রোলার (MPPT/PWM, ${v}V)`,qty:`১ টি (${bn(ctrlA)}A+)`},
+      {k:'bat',name:`সোলার ব্যাটারি ব্যাংক (${v}V, ${bn(batAh)}Ah)`,qty:`১ সেট`},
+      {k:'mcb_pv',name:`PV DC MCB (${bn(ctrlA)}A)`,qty:`১ টি`},
+      {k:'mcb_bat',name:`ব্যাটারি DC MCB (${bn(batMcb)}A)`,qty:`১ টি`},
+      {k:'mcb_ac',name:`AC আউটপুট MCB ও বক্স`,qty:`১ সেট`},
+      {k:'spd',name:`DC SPD ও আর্থিং (বজ্রপাত সুরক্ষা)`,qty:`১ সেট`},
+      {k:'mc4',name:`MC4 কানেক্টর জোড়া`,qty:`${bn(Math.max(1,panelCount))} জোড়া`},
+      {k:'wire',name:`সোলার ও AC কপার তার (${wireMm})`,qty:`২০ মিটার`},
+      {k:'stand',name:`প্যানেল স্ট্যান্ড ও নাট-বোল্ট`,qty:`${bn(panelCount)} সেট`},
+      {k:'fit',name:`সম্পূর্ণ ফিটিং ও লেবার চার্জ`,qty:`১ কাজ`}
+    );
+  }
+  return {load,wh,itemsDesc,v,sun,pw,useBat,panelCount,totalPW,batAh,ctrlA,invVA,regA,mat};
+}
+
+function calcOrder(){
+  const d=buildOrderItems();
+  const modeLabel=oMode==='dc'?(d.useBat?'সব DC (ব্যাটারি সহ)':'সব DC (ব্যাটারি ছাড়া)'):'AC সিস্টেম (ইনভার্টার সহ)';
+  let sumHtml=`<div style="display:flex;justify-content:space-between;padding:4px 0"><span>সিস্টেমের ধরন</span><b style="color:var(--sun)">${modeLabel}</b></div>`;
+  sumHtml+=`<div style="display:flex;justify-content:space-between;padding:4px 0"><span>মোট লোড</span><b style="color:var(--sun)">${bn(d.load)} ওয়াট</b></div>`;
+  sumHtml+=`<div style="display:flex;justify-content:space-between;padding:4px 0"><span>দৈনিক খরচ</span><b style="color:var(--sun)">${(d.wh/1000).toLocaleString('bn-BD',{maximumFractionDigits:2})} ইউনিট</b></div>`;
+  if(oMode==='ac'){
+    sumHtml+=`<div style="display:flex;justify-content:space-between;padding:4px 0"><span>প্রয়োজনীয় ইনভার্টার</span><b style="color:var(--sun)">${bn(d.invVA)} VA বা বেশি</b></div>`;
+  }
+  sumHtml+=`<div style="display:flex;justify-content:space-between;padding:4px 0"><span>সোলার প্যানেল</span><b style="color:var(--sun)">${bn(d.panelCount)} টি (${bn(d.totalPW)}W)</b></div>`;
+  $('oSum').innerHTML=sumHtml;
+
+  $('oList').innerHTML=d.mat.map(m=>{
+    const val=oPrices[m.k]||'';
+    return `<div class="est-item"><span>${m.name}</span><span style="text-align:center;color:var(--mute)">${m.qty}</span><input type="number" min="0" data-k="${m.k}" value="${val}" placeholder="৳"></div>`;
+  }).join('');
+
+  $('oList').querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      oPrices[inp.dataset.k]=inp.value;
+      updateOrderTotalAndWA();
+    });
+  });
+
+  updateOrderTotalAndWA();
+}
+
+function updateOrderTotalAndWA(){
+  const d=buildOrderItems();
+  let grand=0;
+  const matLines=[];
+  d.mat.forEach((m,i)=>{
+    const price=Math.max(0,+(oPrices[m.k]||0));
+    grand+=price;
+    matLines.push(`${(i+1).toLocaleString('bn-BD')}. ${m.name} — ${m.qty}${price?` (${price.toLocaleString('bn-BD')} ৳)`:''}`);
+  });
+  $('oGrand').textContent=`${grand.toLocaleString('bn-BD')} ৳`;
+
+  const cname=$('cName').value.trim()||'সম্মানিত গ্রাহক';
+  const caddr=$('cAddr').value.trim();
+  const modeLabel=oMode==='dc'?(d.useBat?'সব DC সিস্টেম (ব্যাটারি সহ)':'সরাসরি DC সিস্টেম (ব্যাটারি ছাড়া)'):'AC সোলার সিস্টেম (ইনভার্টার সহ)';
+  const loadLines=d.itemsDesc.map(x=>`• ${x.name}: ${bn(x.q)} টি × ${bn(x.w)}W = ${bn(x.tot)}W (${bn(x.h)} ঘণ্টা/দিন)`).join('\n');
+
+  let msg=`*সোলার সিস্টেম ফুল এস্টিমেট*\n`;
+  msg+=`গ্রাহক: ${cname}${caddr?`\nএলাকা: ${caddr}`:''}\n`;
+  msg+=`ধরন: ${modeLabel} (${bn(d.v)}V)\n\n`;
+  msg+=`*যন্ত্রপাতির তালিকা:*\n${loadLines||'• কোনো যন্ত্র যোগ করা হয়নি'}\n`;
+  msg+=`মোট লোড: ${bn(d.load)} ওয়াট\n`;
+  if(oMode==='ac') msg+=`ইনভার্টার সাইজ: ${bn(d.invVA)} VA বা বেশি\n`;
+  msg+=`\n*প্রয়োজনীয় মালামাল ও ফুল ফিটিং লিস্ট:*\n${matLines.join('\n')}\n`;
+  if(grand>0) msg+=`\n*মোট আনুমানিক খরচ: ${grand.toLocaleString('bn-BD')} ৳*\n`;
+  msg+=`\n*(এটি আনুমানিক হিসাব। চূড়ান্ত অর্ডার ও ফিটিংয়ের আগে মালামালের দাম ও স্টক যাচাই করে নেওয়া হবে।)*`;
+
+  $('waText').value=msg;
+  updateAutoOrderDiagram(false);
+}
+
+$('modeDC').onclick=()=>setOMode('dc');
+
+
+$('modeAC').onclick=()=>setOMode('ac');
+$('oAdd').onclick=()=>{addORow();calcOrder()};
+['cName','cPhone','cAddr'].forEach(id=>$(id).addEventListener('input',updateOrderTotalAndWA));
+['dcBat','oVolt','oSun','oPW'].forEach(id=>$(id).addEventListener('input',calcOrder));
+
+$('btnSendWA').onclick=()=>{
+  const rawPhone=($('cPhone').value||'').replace(/\D/g,'');
+  const text=encodeURIComponent($('waText').value);
+  const url=rawPhone?`https://wa.me/${rawPhone}?text=${text}`:`https://wa.me/?text=${text}`;
+  window.open(url,'_blank','noopener');
+};
+$('btnCopyWA').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('waText').value);
+    $('btnCopyWA').textContent='✓ কপি হয়েছে';
+    setTimeout(()=>$('btnCopyWA').textContent='মেসেজ কপি করুন',1800);
+  }catch(e){
+    $('waText').select();
+    document.execCommand('copy');
+  }
+};
+
+
+let oDiagTimers=[];
+let oLastDiagSig='';
+
+function buildAutoDiagramSVG(d){
+  const isAC = oMode==='ac';
+  const isDCBat = oMode==='dc' && d.useBat;
+  const isDCDirect = oMode==='dc' && !d.useBat;
+
+  // Realistic 3D SVG definitions (gradients, glass sheen, metallic bevels, shadows)
+  const defs = `<defs>
+    <filter id="o3dShadow" x="-18%" y="-18%" width="140%" height="145%">
+      <feDropShadow dx="2" dy="5" stdDeviation="3.5" flood-color="#020814" flood-opacity="0.58"/>
+    </filter>
+    <filter id="oSoftGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- Sun 3D -->
+    <radialGradient id="oSunG" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fff8c4"/><stop offset="45%" stop-color="#facc15"/><stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+    <!-- Solar panel glass & aluminum frame -->
+    <linearGradient id="oPanelFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="oPanelGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e40af"/><stop offset="45%" stop-color="#172554"/><stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="oPanelSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="32%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="33%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.12"/>
+    </linearGradient>
+    <!-- MCB DIN-rail casing -->
+    <linearGradient id="oMcbBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="oMcbSide" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <!-- Charge controller 3D housing -->
+    <linearGradient id="oCtrlFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/><stop offset="55%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="oCtrlSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="oLcdG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a7f3d0"/><stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <!-- Inverter 3D housing -->
+    <linearGradient id="oInvFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/><stop offset="50%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <!-- Battery 3D casing -->
+    <linearGradient id="oBatTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="oBatFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/><stop offset="40%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="oBatCharge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <!-- SPD Casing -->
+    <linearGradient id="oSpdBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fee2e2"/><stop offset="100%" stop-color="#fca5a5"/>
+    </linearGradient>
+    <!-- Load / Fan housing -->
+    <linearGradient id="oLoadFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+    <linearGradient id="oBrass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#ca8a04"/><stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+  </defs>`;
+
+  // Subtle 3D studio backdrop glow
+  const bg = `<rect x="0" y="0" width="520" height="310" rx="10" fill="none"/>
+    <ellipse cx="48" cy="30" rx="34" ry="26" fill="#facc15" opacity="0.12"/>`;
+
+  // Realistic glowing 3D Sun
+  const sunSvg = `<g filter="url(#oSoftGlow)">
+    <g stroke="#facc15" stroke-width="2.2" stroke-linecap="round">
+      <line x1="48" y1="8" x2="48" y2="14"/><line x1="48" y1="46" x2="48" y2="52"/>
+      <line x1="26" y1="30" x2="32" y2="30"/><line x1="64" y1="30" x2="70" y2="30"/>
+      <line x1="33" y1="15" x2="37" y2="19"/><line x1="59" y1="41" x2="63" y2="45"/>
+      <line x1="63" y1="15" x2="59" y2="19"/><line x1="37" y1="41" x2="33" y2="45"/>
+    </g>
+    <circle cx="48" cy="30" r="12.5" fill="url(#oSunG)"/>
+    <circle cx="44" cy="26" r="4" fill="#fff" opacity="0.45"/>
+  </g>`;
+
+  // Realistic 3D Solar Panel with extruded side/bottom, aluminum frame, busbars & glass reflection
+  const panelSvg = `<g class="diag-tap-part" data-part="solar" filter="url(#o3dShadow)">
+    <!-- 3D extruded aluminum depth -->
+    <polygon points="16,64 22,59 104,59 98,64" fill="#cbd5e1"/>
+    <polygon points="98,64 104,59 104,165 98,170" fill="#475569"/>
+    <!-- Aluminum outer frame -->
+    <rect x="16" y="64" width="82" height="106" rx="4" fill="url(#oPanelFrame)" stroke="#334155" stroke-width="1"/>
+    <!-- Dark blue silicon cell bed -->
+    <rect x="20" y="68" width="74" height="98" rx="2" fill="url(#oPanelGlass)"/>
+    <!-- Subtle cell grid + silver busbars -->
+    <g stroke="#60a5fa" stroke-opacity="0.55" stroke-width="0.9">
+      <line x1="44.6" y1="68" x2="44.6" y2="166"/><line x1="69.3" y1="68" x2="69.3" y2="166"/>
+      <line x1="20" y1="87.6" x2="94" y2="87.6"/><line x1="20" y1="107.2" x2="94" y2="107.2"/>
+      <line x1="20" y1="126.8" x2="94" y2="126.8"/><line x1="20" y1="146.4" x2="94" y2="146.4"/>
+    </g>
+    <g stroke="#cbd5e1" stroke-opacity="0.32" stroke-width="0.45">
+      <line x1="32" y1="68" x2="32" y2="166"/><line x1="57" y1="68" x2="57" y2="166"/><line x1="82" y1="68" x2="82" y2="166"/>
+    </g>
+    <!-- Diagonal glass reflection -->
+    <rect x="20" y="68" width="74" height="98" rx="2" fill="url(#oPanelSheen)"/>
+    <!-- Side terminal caps -->
+    <rect x="97" y="88" width="5" height="6" rx="1" fill="#dc2626"/>
+    <rect x="97" y="142" width="5" height="6" rx="1" fill="#2563eb"/>
+    <text x="57" y="187" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">প্যানেল (${bn(d.panelCount)}টি)</text>
+    <text x="57" y="200" text-anchor="middle" font-size="8.6" font-weight="600" fill="#93c5fd">${bn(d.totalPW)}W · ${bn(d.panelV||d.v)}V</text>
+    <text x="106" y="88" font-size="10" font-weight="700" fill="#f87171">+</text>
+    <text x="106" y="156" font-size="11" font-weight="700" fill="#60a5fa">−</text>
+  </g>`;
+
+  // Realistic 3D DIN-Rail MCB Circuit Breaker helper
+  const mcb3d = (x,y,w,label,ampStr,ampAlign='start',ampX=null) => {
+    const tx = ampX!==null ? ampX : (ampAlign==='middle' ? x+w/2 : x+w/2+6);
+    return `<g filter="url(#o3dShadow)">
+      <!-- 3D side/top extrusion -->
+      <polygon points="${x},${y} ${x+5},${y-4} ${x+w+5},${y-4} ${x+w},${y}" fill="#f1f5f9"/>
+      <polygon points="${x+w},${y} ${x+w+5},${y-4} ${x+w+5},${y+32} ${x+w},${y+36}" fill="url(#oMcbSide)"/>
+      <!-- Main body -->
+      <rect x="${x}" y="${y}" width="${w}" height="36" rx="3" fill="url(#oMcbBody)" stroke="#64748b" stroke-width="1"/>
+      <!-- Brass screw terminals top/bottom -->
+      <circle cx="${x+10}" cy="${y+5}" r="2.6" fill="url(#oBrass)"/>
+      <circle cx="${x+w-10}" cy="${y+5}" r="2.6" fill="url(#oBrass)"/>
+      <circle cx="${x+10}" cy="${y+31}" r="2.6" fill="url(#oBrass)"/>
+      <circle cx="${x+w-10}" cy="${y+31}" r="2.6" fill="url(#oBrass)"/>
+      <!-- Raised front breaker lever slot -->
+      <rect x="${x+6}" y="${y+11}" width="${w-12}" height="14" rx="2" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.7"/>
+      <rect x="${x+w/2-9}" y="${y+13}" width="18" height="10" rx="1.5" fill="#dc2626"/>
+      <rect x="${x+w/2-9}" y="${y+13}" width="18" height="3.2" rx="1" fill="#fca5a5"/>
+      <!-- Green/ON indicator window -->
+      <rect x="${x+w/2-4}" y="${y+4}" width="8" height="3.5" rx="0.8" fill="#16a34a"/>
+      <text x="${x+w/2}" y="${y-8}" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor">${label}</text>
+      <text x="${tx}" y="${y+49}" text-anchor="${ampAlign}" font-size="8.5" font-weight="700" fill="#fde047">${ampStr}</text>
+    </g>`;
+  };
+
+  // Realistic 3D SPD Surge Protector + Earthing symbol
+  const spdSvg = (x,y)=>`<g filter="url(#o3dShadow)">
+    <polygon points="${x},${y} ${x+4},${y-3} ${x+58},${y-3} ${x+54},${y}" fill="#fecaca"/>
+    <polygon points="${x+54},${y} ${x+58},${y-3} ${x+58},${y+27} ${x+54},${y+30}" fill="#b91c1c"/>
+    <rect x="${x}" y="${y}" width="54" height="30" rx="3" fill="url(#oSpdBody)" stroke="#dc2626" stroke-width="1.2"/>
+    <rect x="${x+6}" y="${y+4}" width="14" height="6" rx="1" fill="#16a34a"/>
+    <rect x="${x+34}" y="${y+4}" width="14" height="6" rx="1" fill="#16a34a"/>
+    <text x="${x+27}" y="${y+22}" text-anchor="middle" font-size="8.2" font-weight="800" fill="#7f1d1d">SPD+আর্থ</text>
+    <!-- Earth ground symbol below -->
+    <g stroke="#22c55e" stroke-width="2" stroke-linecap="round">
+      <line x1="${x+27}" y1="${y+30}" x2="${x+27}" y2="${y+39}"/>
+      <line x1="${x+16}" y1="${y+39}" x2="${x+38}" y2="${y+39}"/>
+      <line x1="${x+20}" y1="${y+43}" x2="${x+34}" y2="${y+43}"/>
+      <line x1="${x+24}" y1="${y+47}" x2="${x+30}" y2="${y+47}"/>
+    </g>
+  </g>`;
+
+  // Realistic 3D Battery Bank
+  const bat3d = (x,y,w,h,label,sub) => `<g class="diag-tap-part" data-part="battery" filter="url(#o3dShadow)">
+    <!-- 3D extruded top & side -->
+    <polygon points="${x},${y} ${x+7},${y-6} ${x+w+7},${y-6} ${x+w},${y}" fill="url(#oBatTop)"/>
+    <polygon points="${x+w},${y} ${x+w+7},${y-6} ${x+w+7},${y+h-6} ${x+w},${y+h}" fill="#020617"/>
+    <!-- Battery main casing -->
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#oBatFront)" stroke="#475569" stroke-width="1.4"/>
+    <!-- Molded top terminals (+ Red / - Blue) -->
+    <rect x="${x+14}" y="${y-7}" width="12" height="7" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.8"/>
+    <rect x="${x+w-26}" y="${y-7}" width="12" height="7" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="0.8"/>
+    <!-- Vent caps -->
+    <circle cx="${x+w/2-9}" cy="${y-2}" r="2.2" fill="#64748b"/>
+    <circle cx="${x+w/2}" cy="${y-2}" r="2.2" fill="#64748b"/>
+    <circle cx="${x+w/2+9}" cy="${y-2}" r="2.2" fill="#64748b"/>
+    <!-- Front charge level window -->
+    <rect x="${x+11}" y="${y+15}" width="${w-22}" height="${h-30}" rx="3" fill="#090f1a" stroke="#334155" stroke-width="1"/>
+    <rect x="${x+14}" y="${y+18}" width="${w-28}" height="${h-36}" rx="2" fill="url(#oBatCharge)"/>
+    <!-- Gloss sheen on gauge -->
+    <rect x="${x+14}" y="${y+18}" width="${w-28}" height="8" rx="1" fill="#fff" opacity="0.22"/>
+    <text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#052e16">⚡ 100%</text>
+    <text x="${x+w/2}" y="${y+h+14}" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">${label}</text>
+    <text x="${x+w/2}" y="${y+h+27}" text-anchor="middle" font-size="8.5" font-weight="600" fill="#93c5fd">${sub}</text>
+  </g>`;
+
+  // Realistic 3D Charge Controller
+  const ctrl3d = (x,y,w,h,title,sub1,sub2) => `<g filter="url(#o3dShadow)">
+    <!-- 3D side & top casing -->
+    <polygon points="${x},${y} ${x+6},${y-5} ${x+w+6},${y-5} ${x+w},${y}" fill="#3b82f6"/>
+    <polygon points="${x+w},${y} ${x+w+6},${y-5} ${x+w+6},${y+h-5} ${x+w},${y+h}" fill="url(#oCtrlSide)"/>
+    <!-- Heatsink fins peeking on right -->
+    <g stroke="#334155" stroke-width="1.2">
+      <line x1="${x+w+2}" y1="${y+12}" x2="${x+w+5}" y2="${y+12}"/>
+      <line x1="${x+w+2}" y1="${y+22}" x2="${x+w+5}" y2="${y+22}"/>
+      <line x1="${x+w+2}" y1="${y+32}" x2="${x+w+5}" y2="${y+32}"/>
+      <line x1="${x+w+2}" y1="${y+42}" x2="${x+w+5}" y2="${y+42}"/>
+    </g>
+    <!-- Front molded housing -->
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="url(#oCtrlFace)" stroke="#facc15" stroke-width="1.6"/>
+    <!-- Backlit LCD screen -->
+    <rect x="${x+14}" y="${y+11}" width="${w-28}" height="24" rx="3" fill="url(#oLcdG)" stroke="#0f172a" stroke-width="1.2"/>
+    <text x="${x+w/2}" y="${y+26}" text-anchor="middle" font-size="8.2" font-weight="800" fill="#064e3b">MPPT · ${bn(d.v)}V</text>
+    <!-- Control buttons -->
+    <circle cx="${x+w/2-12}" cy="${y+43}" r="3" fill="#0f172a" stroke="#93c5fd" stroke-width="0.7"/>
+    <circle cx="${x+w/2}" cy="${y+43}" r="3" fill="#0f172a" stroke="#93c5fd" stroke-width="0.7"/>
+    <circle cx="${x+w/2+12}" cy="${y+43}" r="3" fill="#0f172a" stroke="#93c5fd" stroke-width="0.7"/>
+    <!-- Labels -->
+    <text x="${x+w/2}" y="${y+61}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">${title}</text>
+    <text x="${x+w/2}" y="${y+74}" text-anchor="middle" font-size="8" font-weight="600" fill="#fde047">${sub1}</text>
+    ${sub2?`<text x="${x+w/2}" y="${y+86}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4ade80">${sub2}</text>`:''}
+    <!-- Bottom brass terminal blocks -->
+    <rect x="${x+14}" y="${y+h-6}" width="10" height="6" rx="1" fill="url(#oBrass)"/>
+    <rect x="${x+28}" y="${y+h-6}" width="10" height="6" rx="1" fill="url(#oBrass)"/>
+    <rect x="${x+w-38}" y="${y+h-6}" width="10" height="6" rx="1" fill="url(#oBrass)"/>
+    <rect x="${x+w-24}" y="${y+h-6}" width="10" height="6" rx="1" fill="url(#oBrass)"/>
+  </g>`;
+
+  // Realistic 3D DC Fan Load Box
+  const dcLoad3d = (x,y,w,h,fanCx,fanCy,loadW) => `<g class="diag-tap-part" data-part="load" filter="url(#o3dShadow)">
+    <polygon points="${x},${y} ${x+6},${y-5} ${x+w+6},${y-5} ${x+w},${y}" fill="#bbf7d0"/>
+    <polygon points="${x+w},${y} ${x+w+6},${y-5} ${x+w+6},${y+h-5} ${x+w},${y+h}" fill="#166534"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="url(#oLoadFace)" stroke="#16a34a" stroke-width="1.8"/>
+    <!-- Recessed fan shroud -->
+    <circle cx="${fanCx}" cy="${fanCy}" r="19" fill="#0f172a" fill-opacity="0.1" stroke="#15803d" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <g class="o-spin">
+      <ellipse cx="${fanCx}" cy="${fanCy-10}" rx="4.6" ry="9.5" fill="#15803d"/>
+      <ellipse cx="${fanCx}" cy="${fanCy+10}" rx="4.6" ry="9.5" fill="#15803d"/>
+      <ellipse cx="${fanCx-10}" cy="${fanCy}" rx="9.5" ry="4.6" fill="#15803d"/>
+      <ellipse cx="${fanCx+10}" cy="${fanCy}" rx="9.5" ry="4.6" fill="#15803d"/>
+    </g>
+    <circle cx="${fanCx}" cy="${fanCy}" r="4.8" fill="#1e293b" stroke="#4ade80" stroke-width="1"/>
+    <text x="${x+w/2}" y="${y+h-20}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">DC লোড</text>
+    <text x="${x+w/2}" y="${y+h-7}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">${bn(loadW)}W</text>
+  </g>`;
+
+  const legend = `<g>
+    <line x1="18" y1="292" x2="40" y2="292" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round"/>
+    <text x="45" y="295" font-size="9.5" font-weight="600" fill="currentColor">পজিটিভ (+)</text>
+    <line x1="114" y1="292" x2="136" y2="292" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round"/>
+    <text x="141" y="295" font-size="9.5" font-weight="600" fill="currentColor">নেগেটিভ (−)</text>
+    ${isAC?`<line x1="210" y1="292" x2="232" y2="292" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round"/><text x="237" y="295" font-size="9.5" font-weight="600" fill="currentColor">AC আউটপুট (220V)</text>`:''}
+  </g>`;
+
+  let body='';
+  let wires=[];
+  let flows=[];
+  let steps=[];
+
+  if(isDCDirect){
+    const fuseA=Math.max(5,Math.ceil((d.load/d.v)*1.25));
+    body = `${bg}${sunSvg}${panelSvg}
+      <g filter="url(#o3dShadow)"><rect x="122" y="84" width="24" height="14" rx="3" fill="#475569" stroke="#94a3b8" stroke-width="0.8"/><rect x="122" y="138" width="24" height="14" rx="3" fill="#475569" stroke="#94a3b8" stroke-width="0.8"/><text x="134" y="122" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor">MC4</text></g>
+      ${mcb3d(168,73,52,'DC MCB',bn(fuseA)+'A','start',200)}
+      ${spdSvg(167,196)}
+      ${ctrl3d(246,72,96,96,'DC-DC','রেগুলেটর',bn(d.v)+'V / '+bn(d.regA)+'A+')}
+      <g filter="url(#o3dShadow)"><rect x="366" y="76" width="32" height="28" rx="4" fill="url(#oMcbBody)" stroke="#64748b" stroke-width="1"/><line x1="372" y1="94" x2="392" y2="83" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/><text x="382" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">সুইচ</text></g>
+      ${dcLoad3d(422,114,80,94,462,150,d.load)}
+      ${legend}`;
+    wires = [
+      {id:'ow1',c:'#ef4444',d:'M 98 91 L 122 91'},
+      {id:'ow2',c:'#ef4444',d:'M 146 91 L 168 91'},
+      {id:'ow3',c:'#ef4444',d:'M 220 91 L 246 91'},
+      {id:'ow4',c:'#ef4444',d:'M 342 91 L 366 91'},
+      {id:'ow5',c:'#ef4444',d:'M 398 91 L 462 91 L 462 114'},
+      {id:'ow6',c:'#3b82f6',d:'M 422 184 L 380 184 L 380 145 L 342 145'},
+      {id:'ow7',c:'#3b82f6',d:'M 246 145 L 146 145'},
+      {id:'ow8',c:'#3b82f6',d:'M 122 145 L 98 145'},
+      {id:'ow9',c:'#dc2626',d:'M 194 109 L 194 196',w:2.2}
+    ];
+    flows = [
+      {c:'#fef08a',d:'M 98 91 L 246 91'},
+      {c:'#fef08a',d:'M 342 91 L 462 91 L 462 114'},
+      {c:'#bfdbfe',d:'M 422 184 L 380 184 L 380 145 L 342 145'},
+      {c:'#bfdbfe',d:'M 246 145 L 98 145'}
+    ];
+    steps = [
+      '১. সোলার প্যানেলের (+) তার MC4 কানেক্টরে লাগান',
+      '২. MC4 থেকে (+) তার DC MCB-তে ('+bn(fuseA)+'A) দিন',
+      '৩. DC MCB থেকে DC-DC রেগুলেটরের IN+ এ লাগান',
+      '৪. রেগুলেটরের OUT+ থেকে DC সুইচে দিন',
+      '৫. সুইচ থেকে (+) তার DC লোডে ('+bn(d.load)+'W) দিন',
+      '৬. DC লোডের (−) তার রেগুলেটরের OUT− এ আনুন',
+      '৭. রেগুলেটরের IN− থেকে (−) তার MC4-এ দিন',
+      '৮. MC4 থেকে প্যানেলে (−) লাগিয়ে সার্কিট সম্পন্ন করুন',
+      '৯. নিরাপত্তার জন্য DC SPD ও আর্থিং যুক্ত করুন'
+    ];
+  } else if(isDCBat){
+    const ldFuse=Math.max(10,Math.ceil((d.load/d.v)*1.3));
+    body = `${bg}${sunSvg}${panelSvg}
+      ${mcb3d(122,73,48,'PV MCB',bn(d.ctrlA)+'A','start',152)}
+      ${spdSvg(119,196)}
+      ${ctrl3d(192,68,98,102,'চার্জ কন্ট্রোলার','MPPT/PWM ('+bn(d.v)+'V)',bn(d.ctrlA)+'A+')}
+      ${bat3d(316,176,84,68,'ব্যাটারি ('+bn(d.v)+'V)',bn(d.batAh)+'Ah')}
+      ${mcb3d(318,73,52,'লোড MCB',bn(ldFuse)+'A','middle',344)}
+      ${dcLoad3d(406,72,96,90,454,108,d.load)}
+      ${legend}`;
+    wires = [
+      {id:'ow1',c:'#ef4444',d:'M 241 170 L 241 200 L 316 200'},
+      {id:'ow2',c:'#3b82f6',d:'M 224 170 L 224 222 L 316 222'},
+      {id:'ow3',c:'#ef4444',d:'M 98 91 L 122 91'},
+      {id:'ow4',c:'#ef4444',d:'M 170 91 L 192 91'},
+      {id:'ow5',c:'#3b82f6',d:'M 192 145 L 98 145'},
+      {id:'ow6',c:'#ef4444',d:'M 290 91 L 318 91'},
+      {id:'ow7',c:'#ef4444',d:'M 370 91 L 406 91'},
+      {id:'ow8',c:'#3b82f6',d:'M 406 145 L 290 145'},
+      {id:'ow9',c:'#dc2626',d:'M 146 109 L 146 196',w:2.2}
+    ];
+    flows = [
+      {c:'#fef08a',d:'M 98 91 L 192 91'},
+      {c:'#fef08a',d:'M 241 170 L 241 200 L 316 200'},
+      {c:'#fef08a',d:'M 290 91 L 406 91'},
+      {c:'#bfdbfe',d:'M 406 145 L 290 145'},
+      {c:'#bfdbfe',d:'M 192 145 L 98 145'}
+    ];
+    steps = [
+      '১. আগে চার্জ কন্ট্রোলারের BAT+ ব্যাটারির (+) এ লাগান',
+      '২. কন্ট্রোলারের BAT− ব্যাটারির (−) এ দিন',
+      '৩. সোলার প্যানেলের (+) তার PV MCB-তে ('+bn(d.ctrlA)+'A) দিন',
+      '৪. PV MCB থেকে কন্ট্রোলারের PV+ এ লাগান',
+      '৫. কন্ট্রোলারের PV− প্যানেলে (−) লাগান',
+      '৬. কন্ট্রোলারের LOAD+ লোড MCB-তে ('+bn(ldFuse)+'A) দিন',
+      '৭. লোড MCB থেকে DC লোডে ('+bn(d.load)+'W) (+) দিন',
+      '৮. DC লোডের (−) তার কন্ট্রোলারের LOAD− এ আনুন',
+      '৯. নিরাপত্তার জন্য DC SPD ও আর্থিং যুক্ত করুন'
+    ];
+  } else {
+    const batMcb=Math.max(20,Math.ceil((d.invVA/d.v)*1.25));
+    body = `${bg}${sunSvg}${panelSvg}
+      ${mcb3d(118,73,44,'PV MCB',bn(d.ctrlA)+'A','start',145)}
+      ${spdSvg(113,196)}
+      ${ctrl3d(180,68,84,84,'কন্ট্রোলার',bn(d.v)+'V',bn(d.ctrlA)+'A+')}
+      ${bat3d(196,182,88,66,'ব্যাটারি '+bn(d.v)+'V',bn(d.batAh)+'Ah')}
+      ${mcb3d(304,186,44,'BAT MCB',bn(batMcb)+'A','middle',326)}
+      <g filter="url(#o3dShadow)">
+        <polygon points="312,68 318,63 408,63 402,68" fill="#475569"/>
+        <polygon points="402,68 408,63 408,149 402,154" fill="#020617"/>
+        <rect x="312" y="68" width="90" height="86" rx="6" fill="url(#oInvFace)" stroke="#38bdf8" stroke-width="1.6"/>
+        <rect x="326" y="79" width="62" height="22" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+        <text x="357" y="94" text-anchor="middle" font-size="8" font-weight="800" fill="#38bdf8">220V · SINE</text>
+        <text x="357" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">ইনভার্টার</text>
+        <text x="357" y="133" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fde047">${bn(d.invVA)} VA+</text>
+        <circle cx="328" cy="144" r="2.5" fill="#22c55e"/>
+        <circle cx="338" cy="144" r="2.5" fill="#eab308"/>
+      </g>
+      <g filter="url(#o3dShadow)">
+        <polygon points="424,76 430,71 510,71 504,76" fill="#bbf7d0"/>
+        <polygon points="504,76 510,71 510,155 504,160" fill="#166534"/>
+        <rect x="424" y="76" width="80" height="84" rx="7" fill="url(#oLoadFace)" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="464" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">AC লোড</text>
+        <text x="464" y="122" text-anchor="middle" font-size="8.5" font-weight="600" fill="#166534">220V AC</text>
+        <text x="464" y="138" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">${bn(d.load)}W</text>
+      </g>
+      ${legend}`;
+    wires = [
+      {id:'ow1',c:'#ef4444',d:'M 222 152 L 222 182'},
+      {id:'ow2',c:'#3b82f6',d:'M 252 152 L 252 182'},
+      {id:'ow3',c:'#ef4444',d:'M 98 91 L 118 91'},
+      {id:'ow4',c:'#ef4444',d:'M 162 91 L 180 91'},
+      {id:'ow5',c:'#3b82f6',d:'M 180 140 L 98 140'},
+      {id:'ow6',c:'#ef4444',d:'M 284 203 L 304 203'},
+      {id:'ow7',c:'#ef4444',d:'M 348 203 L 357 203 L 357 154'},
+      {id:'ow8',c:'#22c55e',d:'M 402 108 L 424 108'},
+      {id:'ow9',c:'#dc2626',d:'M 140 109 L 140 196',w:2.2}
+    ];
+    flows = [
+      {c:'#fef08a',d:'M 98 91 L 180 91'},
+      {c:'#fef08a',d:'M 222 152 L 222 182'},
+      {c:'#fef08a',d:'M 284 203 L 357 203 L 357 154'},
+      {c:'#bbf7d0',d:'M 402 108 L 424 108'}
+    ];
+    steps = [
+      '১. আগে কন্ট্রোলার ও ব্যাটারির (+) তার সংযোগ দিন',
+      '২. কন্ট্রোলার ও ব্যাটারির (−) তার সংযোগ দিন',
+      '৩. সোলার প্যানেলের (+) তার PV MCB-তে ('+bn(d.ctrlA)+'A) দিন',
+      '৪. PV MCB থেকে কন্ট্রোলারের PV+ এ লাগান',
+      '৫. কন্ট্রোলারের PV− প্যানেলে (−) লাগান',
+      '৬. ব্যাটারি (+) থেকে BAT MCB-তে ('+bn(batMcb)+'A) দিন',
+      '৭. BAT MCB থেকে ইনভার্টারের (+) ইনপুটে দিন',
+      '৮. ইনভার্টার থেকে AC MCB হয়ে AC লোডে ('+bn(d.load)+'W) দিন',
+      '৯. নিরাপত্তার জন্য DC SPD ও আর্থিং যুক্ত করুন'
+    ];
+  }
+
+  const wireMarkup = wires.map(w=>`<path id="${w.id}" class="o-wire" stroke="${w.c}" stroke-width="${w.w||3.4}" d="${w.d}"/>`).join('');
+  const flowMarkup = flows.map(f=>`<path class="o-flow" stroke="${f.c}" stroke-width="2" d="${f.d}"/>`).join('');
+  return {svgHtml: defs + body + wireMarkup + flowMarkup, wires, steps};
+}
+
+function updateAutoOrderDiagram(forceReplay=false){
+  const svgEl=$('oDiagSvg'), capEl=$('oStepCap'), metaEl=$('oDiagMeta'), tBtn=$('oToggleFlow');
+  if(!svgEl || !capEl) return;
+  const d=buildOrderItems();
+  const modeKey = oMode==='ac'?'ac':(d.useBat?'dc_bat':'dc_direct');
+  const sig = `${modeKey}|${d.panelCount}|${d.totalPW}|${d.v}|${d.batAh}|${d.ctrlA}|${d.invVA}|${d.regA}|${d.load}`;
+  if(!forceReplay && sig===oLastDiagSig) return;
+  oLastDiagSig=sig;
+
+  const pills = [
+    `প্যানেল: ${bn(d.panelCount)}টি (${bn(d.totalPW)}W)`,
+    `লোড: ${bn(d.load)}W`,
+    `ভোল্ট: ${bn(d.v)}V`
+  ];
+  if(d.useBat) pills.push(`ব্যাটারি: ${bn(d.batAh)}Ah`);
+  if(oMode==='ac') pills.push(`ইনভার্টার: ${bn(d.invVA)}VA+`);
+  metaEl.innerHTML = pills.map(p=>`<span class="o-diag-pill">${p}</span>`).join('');
+
+  const {svgHtml, wires, steps} = buildAutoDiagramSVG(d);
+  oDiagTimers.forEach(clearTimeout);
+  oDiagTimers=[];
+  svgEl.classList.remove('flow-on','flow-paused');
+  if(tBtn) tBtn.textContent='⏸ অ্যানিমেশন থামান';
+  svgEl.innerHTML = svgHtml;
+  if(typeof syncHomeDiagram==='function') syncHomeDiagram(false);
+
+  capEl.textContent='মালামালের লিস্ট অনুযায়ী কানেকশন আঁকা হচ্ছে...';
+  wires.forEach((w, idx)=>{
+    oDiagTimers.push(setTimeout(()=>{
+      const el=$(w.id);
+      if(el) el.classList.add('drawn');
+      if(steps[idx]) capEl.textContent=steps[idx];
+    }, 180 + idx*650));
+  });
+  oDiagTimers.push(setTimeout(()=>{
+    svgEl.classList.add('flow-on');
+    capEl.textContent='সম্পন্ন! মালামালের লিস্ট অনুযায়ী অটোমেটিক ডায়াগ্রাম তৈরি হয়েছে।';
+  }, 180 + wires.length*650 + 250));
+}
+
+if($('oReplayDraw')){
+  $('oReplayDraw').onclick=()=>updateAutoOrderDiagram(true);
+}
+if($('oToggleFlow')){
+  $('oToggleFlow').onclick=()=>{
+    const s=$('oDiagSvg');
+    if(!s) return;
+    const paused=s.classList.toggle('flow-paused');
+    $('oToggleFlow').textContent=paused?'▶ অ্যানিমেশন চালু':'⏸ অ্যানিমেশন থামান';
+  };
+}
+
+const oListToggle=$('oListToggle'),oListBody=$('oListBody');
+if(oListToggle && oListBody){
+  oListToggle.onclick=()=>{
+    const open=oListBody.hidden;
+    oListBody.hidden=!open;
+    oListToggle.setAttribute('aria-expanded',String(open));
+  };
+}
+// --- Home Page Live Zoomable 3D Diagram ---
+const hStage=$('homeZoomStage'), hInner=$('homeZoomInner'), hSvg=$('homeDiagSvg'), hBadge=$('homeZoomBadge');
+let hScale=1.0, hX=0, hY=0, hDragging=false, hStartX=0, hStartY=0, hPinchDist=0, hPinchScale=1;
+let hDrawTimers=[];
+
+function applyHomeZoom(){
+  hScale=Math.min(3.5, Math.max(0.85, hScale));
+  if(hScale<=1.01){ hX=0; hY=0; }
+  if(hInner) hInner.style.transform=`translate(${hX}px, ${hY}px) scale(${hScale})`;
+  if(hBadge) hBadge.textContent=Math.round(hScale*100).toLocaleString('bn-BD')+'%';
+}
+let hPanelW = 330;
+let hPanelV = 12;
+function getHomeQuickData(){
+  const hv = +($('hqVolt')?.value) || 12;
+  const ha = Math.max(10, +($('hqAh')?.value) || 200);
+  const hl = Math.max(1, +($('hqLoad')?.value) || 255);
+  const sun = 4.5;
+  const pw = Math.max(10, +hPanelW || 330);
+  const pv = +hPanelV || hv;
+  // Energy needed to charge battery (50% DoD tubular default) or run daytime load
+  const batWh = hv * ha * 0.5;
+  const needW = Math.max(batWh / (sun * 0.75), hl / 0.75);
+  const panelCount = Math.max(1, Math.ceil(needW / pw));
+  const totalPW = panelCount * pw;
+  const ctrlA = Math.max(10, Math.ceil((totalPW * 1.25) / hv));
+  const ldMcb = Math.max(10, Math.ceil((hl / hv) * 1.3));
+  const backupHrs = (hv * ha * 0.5 * 0.85) / hl;
+  return {
+    v: hv,
+    batAh: ha,
+    load: hl,
+    sun,
+    pw,
+    panelV: pv,
+    useBat: true,
+    panelCount,
+    totalPW,
+    ctrlA,
+    ldMcb,
+    backupHrs,
+    invVA: Math.ceil((hl * 1.25) / 0.8),
+    regA: Math.ceil((hl / hv) * 1.3)
+  };
+}
+
+function updateHomeQuickUI(d){
+  if($('hqPanelOut')) $('hqPanelOut').textContent = `${bn(d.panelCount)}টি (${bn(d.totalPW)}W)`;
+  if($('hqCtrlOut')) $('hqCtrlOut').textContent = `${bn(d.ctrlA)}A+`;
+  if($('hqMcbOut')) $('hqMcbOut').textContent = `${bn(d.ldMcb)}A`;
+  if($('hqBakOut')){
+    const hrs = d.backupHrs;
+    const hStr = hrs >= 1
+      ? `${hrs.toLocaleString('bn-BD', {maximumFractionDigits:1})} ঘণ্টা`
+      : `${Math.max(1, Math.round(hrs*60)).toLocaleString('bn-BD')} মিনিট`;
+    $('hqBakOut').textContent = hStr;
+  }
+}
+
+function buildHomeFullDiagramSVG(d){
+  const defs = `<defs>
+    <filter id="h3dSh" x="-16%" y="-16%" width="136%" height="140%">
+      <feDropShadow dx="2" dy="5" stdDeviation="3.5" flood-color="#020814" flood-opacity="0.58"/>
+    </filter>
+    <filter id="hGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="hSunG" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fff8c4"/><stop offset="45%" stop-color="#facc15"/><stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+    <linearGradient id="hPanelFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="hPanelGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e40af"/><stop offset="45%" stop-color="#172554"/><stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="hPanelSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="32%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="33%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="hMcbBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="hCtrlFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/><stop offset="55%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="hLcdG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a7f3d0"/><stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="hBatFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/><stop offset="40%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="hBatCharge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="hSpdBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fee2e2"/><stop offset="100%" stop-color="#fca5a5"/>
+    </linearGradient>
+    <linearGradient id="hLoadFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+    <linearGradient id="hBrass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#ca8a04"/><stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+  </defs>`;
+
+  // Sun (Top Left Corner glow)
+  const sun = `<g filter="url(#hGlow)">
+    <g stroke="#facc15" stroke-width="2.6" stroke-linecap="round">
+      <line x1="38" y1="6" x2="38" y2="13"/><line x1="38" y1="45" x2="38" y2="52"/>
+      <line x1="15" y1="29" x2="22" y2="29"/><line x1="54" y1="29" x2="61" y2="29"/>
+      <line x1="22" y1="13" x2="27" y2="18"/><line x1="49" y1="40" x2="54" y2="45"/>
+      <line x1="54" y1="13" x2="49" y2="18"/><line x1="27" y1="40" x2="22" y2="45"/>
+    </g>
+    <circle cx="38" cy="29" r="13.5" fill="url(#hSunG)"/>
+    <circle cx="34" cy="25" r="4.5" fill="#fff" opacity="0.45"/>
+  </g>`;
+
+  // 1. BIG Solar Panel (Top Left)
+  const panel = `<g class="diag-tap-part" data-part="solar" filter="url(#h3dSh)">
+    <polygon points="14,58 22,51 168,51 160,58" fill="#cbd5e1"/>
+    <polygon points="160,58 168,51 168,163 160,170" fill="#475569"/>
+    <rect x="14" y="58" width="146" height="112" rx="5" fill="url(#hPanelFrame)" stroke="#334155" stroke-width="1.2"/>
+    <rect x="20" y="64" width="134" height="100" rx="2.5" fill="url(#hPanelGlass)"/>
+    <g stroke="#60a5fa" stroke-opacity="0.6" stroke-width="1">
+      <line x1="53.5" y1="64" x2="53.5" y2="164"/><line x1="87" y1="64" x2="87" y2="164"/><line x1="120.5" y1="64" x2="120.5" y2="164"/>
+      <line x1="20" y1="89" x2="154" y2="89"/><line x1="20" y1="114" x2="154" y2="114"/><line x1="20" y1="139" x2="154" y2="139"/>
+    </g>
+    <rect x="20" y="64" width="134" height="100" rx="2.5" fill="url(#hPanelSheen)"/>
+    <rect x="159" y="84" width="6" height="8" rx="1.5" fill="#dc2626"/>
+    <rect x="159" y="136" width="6" height="8" rx="1.5" fill="#2563eb"/>
+    <text x="87" y="191" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">প্যানেল (${bn(d.panelCount)}টি)</text>
+    <text x="87" y="207" text-anchor="middle" font-size="11.5" font-weight="700" fill="#93c5fd">${bn(d.totalPW)}W · ${bn(d.panelV||d.v)}V</text>
+    <text x="169" y="80" font-size="13" font-weight="800" fill="#f87171">+</text>
+    <text x="169" y="156" font-size="14" font-weight="800" fill="#60a5fa">−</text>
+  </g>`;
+
+  // 2. BIG PV MCB (Top Right)
+  const pvMcb = `<g filter="url(#h3dSh)">
+    <polygon points="214,62 220,57 354,57 348,62" fill="#f1f5f9"/>
+    <polygon points="348,62 354,57 354,109 348,114" fill="#64748b"/>
+    <rect x="214" y="62" width="134" height="52" rx="4" fill="url(#hMcbBody)" stroke="#64748b" stroke-width="1.2"/>
+    <circle cx="232" cy="70" r="3.5" fill="url(#hBrass)"/><circle cx="330" cy="70" r="3.5" fill="url(#hBrass)"/>
+    <circle cx="232" cy="106" r="3.5" fill="url(#hBrass)"/><circle cx="330" cy="106" r="3.5" fill="url(#hBrass)"/>
+    <rect x="234" y="79" width="94" height="19" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="266" y="82" width="30" height="13" rx="2" fill="#dc2626"/>
+    <rect x="266" y="82" width="30" height="4" rx="1" fill="#fca5a5"/>
+    <rect x="275" y="67" width="12" height="5" rx="1" fill="#16a34a"/>
+    <text x="281" y="49" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">PV MCB (${bn(d.ctrlA)}A)</text>
+  </g>`;
+
+  // 3. BIG SPD + Earth (Below PV MCB)
+  const spd = `<g filter="url(#h3dSh)">
+    <polygon points="222,136 227,131 346,131 341,136" fill="#fecaca"/>
+    <polygon points="341,136 346,131 346,171 341,176" fill="#b91c1c"/>
+    <rect x="222" y="136" width="119" height="40" rx="4" fill="url(#hSpdBody)" stroke="#dc2626" stroke-width="1.4"/>
+    <rect x="234" y="142" width="22" height="8" rx="1.5" fill="#16a34a"/>
+    <rect x="307" y="142" width="22" height="8" rx="1.5" fill="#16a34a"/>
+    <text x="281" y="167" text-anchor="middle" font-size="12" font-weight="800" fill="#7f1d1d">SPD + আর্থ</text>
+    <g stroke="#22c55e" stroke-width="2.5" stroke-linecap="round">
+      <line x1="281" y1="176" x2="281" y2="188"/>
+      <line x1="264" y1="188" x2="298" y2="188"/>
+      <line x1="270" y1="193" x2="292" y2="193"/>
+      <line x1="276" y1="198" x2="286" y2="198"/>
+    </g>
+  </g>`;
+
+  // 4. HUGE Center Charge Controller (MPPT / PWM)
+  const ctrl = `<g filter="url(#h3dSh)">
+    <polygon points="62,222 70,215 326,215 318,222" fill="#3b82f6"/>
+    <polygon points="318,222 326,215 326,331 318,338" fill="#020617"/>
+    <rect x="62" y="222" width="256" height="116" rx="10" fill="url(#hCtrlFace)" stroke="#facc15" stroke-width="2.2"/>
+    <rect x="92" y="234" width="196" height="36" rx="5" fill="url(#hLcdG)" stroke="#0f172a" stroke-width="1.6"/>
+    <text x="190" y="257" text-anchor="middle" font-size="14" font-weight="800" fill="#064e3b">MPPT · ${bn(d.v)}V · ${bn(d.ctrlA)}A+</text>
+    <circle cx="164" cy="283" r="4.5" fill="#0f172a" stroke="#93c5fd" stroke-width="1"/>
+    <circle cx="190" cy="283" r="4.5" fill="#0f172a" stroke="#93c5fd" stroke-width="1"/>
+    <circle cx="216" cy="283" r="4.5" fill="#0f172a" stroke="#93c5fd" stroke-width="1"/>
+    <text x="190" y="308" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">চার্জ কন্ট্রোলার</text>
+    <text x="190" y="325" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fde047">MPPT / PWM (${bn(d.v)}V)</text>
+    <!-- Bottom brass terminals -->
+    <rect x="96" y="331" width="14" height="7" rx="1" fill="url(#hBrass)"/>
+    <rect x="122" y="331" width="14" height="7" rx="1" fill="url(#hBrass)"/>
+    <rect x="172" y="331" width="14" height="7" rx="1" fill="url(#hBrass)"/>
+    <rect x="198" y="331" width="14" height="7" rx="1" fill="url(#hBrass)"/>
+    <rect x="248" y="331" width="14" height="7" rx="1" fill="url(#hBrass)"/>
+    <rect x="274" y="331" width="14" height="7" rx="1" fill="url(#hBrass)"/>
+  </g>`;
+
+  // 5. BIG Battery (Bottom Left)
+  const bat = `<g class="diag-tap-part" data-part="battery" filter="url(#h3dSh)">
+    <polygon points="16,386 24,378 164,378 156,386" fill="#475569"/>
+    <polygon points="156,386 164,378 164,468 156,476" fill="#020617"/>
+    <rect x="16" y="386" width="140" height="90" rx="7" fill="url(#hBatFront)" stroke="#475569" stroke-width="1.6"/>
+    <rect x="34" y="376" width="18" height="10" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+    <rect x="120" y="376" width="18" height="10" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"/>
+    <rect x="30" y="403" width="112" height="54" rx="4" fill="#090f1a" stroke="#334155" stroke-width="1.2"/>
+    <rect x="35" y="408" width="102" height="44" rx="3" fill="url(#hBatCharge)"/>
+    <rect x="35" y="408" width="102" height="11" rx="2" fill="#fff" opacity="0.22"/>
+    <text x="86" y="436" text-anchor="middle" font-size="14" font-weight="800" fill="#052e16">⚡ 100%</text>
+    <text x="86" y="494" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">ব্যাটারি (${bn(d.v)}V) · ${bn(d.batAh)}Ah</text>
+  </g>`;
+
+  // 6. BIG Load MCB (Bottom Right Top)
+  const ldMcb = `<g filter="url(#h3dSh)">
+    <polygon points="210,364 215,359 354,359 349,364" fill="#f1f5f9"/>
+    <polygon points="349,364 354,359 354,394 349,399" fill="#64748b"/>
+    <rect x="210" y="364" width="139" height="35" rx="4" fill="url(#hMcbBody)" stroke="#64748b" stroke-width="1.1"/>
+    <rect x="264" y="374" width="28" height="13" rx="2" fill="#dc2626"/>
+    <rect x="264" y="374" width="28" height="4" rx="1" fill="#fca5a5"/>
+    <text x="225" y="386" font-size="10.5" font-weight="800" fill="#0f172a">লোড</text>
+    <text x="335" y="386" text-anchor="end" font-size="10.5" font-weight="800" fill="#b91c1c">${bn(d.ldMcb)}A</text>
+  </g>`;
+
+  // 7. BIG DC Load / Spinning Fan (Bottom Right)
+  const load = `<g class="diag-tap-part" data-part="load" filter="url(#h3dSh)">
+    <polygon points="204,412 211,406 364,406 357,412" fill="#bbf7d0"/>
+    <polygon points="357,412 364,406 364,470 357,476" fill="#166534"/>
+    <rect x="204" y="412" width="153" height="64" rx="8" fill="url(#hLoadFace)" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="242" cy="444" r="22" fill="#0f172a" fill-opacity="0.08" stroke="#15803d" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <g class="o-spin">
+      <ellipse cx="242" cy="433" rx="5.2" ry="10.5" fill="#15803d"/>
+      <ellipse cx="242" cy="455" rx="5.2" ry="10.5" fill="#15803d"/>
+      <ellipse cx="231" cy="444" rx="10.5" ry="5.2" fill="#15803d"/>
+      <ellipse cx="253" cy="444" rx="10.5" ry="5.2" fill="#15803d"/>
+    </g>
+    <circle cx="242" cy="444" r="5" fill="#1e293b" stroke="#4ade80" stroke-width="1.2"/>
+    <text x="308" y="439" text-anchor="middle" font-size="14" font-weight="800" fill="#14532d">DC লোড</text>
+    <text x="308" y="458" text-anchor="middle" font-size="13.5" font-weight="800" fill="#15803d">${bn(d.load)}W</text>
+    <text x="281" y="494" text-anchor="middle" font-size="11.5" font-weight="700" fill="#86efac">● পজিটিভ (+) &nbsp; ● নেগেটিভ (−)</text>
+  </g>`;
+
+  // Wires (Sequential Draw Animation)
+  const wires = [
+    {id:'hw1', c:'#ef4444', d:'M 160 88 L 214 88'},
+    {id:'hw2', c:'#ef4444', d:'M 281 114 L 281 136'},
+    {id:'hw3', c:'#ef4444', d:'M 214 98 L 192 98 L 192 222'},
+    {id:'hw4', c:'#3b82f6', d:'M 160 140 L 176 140 L 176 222'},
+    {id:'hw5', c:'#ef4444', d:'M 103 338 L 103 360 L 43 360 L 43 376'},
+    {id:'hw6', c:'#3b82f6', d:'M 129 338 L 129 376'},
+    {id:'hw7', c:'#ef4444', d:'M 255 338 L 255 364'},
+    {id:'hw8', c:'#ef4444', d:'M 281 399 L 281 412'},
+    {id:'hw9', c:'#3b82f6', d:'M 281 338 L 350 338 L 350 406'}
+  ];
+  const flows = [
+    {c:'#fef08a', d:'M 160 88 L 214 88'},
+    {c:'#fef08a', d:'M 214 98 L 192 98 L 192 222'},
+    {c:'#fef08a', d:'M 103 338 L 103 360 L 43 360 L 43 376'},
+    {c:'#fef08a', d:'M 255 338 L 255 364'},
+    {c:'#bfdbfe', d:'M 160 140 L 176 140 L 176 222'},
+    {c:'#bfdbfe', d:'M 129 338 L 129 376'},
+    {c:'#bfdbfe', d:'M 281 338 L 350 338 L 350 406'}
+  ];
+
+  const wireMarkup = wires.map(w=>`<path id="${w.id}" class="o-wire" stroke="${w.c}" stroke-width="4" d="${w.d}"/>`).join('');
+  const flowMarkup = flows.map(f=>`<path class="o-flow" stroke="${f.c}" stroke-width="2.2" d="${f.d}"/>`).join('');
+  return {svgHtml: defs + sun + wireMarkup + flowMarkup + panel + pvMcb + spd + ctrl + bat + ldMcb + load, wires};
+}
+
+function syncHomeDiagram(replay=false){
+  if(!hSvg) return;
+  const d = $('hqVolt') ? getHomeQuickData() : buildOrderItems();
+  updateHomeQuickUI(d);
+  const {svgHtml, wires} = buildHomeFullDiagramSVG(d);
+  hDrawTimers.forEach(clearTimeout);
+  hDrawTimers = [];
+  hSvg.innerHTML = svgHtml;
+  if(replay){
+    hSvg.classList.remove('flow-on');
+    wires.forEach((w, idx)=>{
+      const el=hSvg.querySelector('#'+w.id);
+      if(el) el.style.strokeDashoffset='1200';
+      hDrawTimers.push(setTimeout(()=>{
+        const target=hSvg.querySelector('#'+w.id);
+        if(target){ target.style.transition='stroke-dashoffset .55s ease-in-out'; target.style.strokeDashoffset='0'; }
+      }, 100 + idx*350));
+    });
+  } else {
+    hSvg.querySelectorAll('.o-wire').forEach(el=>{
+      el.classList.add('drawn');
+      el.style.strokeDashoffset='0';
+    });
+  }
+}
+
+['hqVolt','hqAh','hqLoad'].forEach(id=>{
+  const el = $(id);
+  if(el){
+    el.addEventListener('input', ()=>syncHomeDiagram(false));
+    el.addEventListener('change', ()=>syncHomeDiagram(false));
+  }
+});
+
+if($('homeZoomIn')) $('homeZoomIn').onclick=()=>{ hScale+=0.3; applyHomeZoom(); };
+if($('homeZoomOut')) $('homeZoomOut').onclick=()=>{ hScale-=0.3; applyHomeZoom(); };
+if($('homeZoomReset')) $('homeZoomReset').onclick=()=>{ hScale=1.0; hX=0; hY=0; applyHomeZoom(); };
+if($('homeDiagReplay')) $('homeDiagReplay').onclick=()=>syncHomeDiagram(true);
+
+if(hStage){
+  hStage.addEventListener('wheel',(e)=>{
+    e.preventDefault();
+    hScale += e.deltaY<0 ? 0.2 : -0.2;
+    applyHomeZoom();
+  },{passive:false});
+
+  hStage.addEventListener('pointerdown',(e)=>{
+    if(e.pointerType==='mouse' || e.isPrimary){
+      hDragging=true;
+      hStartX=e.clientX-hX;
+      hStartY=e.clientY-hY;
+    }
+  });
+  window.addEventListener('pointermove',(e)=>{
+    if(!hDragging || $('s0').hidden || hPinchDist>0) return;
+    hX=e.clientX-hStartX;
+    hY=e.clientY-hStartY;
+    applyHomeZoom();
+  });
+  window.addEventListener('pointerup',()=>{ hDragging=false; });
+
+  hStage.addEventListener('touchstart',(e)=>{
+    if(e.touches.length===2){
+      hDragging=false;
+      const dx=e.touches[0].clientX-e.touches[1].clientX;
+      const dy=e.touches[0].clientY-e.touches[1].clientY;
+      hPinchDist=Math.hypot(dx,dy);
+      hPinchScale=hScale;
+    }
+  },{passive:true});
+  hStage.addEventListener('touchmove',(e)=>{
+    if(e.touches.length===2 && hPinchDist>0){
+      e.preventDefault();
+      const dx=e.touches[0].clientX-e.touches[1].clientX;
+      const dy=e.touches[0].clientY-e.touches[1].clientY;
+      const dist=Math.hypot(dx,dy);
+      hScale=hPinchScale*(dist/hPinchDist);
+      applyHomeZoom();
+    }
+  },{passive:false});
+  hStage.addEventListener('touchend',()=>{ hPinchDist=0; });
+}
+
+
+// --- Clickable Solar / Battery / Load Popup on Home Diagram ---
+const pModal=$('partModal'), pTitle=$('partModalTitle'), pBody=$('partModalBody');
+let hDownPos={x:0,y:0};
+
+function closePartModal(){
+  if(pModal) pModal.hidden=true;
+}
+if($('partModalClose')) $('partModalClose').onclick=closePartModal;
+if($('partModalDone')) $('partModalDone').onclick=closePartModal;
+if(pModal){
+  pModal.addEventListener('click',(e)=>{
+    if(e.target===pModal) closePartModal();
+  });
+}
+
+function openPartModal(part){
+  if(!pModal || !pTitle || !pBody) return;
+  const d = getHomeQuickData();
+  if(part==='solar'){
+    pTitle.textContent = 'সোলার প্যানেল সেটিং';
+    pBody.innerHTML = `
+      <label>প্যানেল ওয়াট (প্রতিটি প্যানেল)
+        <input id="pmPanelW" type="number" min="10" step="10" value="${hPanelW}" inputmode="numeric">
+      </label>
+      <label>প্যানেল ভোল্ট
+        <select id="pmPanelV">
+          <option value="12" ${hPanelV==12?'selected':''}>12V (Voc ~18–22V)</option>
+          <option value="24" ${hPanelV==24?'selected':''}>24V (Voc ~36–44V)</option>
+          <option value="48" ${hPanelV==48?'selected':''}>48V (Voc ~72–88V)</option>
+        </select>
+      </label>
+      <div class="part-info-grid">
+        <div class="part-info-pill"><span>মোট প্যানেল</span><b id="pmSolarCnt">${bn(d.panelCount)}টি</b></div>
+        <div class="part-info-pill"><span>মোট ওয়াট</span><b id="pmSolarTot">${bn(d.totalPW)}W</b></div>
+      </div>
+    `;
+    const onSolarChange = ()=>{
+      hPanelW = Math.max(10, +($('pmPanelW').value) || 330);
+      hPanelV = +($('pmPanelV').value) || 12;
+      syncHomeDiagram(false);
+      const nd = getHomeQuickData();
+      if($('pmSolarCnt')) $('pmSolarCnt').textContent = `${bn(nd.panelCount)}টি`;
+      if($('pmSolarTot')) $('pmSolarTot').textContent = `${bn(nd.totalPW)}W`;
+    };
+    $('pmPanelW').addEventListener('input', onSolarChange);
+    $('pmPanelV').addEventListener('change', onSolarChange);
+  } else if(part==='battery'){
+    pTitle.textContent = 'ব্যাটারি সেটিং';
+    pBody.innerHTML = `
+      <label>ব্যাটারি ভোল্ট
+        <select id="pmBatV">
+          <option value="12" ${d.v==12?'selected':''}>12V</option>
+          <option value="24" ${d.v==24?'selected':''}>24V</option>
+          <option value="48" ${d.v==48?'selected':''}>48V</option>
+        </select>
+      </label>
+      <label>ব্যাটারি অ্যাম্পিয়ার (Ah)
+        <input id="pmBatAh" type="number" min="10" step="10" value="${d.batAh}" inputmode="numeric">
+      </label>
+      <div class="part-info-grid">
+        <div class="part-info-pill"><span>ব্যাকআপ সময়</span><b id="pmBatBak">${$('hqBakOut')?$('hqBakOut').textContent:'—'}</b></div>
+        <div class="part-info-pill"><span>কন্ট্রোলার</span><b id="pmBatCtrl">${bn(d.ctrlA)}A+</b></div>
+      </div>
+    `;
+    const onBatChange = ()=>{
+      if($('hqVolt')) $('hqVolt').value = $('pmBatV').value;
+      if($('hqAh')) $('hqAh').value = $('pmBatAh').value;
+      syncHomeDiagram(false);
+      const nd = getHomeQuickData();
+      if($('pmBatBak')) $('pmBatBak').textContent = $('hqBakOut')?$('hqBakOut').textContent:'—';
+      if($('pmBatCtrl')) $('pmBatCtrl').textContent = `${bn(nd.ctrlA)}A+`;
+    };
+    $('pmBatV').addEventListener('change', onBatChange);
+    $('pmBatAh').addEventListener('input', onBatChange);
+  } else if(part==='load'){
+    pTitle.textContent = 'লোডের তথ্য ও হিসাব';
+    const amps = (d.load / d.v).toFixed(1).replace('.',',');
+    pBody.innerHTML = `
+      <label>মোট লোড (ওয়াট)
+        <input id="pmLoadW" type="number" min="5" step="5" value="${d.load}" inputmode="numeric">
+      </label>
+      <div class="part-info-grid">
+        <div class="part-info-pill"><span>মোট লোড</span><b id="pmLdShow">${bn(d.load)}W</b></div>
+        <div class="part-info-pill"><span>কারেন্ট</span><b id="pmLdAmp">${amps} A</b></div>
+        <div class="part-info-pill"><span>লোড MCB</span><b id="pmLdMcb">${bn(d.ldMcb)}A</b></div>
+        <div class="part-info-pill"><span>ব্যাকআপ</span><b id="pmLdBak">${$('hqBakOut')?$('hqBakOut').textContent:'—'}</b></div>
+      </div>
+    `;
+    $('pmLoadW').addEventListener('input', ()=>{
+      if($('hqLoad')) $('hqLoad').value = $('pmLoadW').value;
+      syncHomeDiagram(false);
+      const nd = getHomeQuickData();
+      if($('pmLdShow')) $('pmLdShow').textContent = `${bn(nd.load)}W`;
+      if($('pmLdAmp')) $('pmLdAmp').textContent = (nd.load/nd.v).toFixed(1).replace('.',',') + ' A';
+      if($('pmLdMcb')) $('pmLdMcb').textContent = `${bn(nd.ldMcb)}A`;
+      if($('pmLdBak')) $('pmLdBak').textContent = $('hqBakOut')?$('hqBakOut').textContent:'—';
+    });
+  }
+  pModal.hidden = false;
+}
+
+if(hSvg){
+  hSvg.addEventListener('pointerdown',(e)=>{
+    hDownPos = {x: e.clientX, y: e.clientY};
+  });
+  hSvg.addEventListener('click',(e)=>{
+    const moved = Math.hypot(e.clientX - hDownPos.x, e.clientY - hDownPos.y);
+    if(moved > 8) return; // Ignore if user was dragging/panning
+    const partEl = e.target.closest('[data-part]');
+    if(partEl){
+      e.stopPropagation();
+      openPartModal(partEl.dataset.part);
+    }
+  });
+}
+
+applyHomeZoom();
+setOMode('dc');
+syncHomeDiagram(false);
+
+function applyTheme(theme){
+  if(!theme) return;
+  document.documentElement.setAttribute('data-theme', theme);
+  document.querySelectorAll('.theme-chip').forEach(btn=>{
+    btn.setAttribute('aria-pressed', String(btn.dataset.theme === theme));
+  });
+  try{ localStorage.setItem('solar_theme', theme); }catch(e){}
+}
+document.querySelectorAll('.theme-chip').forEach(btn=>{
+  btn.onclick=()=>{
+    applyTheme(btn.dataset.theme);
+  };
+});
+let savedTheme='';
+try{ savedTheme=localStorage.getItem('solar_theme')||''; }catch(e){}
+if(savedTheme){
+  applyTheme(savedTheme);
+}else{
+  const prefersDark=window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(prefersDark?'dark':'light');
+}
+
+// --- Fullscreen Diagram Zoom & Pan ---
+const zModal=$('diagZoomModal'), zStage=$('zoomStage'), zInner=$('zoomInner'), zSvg=$('zoomSvg'), zBadge=$('zoomBadge');
+let zScale=1, zX=0, zY=0, zDragging=false, zStartX=0, zStartY=0, zPinchDist=0, zPinchScale=1;
+
+function applyZoomTransform(){
+  zScale=Math.min(4.5, Math.max(0.8, zScale));
+  if(zScale<=1.01){ zX=0; zY=0; }
+  zInner.style.transform=`translate(${zX}px, ${zY}px) scale(${zScale})`;
+  zBadge.textContent=Math.round(zScale*100).toLocaleString('bn-BD')+'%';
+}
+function openDiagramZoom(){
+  const srcSvg=$('oDiagSvg');
+  if(!srcSvg || !zModal) return;
+  zSvg.innerHTML=srcSvg.innerHTML;
+  zSvg.querySelectorAll('.o-wire').forEach(el=>el.classList.add('drawn'));
+  zScale=1.2; zX=0; zY=0;
+  applyZoomTransform();
+  zModal.hidden=false;
+  document.body.style.overflow='hidden';
+}
+function closeDiagramZoom(){
+  if(!zModal) return;
+  zModal.hidden=true;
+  document.body.style.overflow='';
+}
+
+if($('oOpenZoom')) $('oOpenZoom').onclick=openDiagramZoom;
+if($('oDiagTap')){
+  $('oDiagTap').onclick=openDiagramZoom;
+  $('oDiagTap').onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openDiagramZoom(); } };
+}
+if($('zoomCloseBtn')) $('zoomCloseBtn').onclick=closeDiagramZoom;
+if($('zoomDoneBtn')) $('zoomDoneBtn').onclick=closeDiagramZoom;
+if($('zoomInBtn')) $('zoomInBtn').onclick=()=>{ zScale+=0.4; applyZoomTransform(); };
+if($('zoomOutBtn')) $('zoomOutBtn').onclick=()=>{ zScale-=0.4; applyZoomTransform(); };
+if($('zoomResetBtn')) $('zoomResetBtn').onclick=()=>{ zScale=1; zX=0; zY=0; applyZoomTransform(); };
+
+if(zStage){
+  zStage.addEventListener('wheel',(e)=>{
+    e.preventDefault();
+    zScale += e.deltaY<0 ? 0.2 : -0.2;
+    applyZoomTransform();
+  },{passive:false});
+
+  zStage.addEventListener('pointerdown',(e)=>{
+    if(e.pointerType==='mouse' || e.isPrimary){
+      zDragging=true;
+      zStartX=e.clientX-zX;
+      zStartY=e.clientY-zY;
+    }
+  });
+  window.addEventListener('pointermove',(e)=>{
+    if(!zDragging || zModal.hidden || zPinchDist>0) return;
+    zX=e.clientX-zStartX;
+    zY=e.clientY-zStartY;
+    applyZoomTransform();
+  });
+  window.addEventListener('pointerup',()=>{ zDragging=false; });
+
+  zStage.addEventListener('touchstart',(e)=>{
+    if(e.touches.length===2){
+      zDragging=false;
+      const dx=e.touches[0].clientX-e.touches[1].clientX;
+      const dy=e.touches[0].clientY-e.touches[1].clientY;
+      zPinchDist=Math.hypot(dx,dy);
+      zPinchScale=zScale;
+    }
+  },{passive:true});
+  zStage.addEventListener('touchmove',(e)=>{
+    if(e.touches.length===2 && zPinchDist>0){
+      e.preventDefault();
+      const dx=e.touches[0].clientX-e.touches[1].clientX;
+      const dy=e.touches[0].clientY-e.touches[1].clientY;
+      const dist=Math.hypot(dx,dy);
+      zScale=zPinchScale*(dist/zPinchDist);
+      applyZoomTransform();
+    }
+  },{passive:false});
+  zStage.addEventListener('touchend',()=>{ zPinchDist=0; });
+}
+
+
+</script>
+</body>
+</html>
