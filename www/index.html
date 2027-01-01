@@ -365,6 +365,19 @@
           <p class="text-[11px] text-slate-200 text-center bg-white/5 rounded-lg py-1.5 border border-white/10" id="hero-rccb-full">সুপারিশকৃত সুরক্ষা ব্রেকার: 40A RCCB (30mA)</p>
         </div>
 
+        <iframe id="meter-frame" src="meter-db.html" title="মিটার থেকে DB অ্যানিমেশন" class="no-print" style="width:100%;aspect-ratio:360/710;border:0;display:block"></iframe>
+        <script>
+        (function(){
+          var f=document.getElementById('meter-frame'),g=function(i){return document.getElementById(i)};
+          window.syncMeter=function(){
+            f.style.display=g('hero-phase-label').textContent.indexOf('থ্রি')>-1?'none':'block';
+            var w=f.contentWindow;if(w&&w.setVals)w.setVals(g('hero-main-breaker').textContent.trim(),g('hero-rccb').textContent.trim(),g('hero-main-wire').textContent.trim());
+          };
+          new MutationObserver(window.syncMeter).observe(g('hero-phase-label').closest('.hero-gradient'),{subtree:true,childList:true,characterData:true});
+          f.addEventListener('load',window.syncMeter);
+        })();
+        </script>
+
         <!-- MCB Breakdown -->
         <div class="app-card p-4 space-y-3">
           <h3 class="text-sm font-bold text-[#0F2942] flex items-center gap-1.5">
