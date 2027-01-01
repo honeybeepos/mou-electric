@@ -125,6 +125,8 @@
     details[open] .ps-arrow { transform: rotate(180deg); }
     #setup-card { background: #0F766E; border-color: #0F766E; }
     #setup-card summary h2, #setup-card .ps-arrow { color: #fff; }
+    #setup-card .brk-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    #setup-card .brk-name { color: #fff; font-size: 11px; font-weight: 800; line-height: 1; letter-spacing: .05em; }
     #setup-card > div { background: #fff; border-radius: .75rem; padding: .875rem; margin-top: .875rem; }
     #brk-switch { appearance: none; -webkit-appearance: none; width: 2.75rem; height: 1.5rem; border-radius: 1rem; background: #9CA3AF; position: relative; cursor: pointer; flex-shrink: 0; }
     #brk-switch::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; transition: left .2s; }
@@ -240,7 +242,7 @@
               প্রজেক্ট সেটআপ
             </h2>
             <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">অটো-সেভ</span>
-            <input type="checkbox" role="switch" id="brk-switch" checked aria-label="DB ও সার্কিট ব্রেকার হিসাব" />
+            <span class="brk-wrap"><span class="brk-name">DVR</span><input type="checkbox" role="switch" id="brk-switch" checked aria-label="DB ও সার্কিট ব্রেকার হিসাব" /></span>
             <span class="ps-arrow text-xs text-[#0F2942]" aria-hidden="true">▼</span>
           </summary>
 
